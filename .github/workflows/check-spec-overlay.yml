@@ -1,0 +1,83 @@
+# Makes sure that VaultDataApi.yml is the server spec (Upstream/VaultDataApi.yml) with the local fixes
+# (VaultDataApi.overlay.yml) applied, and nothing more. It fails if:
+# - an overlay target is not in the server spec (ex. Autodesk moved or fixed that part), or
+# - VaultDataApi.yml is not the same as the built spec (ex. someone edited it by hand).
+# The compare ignores formatting and key order.
+name: Check Spec Overlay
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'Upstream/VaultDataApi.yml'
+      - 'VaultDataApi.overlay.yml'
+      - 'VaultDataApi.yml'
+
+  workflow_dispatch:
+
+env:
+  OPENAPI_FORMAT_VERSION: 1.34.0
+
+jobs:
+  check:
+    name: Check Spec Overlay
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Check Overlay Targets
+        run: |
+          set -o errexit
+          set -o nounset
+          set -o pipefail
+
+          # openapi-format does not fail when a target matches nothing, so this step checks each target. The targets
+          # are simple dotted JSONPaths ($.a.b.c), which are also yq paths without the "$".
+          MISSING=0
+          while IFS= read -r TARGET; do
+            if [ "$(yq "${TARGET#\$} | type" Upstream/VaultDataApi.yml)" = "!!null" ]; then
+              echo "::error file=VaultDataApi.overlay.yml::Target not found in Upstream/VaultDataApi.yml: ${TARGET}"
+              MISSING=1
+            fi
+          done < <(yq '.actions[].target' VaultDataApi.overlay.yml)
+          exit "${MISSING}"
+
+      - name: Build Spec
+        run: |
+          npx --yes "openapi-format@${OPENAPI_FORMAT_VERSION}" Upstream/VaultDataApi.yml \
+            --overlayFile VaultDataApi.overlay.yml \
+            --output "${RUNNER_TEMP}/VaultDataApi.built.yml" \
+            --no-sort
+
+      - name: Compare With VaultDataApi.yml
+        run: |
+          set -o errexit
+          set -o nounset
+          set -o pipefail
+
+          yq --output-format=json 'sort_keys(..)' VaultDataApi.yml > "${RUNNER_TEMP}/committed.json"
+          yq --output-format=json 'sort_keys(..)' "${RUNNER_TEMP}/VaultDataApi.built.yml" > "${RUNNER_TEMP}/built.json"
+
+          if diff --unified "${RUNNER_TEMP}/committed.json" "${RUNNER_TEMP}/built.json" > "${RUNNER_TEMP}/spec.diff"; then
+            echo "VaultDataApi.yml is the server spec with the overlay applied."
+            echo "VaultDataApi.yml is the server spec with the overlay applied." >> "${GITHUB_STEP_SUMMARY}"
+          else
+            cat "${RUNNER_TEMP}/spec.diff"
+            {
+              echo "## VaultDataApi.yml is not the built spec"
+              echo ""
+              echo "Do not edit VaultDataApi.yml by hand. Put the change in VaultDataApi.overlay.yml, then build again:"
+              echo ""
+              echo '```'
+              echo "npx openapi-format@${OPENAPI_FORMAT_VERSION} Upstream/VaultDataApi.yml --overlayFile VaultDataApi.overlay.yml --output VaultDataApi.yml --no-sort"
+              echo '```'
+            } >> "${GITHUB_STEP_SUMMARY}"
+            echo "::error file=VaultDataApi.yml::VaultDataApi.yml is not the same as the server spec with the overlay applied."
+            exit 1
+          fi
