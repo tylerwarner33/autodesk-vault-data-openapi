@@ -177,9 +177,9 @@ jobs:
               echo '{VaultServerAddress}/AutodeskDM/Services/api/vault/v2/openapi-spec.yml'
               echo '```'
               echo ""
-              echo "Then, in one pull request (see \"Add a Server Spec or Change a Fix\" in README.md):"
+              echo "Then, in one pull request (see \"Add a Server Spec\" in Docs/Development.md):"
               echo ""
-              echo "1. Save the raw response as \`Upstream/VaultDataApi.<year>.<update>.yml\` without edits, and add a row to the server spec table in README.md."
+              echo "1. Save the raw response as \`Upstream/VaultDataApi.<year>.<update>.yml\` without edits, and add a row to the server spec table in Docs/Server-Specs.md."
               echo "2. Build \`VaultDataApi.yml\` from it with the overlay. Do not edit \`VaultDataApi.yml\` by hand. If Check Spec Overlay reports a missing target, review that fix in \`VaultDataApi.overlay.yml\`."
               echo "3. Set \`VaultDataApi.changelog-version.txt\` to \`${VERSION}\`. The \`info.version\` of the spec is a different number (ex. changelog 2.1.0 is spec 2.0.17)."
               echo ""
