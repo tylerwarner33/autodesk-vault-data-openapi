@@ -23,6 +23,7 @@ The Autodesk spec and the local fixes are kept in different files:
 | File | Vault release | `info.version` | Changelog version |
 | --- | --- | --- | --- |
 | `Upstream/VaultDataApi.2025.2.yml` | 2025.2 | 2.0.16 | 2.0.16 |
+| `Upstream/VaultDataApi.2027.1.yml` | 2027.1 | 2.0.17 | 2.1.0 |
 
 Name a base release with `.0` (ex. `VaultDataApi.2028.0.yml`), so that it sorts before its updates. The newest release is the file with the highest name. The [changelog](https://aps.autodesk.com/en/docs/vaultdataapi/v2/change_history/changelog/) version and the `info.version` are different numbers (ex. changelog 2.1.0 is `info.version` 2.0.17).
 
@@ -39,7 +40,7 @@ git diff --no-index --ignore-cr-at-eol Upstream/VaultDataApi.<older>.yml Upstrea
 3. Build `VaultDataApi.yml` from the newest server spec (needs Node.js):
 
 ```powershell
-npx openapi-format@1.34.0 Upstream/VaultDataApi.2025.2.yml --overlayFile VaultDataApi.overlay.yml --output VaultDataApi.yml --no-sort
+npx openapi-format@1.34.0 Upstream/VaultDataApi.2027.1.yml --overlayFile VaultDataApi.overlay.yml --output VaultDataApi.yml --no-sort
 ```
 
 The Check Spec Overlay workflow runs on each pull request that changes one of these files. It fails if an overlay target is not in the newest server spec (ex. Autodesk moved or fixed that part), or if `VaultDataApi.yml` is not the built spec.
