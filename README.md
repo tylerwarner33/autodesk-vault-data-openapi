@@ -29,13 +29,13 @@ Name a base release with `.0` (ex. `VaultDataApi.2028.0.yml`), so that it sorts 
 To compare two releases:
 
 ```powershell
-git diff --no-index Upstream/VaultDataApi.2025.2.yml Upstream/VaultDataApi.2027.1.yml
+git diff --no-index --ignore-cr-at-eol Upstream/VaultDataApi.<older>.yml Upstream/VaultDataApi.<newer>.yml
 ```
 
 ### Add a Server Spec or Change a Fix
 
 1. Get the spec from `{VaultServerAddress}/AutodeskDM/Services/api/vault/v2/openapi-spec.yml`. Save the raw response to a file (ex. Postman "Save response to file"). Do not copy it from the response pane.
-2. Save it as `Upstream/VaultDataApi.<year>.<update>.yml` without edits, and add a row to the table above.
+2. Save it as `Upstream/VaultDataApi.<year>.<update>.yml` without edits, and add a row to the table above. Git stores the files in `Upstream/` byte-for-byte (see `.gitattributes`), so a new download can be compared with `cmp`.
 3. Build `VaultDataApi.yml` from the newest server spec (needs Node.js):
 
 ```powershell
