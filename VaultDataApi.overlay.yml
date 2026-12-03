@@ -1,0 +1,63 @@
+# Local fixes to the Vault Data API spec that the Vault server returns (Upstream/VaultDataApi.yml).
+# Each action has a target (a JSONPath to the part it changes) and a description that tells why.
+# Write each target as a simple dotted path ($.a.b.c). The Check Spec Overlay workflow rejects other JSONPath forms.
+# Do not edit VaultDataApi.yml by hand. Change this file, then build VaultDataApi.yml again (see README.md).
+# Specification: https://spec.openapis.org/overlay/v1.0.0.html
+overlay: 1.0.0
+info:
+  title: Vault Data API local fixes
+  version: 1.0.0
+actions:
+  # Discriminators on the collection results, so that generated clients can tell each result type apart.
+  - target: $.components.schemas.ChangeOrderCollection.properties.results.items
+    description: >-
+      Add a discriminator on entityType to the oneOf of ChangeOrder and ChangeOrderExtended.
+      Without it, a client cannot select the correct type for each result.
+    update:
+      discriminator:
+        propertyName: entityType
+        mapping:
+          ChangeOrder: '#/components/schemas/ChangeOrder'
+          ChangeOrderExtended: '#/components/schemas/ChangeOrderExtended'
+
+  - target: $.components.schemas.FileVersionCollection.properties.results.items
+    description: >-
+      Add a discriminator on entityType to the oneOf of FileVersion and FileVersionExtended.
+      Without it, a client cannot select the correct type for each result.
+    update:
+      discriminator:
+        propertyName: entityType
+        mapping:
+          FileVersion: '#/components/schemas/FileVersion'
+          FileVersionExtended: '#/components/schemas/FileVersionExtended'
+
+  - target: $.components.schemas.FolderCollection.properties.results.items
+    description: >-
+      Add a discriminator on entityType to the oneOf of Folder and FolderExtended.
+      Without it, a client cannot select the correct type for each result.
+    update:
+      discriminator:
+        propertyName: entityType
+        mapping:
+          Folder: '#/components/schemas/Folder'
+          FolderExtended: '#/components/schemas/FolderExtended'
+
+  - target: $.components.schemas.Folder.properties
+    description: >-
+      Add the entityType property to Folder. The server returns it, and the FolderCollection
+      discriminator above needs it, but the server spec does not declare it.
+    update:
+      entityType:
+        type: string
+
+  # PropertyDefinitionCollection: the server returns PropertyDefinition only.
+  - target: $.components.schemas.PropertyDefinitionCollection.properties.results.items.oneOf
+    description: >-
+      Remove the oneOf of PropertyDefinition and PropertyDefinitionExtended. The server returns
+      PropertyDefinition only, and the oneOf has no discriminator to select a type.
+    remove: true
+
+  - target: $.components.schemas.PropertyDefinitionCollection.properties.results.items
+    description: Set the result items to PropertyDefinition, to agree with the server response.
+    update:
+      $ref: '#/components/schemas/PropertyDefinition'

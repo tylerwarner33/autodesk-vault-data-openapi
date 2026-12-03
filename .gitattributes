@@ -1,0 +1,2 @@
+# Keep each server spec byte-for-byte as the Vault server returned it (CRLF line endings included).
+Upstream/** -text

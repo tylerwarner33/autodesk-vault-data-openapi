@@ -8,6 +8,42 @@ From the [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification):
 
 > The OpenAPI Specification (OAS) defines a standard, programming language-agnostic interface description for HTTP APIs, which allows both humans and computers to discover and understand the capabilities of a service without requiring access to source code, additional documentation, or inspection of network traffic. When properly defined via OpenAPI, a consumer can understand and interact with the remote service with a minimal amount of implementation logic. Similar to what interface descriptions have done for lower-level programming, the OpenAPI Specification removes guesswork in calling a service.
 
+## Server Spec and Local Fixes
+
+The Autodesk spec and the local fixes are kept in different files:
+
+| File | Contents | Edit by hand |
+| --- | --- | --- |
+| `Upstream/VaultDataApi.<year>.<update>.yml` | One spec for each Vault release, exactly as the Vault server returned it. Keep the older files for reference. | No. Add a new file for a new release. |
+| `VaultDataApi.overlay.yml` | The local fixes, as [OpenAPI Overlay](https://spec.openapis.org/overlay/v1.0.0.html) actions. Each action has a target and a description that tells why. | Yes |
+| `VaultDataApi.yml` | The newest server spec with the overlay applied. Kiota generates the API clients from this file. | No. Build it. |
+
+### Server Specs
+
+| File | Vault release | `info.version` | Changelog version |
+| --- | --- | --- | --- |
+| `Upstream/VaultDataApi.2025.2.yml` | 2025.2 | 2.0.16 | 2.0.16 |
+
+Name a base release with `.0` (ex. `VaultDataApi.2028.0.yml`), so that it sorts before its updates. The newest release is the file with the highest name. The [changelog](https://aps.autodesk.com/en/docs/vaultdataapi/v2/change_history/changelog/) version and the `info.version` are different numbers (ex. changelog 2.1.0 is `info.version` 2.0.17).
+
+To compare two releases:
+
+```powershell
+git diff --no-index --ignore-cr-at-eol Upstream/VaultDataApi.<older>.yml Upstream/VaultDataApi.<newer>.yml
+```
+
+### Add a Server Spec or Change a Fix
+
+1. Get the spec from `{VaultServerAddress}/AutodeskDM/Services/api/vault/v2/openapi-spec.yml`. Save the raw response to a file (ex. Postman "Save response to file"). Do not copy it from the response pane.
+2. Save it as `Upstream/VaultDataApi.<year>.<update>.yml` without edits, and add a row to the table above. Git stores the files in `Upstream/` byte-for-byte (see `.gitattributes`), so a new download can be compared with `cmp`.
+3. Build `VaultDataApi.yml` from the newest server spec (needs Node.js):
+
+```powershell
+npx openapi-format@1.34.0 Upstream/VaultDataApi.2025.2.yml --overlayFile VaultDataApi.overlay.yml --output VaultDataApi.yml --no-sort
+```
+
+The Check Spec Overlay workflow runs on each pull request that changes one of these files. It fails if an overlay target is not in the newest server spec (ex. Autodesk moved or fixed that part), or if `VaultDataApi.yml` is not the built spec.
+
 ## Automated API Client Generation
 
 This repository includes an automated GitHub Actions workflow that generates API clients using [Microsoft Kiota](https://learn.microsoft.com/en-us/openapi/kiota/overview) whenever the OpenAPI specification (`VaultDataApi.yml`) is updated via a pull request.
