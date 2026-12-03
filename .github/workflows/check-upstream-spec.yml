@@ -1,7 +1,7 @@
 # Each week, reads the public Vault Data API changelog on aps.autodesk.com and compares its versions with
-# VaultDataApi.changelog-version.txt. It opens one issue for each version that is newer. It does not change the
-# repository: the changelog gives no spec file, and VaultDataApi.yml has local fixes. The owner gets the new spec from a
-# Vault server of the release that the issue names, and merges it by hand in a pull request.
+# VaultDataApi.changelog-version.txt. It opens one issue for each version that is newer (and one more if a Beta
+# version is later Released). It does not change the repository: the changelog gives no spec file. The owner gets the
+# new spec from a Vault server of the release that the issue names, adds it to Upstream/, and builds VaultDataApi.yml.
 #
 # Do not compare with info.version of VaultDataApi.yml. The changelog version and the spec version are different
 # numbers (ex. the Vault 2027 server spec with the changelog 2.1.0 endpoints has info.version 2.0.17).
@@ -61,21 +61,37 @@ jobs:
           ENTRIES="${RUNNER_TEMP}/entries"
           mkdir -p "${ENTRIES}"
 
-          # Write each changelog entry to its own file, named by its version. An entry starts at
-          # "## Release Date: YYYY-MM-DD" and stops at the next "---" line.
+          # Write each changelog entry to its own file, named by its version, and its status (the first "### "
+          # heading, ex. Released or Beta) to <version>.status. An entry starts at "## Release Date: YYYY-MM-DD" and
+          # stops at the next "---" line.
           awk -v dir="${ENTRIES}" '
-            /^## Release Date: / { inEntry = 1; text = ""; version = "" }
-            inEntry && /^---$/ { if (version != "") printf "%s", text > (dir "/" version ".md"); inEntry = 0; next }
+            function save() {
+              if (version == "") return
+              printf "%s", text > (dir "/" version ".md")
+              printf "%s\n", status > (dir "/" version ".status")
+            }
+            /^## Release Date: / { inEntry = 1; text = ""; version = ""; status = "" }
+            inEntry && /^---$/ { save(); inEntry = 0; next }
             inEntry {
               text = text $0 "\n"
               if (match($0, /^\*Version [0-9]+(\.[0-9]+)*\*$/)) version = substr($0, 10, length($0) - 10)
+              if (status == "" && match($0, /^### [A-Za-z]+/)) status = substr($0, 5, RLENGTH - 4)
             }
-            END { if (inEntry && version != "") printf "%s", text > (dir "/" version ".md") }
+            END { if (inEntry) save() }
           ' "${RUNNER_TEMP}/changelog.md"
 
           ALL_VERSIONS=$(find "${ENTRIES}" -name '*.md' -printf '%f\n' | sed 's/\.md$//' | sort -V)
           if [ -z "${ALL_VERSIONS}" ]; then
             echo "::error::The changelog has no '*Version X.Y.Z*' lines. The page format possibly changed."
+            exit 1
+          fi
+
+          # Each level-2 heading must give one entry. If a new entry uses a different format, the counts are
+          # different, and the run fails instead of reporting that the spec is up to date.
+          HEADING_COUNT=$(grep -c '^## ' "${RUNNER_TEMP}/changelog.md" || true)
+          ENTRY_COUNT=$(echo "${ALL_VERSIONS}" | wc -l)
+          if [ "${HEADING_COUNT}" != "${ENTRY_COUNT}" ]; then
+            echo "::error::The changelog has ${HEADING_COUNT} '## ' headings but ${ENTRY_COUNT} entries with a version. The page format possibly changed."
             exit 1
           fi
 
@@ -122,7 +138,14 @@ jobs:
           set -o pipefail
 
           for VERSION in ${NEWER_VERSIONS}; do
-            TITLE="Vault Data API spec ${VERSION} is available"
+            # A Beta entry gets "(Beta)" in its title. When Autodesk later marks it Released, the title is different,
+            # so the run opens a new issue for the Released version.
+            STATUS=$(tr -d '[:space:]' < "${ENTRIES}/${VERSION}.status")
+            if [ -n "${STATUS}" ] && [ "${STATUS}" != "Released" ]; then
+              TITLE="Vault Data API spec ${VERSION} (${STATUS}) is available"
+            else
+              TITLE="Vault Data API spec ${VERSION} is available"
+            fi
 
             # Do not open a second issue for the same version, also if the owner closed the first one.
             EXISTING=$(gh issue list --state all --search "\"${TITLE}\" in:title" --json title \
@@ -138,8 +161,12 @@ jobs:
 
             BODY_FILE="${RUNNER_TEMP}/issue-${VERSION}.md"
             {
-              echo "The [Vault Data API changelog](${CHANGELOG_URL}) lists version **${VERSION}**. \`VaultDataApi.yml\` agrees with changelog version **${LOCAL_VERSION}**."
+              echo "The [Vault Data API changelog](${CHANGELOG_URL}) lists version **${VERSION}** (status: ${STATUS:-not given}). \`VaultDataApi.yml\` agrees with changelog version **${LOCAL_VERSION}**."
               echo ""
+              if [ -n "${STATUS}" ] && [ "${STATUS}" != "Released" ]; then
+                echo "> This version is not Released. The developer guide says not to use Beta endpoints in production workflows."
+                echo ""
+              fi
               if [ -n "${VAULT_RELEASE}" ]; then
                 echo "Get the spec from a Vault server of release **${VAULT_RELEASE}** or later:"
               else
@@ -150,11 +177,16 @@ jobs:
               echo '{VaultServerAddress}/AutodeskDM/Services/api/vault/v2/openapi-spec.yml'
               echo '```'
               echo ""
-              echo "The \`info.version\` of that spec is not the changelog version (ex. changelog 2.1.0 is spec 2.0.17). Compare the spec with \`VaultDataApi.yml\` and keep the local fixes. In the same pull request, set \`VaultDataApi.changelog-version.txt\` to \`${VERSION}\`."
+              echo "Then, in one pull request (see \"Add a Server Spec or Change a Fix\" in README.md):"
+              echo ""
+              echo "1. Save the raw response as \`Upstream/VaultDataApi.<year>.<update>.yml\` without edits, and add a row to the server spec table in README.md."
+              echo "2. Build \`VaultDataApi.yml\` from it with the overlay. Do not edit \`VaultDataApi.yml\` by hand. If Check Spec Overlay reports a missing target, review that fix in \`VaultDataApi.overlay.yml\`."
+              echo "3. Set \`VaultDataApi.changelog-version.txt\` to \`${VERSION}\`. The \`info.version\` of the spec is a different number (ex. changelog 2.1.0 is spec 2.0.17)."
               echo ""
               echo "## Changelog entry"
               echo ""
-              cat "${ENTRIES}/${VERSION}.md"
+              # Show "@" as an HTML entity, so that a "@name" in the docs text does not notify a GitHub user.
+              sed 's/@/\&#64;/g' "${ENTRIES}/${VERSION}.md"
             } > "${BODY_FILE}"
 
             gh issue create --title "${TITLE}" --body-file "${BODY_FILE}"
