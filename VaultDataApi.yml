@@ -5182,6 +5182,17 @@ components:
               - $ref: '#/components/schemas/ChangeOrderExtended'
               - $ref: '#/components/schemas/LinkEntity'
               - $ref: '#/components/schemas/ItemVersion'
+            discriminator:
+              propertyName: entityType
+              mapping:
+                FileVersion: '#/components/schemas/FileVersion'
+                FileVersionExtended: '#/components/schemas/FileVersionExtended'
+                Folder: '#/components/schemas/Folder'
+                FolderExtended: '#/components/schemas/FolderExtended'
+                ChangeOrder: '#/components/schemas/ChangeOrder'
+                ChangeOrderExtended: '#/components/schemas/ChangeOrderExtended'
+                LinkEntity: '#/components/schemas/LinkEntity'
+                ItemVersion: '#/components/schemas/ItemVersion'
         included:
           type: object
           description: Contains additional resources included with the entity results.
@@ -5523,6 +5534,11 @@ components:
             oneOf:
               - $ref: '#/components/schemas/FileVersionExtended'
               - $ref: '#/components/schemas/FileVersion'
+            discriminator:
+              propertyName: entityType
+              mapping:
+                FileVersion: '#/components/schemas/FileVersion'
+                FileVersionExtended: '#/components/schemas/FileVersionExtended'
         included:
           type: object
           description: Contains additional resources included with the file version results.
@@ -5789,6 +5805,11 @@ components:
             oneOf:
               - $ref: '#/components/schemas/Folder'
               - $ref: '#/components/schemas/FolderExtended'
+            discriminator:
+              propertyName: entityType
+              mapping:
+                Folder: '#/components/schemas/Folder'
+                FolderExtended: '#/components/schemas/FolderExtended'
         included:
           type: object
           description: Contains additional resources included with the folder results.

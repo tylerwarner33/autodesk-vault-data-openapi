@@ -42,6 +42,45 @@ actions:
           Folder: '#/components/schemas/Folder'
           FolderExtended: '#/components/schemas/FolderExtended'
 
+  - target: $.components.schemas.FileVersionResults.properties.results.items
+    description: >-
+      Add a discriminator on entityType to the oneOf of FileVersion and FileVersionExtended (new in 2027.1,
+      returned by files:update-states). Without it, a client cannot select the correct type for each result.
+    update:
+      discriminator:
+        propertyName: entityType
+        mapping:
+          FileVersion: '#/components/schemas/FileVersion'
+          FileVersionExtended: '#/components/schemas/FileVersionExtended'
+
+  - target: $.components.schemas.FolderResults.properties.results.items
+    description: >-
+      Add a discriminator on entityType to the oneOf of Folder and FolderExtended (new in 2027.1,
+      returned by folders:update-states). Without it, a client cannot select the correct type for each result.
+    update:
+      discriminator:
+        propertyName: entityType
+        mapping:
+          Folder: '#/components/schemas/Folder'
+          FolderExtended: '#/components/schemas/FolderExtended'
+
+  - target: $.components.schemas.EntityCollection.properties.results.items
+    description: >-
+      Add a discriminator on entityType to the anyOf of the entity types (ex. advancedSearch results).
+      Without it, a client cannot select the correct type for each result. Moved from pull request 8.
+    update:
+      discriminator:
+        propertyName: entityType
+        mapping:
+          FileVersion: '#/components/schemas/FileVersion'
+          FileVersionExtended: '#/components/schemas/FileVersionExtended'
+          Folder: '#/components/schemas/Folder'
+          FolderExtended: '#/components/schemas/FolderExtended'
+          ChangeOrder: '#/components/schemas/ChangeOrder'
+          ChangeOrderExtended: '#/components/schemas/ChangeOrderExtended'
+          LinkEntity: '#/components/schemas/LinkEntity'
+          ItemVersion: '#/components/schemas/ItemVersion'
+
   - target: $.components.schemas.Folder.properties
     description: >-
       Add the entityType property to Folder. The server returns it, and the FolderCollection
