@@ -2,8 +2,8 @@
 # Each action has a target (a JSONPath to the part it changes) and a description that tells why.
 # Write each target as a simple dotted path ($.a.b.c). The Check Spec Overlay workflow rejects other JSONPath forms.
 # Do not edit VaultDataApi.yml by hand. Change this file, then build VaultDataApi.yml again (see README.md).
-# Specification: https://spec.openapis.org/overlay/v1.0.0.html
-overlay: 1.0.0
+# Specification: https://spec.openapis.org/overlay/v1.1.0.html
+overlay: 1.1.0
 info:
   title: Vault Data API local fixes
   version: 1.0.0
@@ -41,6 +41,45 @@ actions:
         mapping:
           Folder: '#/components/schemas/Folder'
           FolderExtended: '#/components/schemas/FolderExtended'
+
+  - target: $.components.schemas.FileVersionResults.properties.results.items
+    description: >-
+      Add a discriminator on entityType to the oneOf of FileVersion and FileVersionExtended (new in 2027.1,
+      returned by files:update-states). Without it, a client cannot select the correct type for each result.
+    update:
+      discriminator:
+        propertyName: entityType
+        mapping:
+          FileVersion: '#/components/schemas/FileVersion'
+          FileVersionExtended: '#/components/schemas/FileVersionExtended'
+
+  - target: $.components.schemas.FolderResults.properties.results.items
+    description: >-
+      Add a discriminator on entityType to the oneOf of Folder and FolderExtended (new in 2027.1,
+      returned by folders:update-states). Without it, a client cannot select the correct type for each result.
+    update:
+      discriminator:
+        propertyName: entityType
+        mapping:
+          Folder: '#/components/schemas/Folder'
+          FolderExtended: '#/components/schemas/FolderExtended'
+
+  - target: $.components.schemas.EntityCollection.properties.results.items
+    description: >-
+      Add a discriminator on entityType to the anyOf of the entity types (ex. advancedSearch results).
+      Without it, a client cannot select the correct type for each result. Moved from pull request 8.
+    update:
+      discriminator:
+        propertyName: entityType
+        mapping:
+          FileVersion: '#/components/schemas/FileVersion'
+          FileVersionExtended: '#/components/schemas/FileVersionExtended'
+          Folder: '#/components/schemas/Folder'
+          FolderExtended: '#/components/schemas/FolderExtended'
+          ChangeOrder: '#/components/schemas/ChangeOrder'
+          ChangeOrderExtended: '#/components/schemas/ChangeOrderExtended'
+          LinkEntity: '#/components/schemas/LinkEntity'
+          ItemVersion: '#/components/schemas/ItemVersion'
 
   - target: $.components.schemas.Folder.properties
     description: >-
