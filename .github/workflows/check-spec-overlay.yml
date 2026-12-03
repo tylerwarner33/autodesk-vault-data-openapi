@@ -1,8 +1,11 @@
-# Makes sure that VaultDataApi.yml is the server spec (Upstream/VaultDataApi.yml) with the local fixes
+# Makes sure that VaultDataApi.yml is the newest server spec in Upstream/ with the local fixes
 # (VaultDataApi.overlay.yml) applied, and nothing more. It fails if:
-# - an overlay target is not in the server spec (ex. Autodesk moved or fixed that part), or
+# - an overlay target is not in the newest server spec (ex. Autodesk moved or fixed that part), or
 # - VaultDataApi.yml is not the same as the built spec (ex. someone edited it by hand).
 # The compare ignores formatting and key order.
+#
+# Upstream/ has one unedited server spec for each Vault release, named VaultDataApi.<year>.<update>.yml
+# (ex. VaultDataApi.2027.1.yml; a base release is VaultDataApi.2027.0.yml). The newest release is the highest name.
 name: Check Spec Overlay
 
 on:
@@ -10,7 +13,7 @@ on:
     branches:
       - main
     paths:
-      - 'Upstream/VaultDataApi.yml'
+      - 'Upstream/**'
       - 'VaultDataApi.overlay.yml'
       - 'VaultDataApi.yml'
 
@@ -31,7 +34,31 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v6
 
+      - name: Find Newest Server Spec
+        id: upstream
+        run: |
+          set -o errexit
+          set -o nounset
+          set -o pipefail
+
+          BAD_NAMES=$(find Upstream -name '*.yml' -printf '%f\n' | grep -vE '^VaultDataApi\.20[0-9]{2}\.[0-9]+\.yml$' || true)
+          if [ -n "${BAD_NAMES}" ]; then
+            echo "::error::These Upstream files do not use the name VaultDataApi.<year>.<update>.yml: ${BAD_NAMES}"
+            exit 1
+          fi
+
+          NEWEST=$(find Upstream -name 'VaultDataApi.*.yml' | sort -V | tail -n 1)
+          if [ -z "${NEWEST}" ]; then
+            echo "::error::Upstream/ has no server spec."
+            exit 1
+          fi
+
+          echo "Newest server spec: ${NEWEST}"
+          echo "path=${NEWEST}" >> "${GITHUB_OUTPUT}"
+
       - name: Check Overlay Targets
+        env:
+          UPSTREAM: ${{ steps.upstream.outputs.path }}
         run: |
           set -o errexit
           set -o nounset
@@ -41,21 +68,25 @@ jobs:
           # are simple dotted JSONPaths ($.a.b.c), which are also yq paths without the "$".
           MISSING=0
           while IFS= read -r TARGET; do
-            if [ "$(yq "${TARGET#\$} | type" Upstream/VaultDataApi.yml)" = "!!null" ]; then
-              echo "::error file=VaultDataApi.overlay.yml::Target not found in Upstream/VaultDataApi.yml: ${TARGET}"
+            if [ "$(yq "${TARGET#\$} | type" "${UPSTREAM}")" = "!!null" ]; then
+              echo "::error file=VaultDataApi.overlay.yml::Target not found in ${UPSTREAM}: ${TARGET}"
               MISSING=1
             fi
           done < <(yq '.actions[].target' VaultDataApi.overlay.yml)
           exit "${MISSING}"
 
       - name: Build Spec
+        env:
+          UPSTREAM: ${{ steps.upstream.outputs.path }}
         run: |
-          npx --yes "openapi-format@${OPENAPI_FORMAT_VERSION}" Upstream/VaultDataApi.yml \
+          npx --yes "openapi-format@${OPENAPI_FORMAT_VERSION}" "${UPSTREAM}" \
             --overlayFile VaultDataApi.overlay.yml \
             --output "${RUNNER_TEMP}/VaultDataApi.built.yml" \
             --no-sort
 
       - name: Compare With VaultDataApi.yml
+        env:
+          UPSTREAM: ${{ steps.upstream.outputs.path }}
         run: |
           set -o errexit
           set -o nounset
@@ -65,8 +96,8 @@ jobs:
           yq --output-format=json 'sort_keys(..)' "${RUNNER_TEMP}/VaultDataApi.built.yml" > "${RUNNER_TEMP}/built.json"
 
           if diff --unified "${RUNNER_TEMP}/committed.json" "${RUNNER_TEMP}/built.json" > "${RUNNER_TEMP}/spec.diff"; then
-            echo "VaultDataApi.yml is the server spec with the overlay applied."
-            echo "VaultDataApi.yml is the server spec with the overlay applied." >> "${GITHUB_STEP_SUMMARY}"
+            echo "VaultDataApi.yml is ${UPSTREAM} with the overlay applied."
+            echo "VaultDataApi.yml is \`${UPSTREAM}\` with the overlay applied." >> "${GITHUB_STEP_SUMMARY}"
           else
             cat "${RUNNER_TEMP}/spec.diff"
             {
@@ -75,9 +106,9 @@ jobs:
               echo "Do not edit VaultDataApi.yml by hand. Put the change in VaultDataApi.overlay.yml, then build again:"
               echo ""
               echo '```'
-              echo "npx openapi-format@${OPENAPI_FORMAT_VERSION} Upstream/VaultDataApi.yml --overlayFile VaultDataApi.overlay.yml --output VaultDataApi.yml --no-sort"
+              echo "npx openapi-format@${OPENAPI_FORMAT_VERSION} ${UPSTREAM} --overlayFile VaultDataApi.overlay.yml --output VaultDataApi.yml --no-sort"
               echo '```'
             } >> "${GITHUB_STEP_SUMMARY}"
-            echo "::error file=VaultDataApi.yml::VaultDataApi.yml is not the same as the server spec with the overlay applied."
+            echo "::error file=VaultDataApi.yml::VaultDataApi.yml is not the same as ${UPSTREAM} with the overlay applied."
             exit 1
           fi

@@ -10,21 +10,39 @@ From the [OpenAPI Specification](https://github.com/OAI/OpenAPI-Specification):
 
 ## Server Spec and Local Fixes
 
-The spec is kept in three files, so that the Autodesk spec and the local fixes stay apart:
+The Autodesk spec and the local fixes are kept in different files:
 
 | File | Contents | Edit by hand |
 | --- | --- | --- |
-| `Upstream/VaultDataApi.yml` | The spec that the Vault server returns, exactly as downloaded. `git log -p` on this file shows only the Autodesk changes. | No. Replace it with a new server spec. |
+| `Upstream/VaultDataApi.<year>.<update>.yml` | One spec for each Vault release, exactly as the Vault server returned it. Keep the older files for reference. | No. Add a new file for a new release. |
 | `VaultDataApi.overlay.yml` | The local fixes, as [OpenAPI Overlay](https://spec.openapis.org/overlay/v1.0.0.html) actions. Each action has a target and a description that tells why. | Yes |
-| `VaultDataApi.yml` | The server spec with the overlay applied. Kiota generates the API clients from this file. | No. Build it. |
+| `VaultDataApi.yml` | The newest server spec with the overlay applied. Kiota generates the API clients from this file. | No. Build it. |
 
-To build `VaultDataApi.yml` after you change the server spec or the overlay (needs Node.js):
+### Server Specs
+
+| File | Vault release | `info.version` | Changelog version |
+| --- | --- | --- | --- |
+| `Upstream/VaultDataApi.2025.2.yml` | 2025.2 | 2.0.16 | 2.0.16 |
+
+Name a base release with `.0` (ex. `VaultDataApi.2028.0.yml`), so that it sorts before its updates. The newest release is the file with the highest name. The [changelog](https://aps.autodesk.com/en/docs/vaultdataapi/v2/change_history/changelog/) version and the `info.version` are different numbers (ex. changelog 2.1.0 is `info.version` 2.0.17).
+
+To compare two releases:
 
 ```powershell
-npx openapi-format@1.34.0 Upstream/VaultDataApi.yml --overlayFile VaultDataApi.overlay.yml --output VaultDataApi.yml --no-sort
+git diff --no-index Upstream/VaultDataApi.2025.2.yml Upstream/VaultDataApi.2027.1.yml
 ```
 
-The Check Spec Overlay workflow runs on each pull request that changes one of these files. It fails if an overlay target is not in the server spec (ex. Autodesk moved or fixed that part), or if `VaultDataApi.yml` is not the built spec.
+### Add a Server Spec or Change a Fix
+
+1. Get the spec from `{VaultServerAddress}/AutodeskDM/Services/api/vault/v2/openapi-spec.yml`. Save the raw response to a file (ex. Postman "Save response to file"). Do not copy it from the response pane.
+2. Save it as `Upstream/VaultDataApi.<year>.<update>.yml` without edits, and add a row to the table above.
+3. Build `VaultDataApi.yml` from the newest server spec (needs Node.js):
+
+```powershell
+npx openapi-format@1.34.0 Upstream/VaultDataApi.2025.2.yml --overlayFile VaultDataApi.overlay.yml --output VaultDataApi.yml --no-sort
+```
+
+The Check Spec Overlay workflow runs on each pull request that changes one of these files. It fails if an overlay target is not in the newest server spec (ex. Autodesk moved or fixed that part), or if `VaultDataApi.yml` is not the built spec.
 
 ## Automated API Client Generation
 
