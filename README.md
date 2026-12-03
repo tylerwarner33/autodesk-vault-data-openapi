@@ -15,7 +15,7 @@ The Autodesk spec and the local fixes are kept in different files:
 | File | Contents | Edit by hand |
 | --- | --- | --- |
 | `Upstream/VaultDataApi.<year>.<update>.yml` | One spec for each Vault release, exactly as the Vault server returned it. Keep the older files for reference. | No. Add a new file for a new release. |
-| `VaultDataApi.overlay.yml` | The local fixes, as [OpenAPI Overlay](https://spec.openapis.org/overlay/v1.0.0.html) actions. Each action has a target and a description that tells why. | Yes |
+| `VaultDataApi.overlay.yml` | The local fixes, as [OpenAPI Overlay](https://spec.openapis.org/overlay/v1.1.0.html) actions. Each action has a target and a description that tells why. | Yes |
 | `VaultDataApi.yml` | The newest server spec with the overlay applied. Kiota generates the API clients from this file. | No. Build it. |
 
 ### Server Specs
