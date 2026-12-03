@@ -52,11 +52,13 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders.Item
         {
         }
         /// <summary>
-        /// Get change order by its ID
+        /// Retrieves a change order by its ID.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.ChangeOrder"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 401 status code</exception>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -71,13 +73,15 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders.Item
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "400", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.ChangeOrder>(requestInfo, global::VaultDataApi.Models.ChangeOrder.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get change order by its ID
+        /// Retrieves a change order by its ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

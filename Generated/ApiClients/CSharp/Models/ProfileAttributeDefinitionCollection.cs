@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Profile attribute definition collection object.
+    /// Contains pagination metadata and profile attribute definitions.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ProfileAttributeDefinitionCollection : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Cursor-based pagination object.</summary>
+        /// <summary>Contains pagination metadata for this collection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.CursorBasedPagination? Pagination { get; set; }
@@ -23,13 +23,13 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.CursorBasedPagination Pagination { get; set; }
 #endif
-        /// <summary>Profile attribute definition object.</summary>
+        /// <summary>An array of profile attribute definitions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::VaultDataApi.Models.ProfileAttributeDefinition? Results { get; set; }
+        public List<global::VaultDataApi.Models.ProfileAttributeDefinition>? Results { get; set; }
 #nullable restore
 #else
-        public global::VaultDataApi.Models.ProfileAttributeDefinition Results { get; set; }
+        public List<global::VaultDataApi.Models.ProfileAttributeDefinition> Results { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::VaultDataApi.Models.ProfileAttributeDefinitionCollection"/> and sets the default values.
@@ -57,7 +57,7 @@ namespace VaultDataApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "pagination", n => { Pagination = n.GetObjectValue<global::VaultDataApi.Models.CursorBasedPagination>(global::VaultDataApi.Models.CursorBasedPagination.CreateFromDiscriminatorValue); } },
-                { "results", n => { Results = n.GetObjectValue<global::VaultDataApi.Models.ProfileAttributeDefinition>(global::VaultDataApi.Models.ProfileAttributeDefinition.CreateFromDiscriminatorValue); } },
+                { "results", n => { Results = n.GetCollectionOfObjectValues<global::VaultDataApi.Models.ProfileAttributeDefinition>(global::VaultDataApi.Models.ProfileAttributeDefinition.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -68,7 +68,7 @@ namespace VaultDataApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::VaultDataApi.Models.CursorBasedPagination>("pagination", Pagination);
-            writer.WriteObjectValue<global::VaultDataApi.Models.ProfileAttributeDefinition>("results", Results);
+            writer.WriteCollectionOfObjectValues<global::VaultDataApi.Models.ProfileAttributeDefinition>("results", Results);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

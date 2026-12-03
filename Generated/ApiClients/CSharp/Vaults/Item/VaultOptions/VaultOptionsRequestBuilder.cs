@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using VaultDataApi.Models;
+using VaultDataApi.Vaults.Item.VaultOptions.ExtSyncConfigs;
 using VaultDataApi.Vaults.Item.VaultOptions.Item;
 namespace VaultDataApi.Vaults.Item.VaultOptions
 {
@@ -18,6 +19,11 @@ namespace VaultDataApi.Vaults.Item.VaultOptions
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class VaultOptionsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The extSyncConfigs property</summary>
+        public global::VaultDataApi.Vaults.Item.VaultOptions.ExtSyncConfigs.ExtSyncConfigsRequestBuilder ExtSyncConfigs
+        {
+            get => new global::VaultDataApi.Vaults.Item.VaultOptions.ExtSyncConfigs.ExtSyncConfigsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the VaultDataApi.vaults.item.vaultOptions.item collection</summary>
         /// <param name="position">The unique identifier of an option.</param>
         /// <returns>A <see cref="global::VaultDataApi.Vaults.Item.VaultOptions.Item.VaultOptionsItemRequestBuilder"/></returns>
@@ -35,7 +41,7 @@ namespace VaultDataApi.Vaults.Item.VaultOptions
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public VaultOptionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/vaults/{%2Did}/vault-options{?cursorState*,filter%5Bname%5D%2Dstarts*,limit*}", pathParameters)
+        public VaultOptionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/vaults/{%2Did}/vault-options{?cursorState*,filter%5Bname%5D*,filter%5Bname%5D%2Dstarts*,limit*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,11 +49,11 @@ namespace VaultDataApi.Vaults.Item.VaultOptions
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public VaultOptionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/vaults/{%2Did}/vault-options{?cursorState*,filter%5Bname%5D%2Dstarts*,limit*}", rawUrl)
+        public VaultOptionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/vaults/{%2Did}/vault-options{?cursorState*,filter%5Bname%5D*,filter%5Bname%5D%2Dstarts*,limit*}", rawUrl)
         {
         }
         /// <summary>
-        /// Returns list of options which applies to the entire vault. 
+        /// Retrieves the list of options that apply to the specified Knowledge Vault.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.VaultOptionCollection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -74,7 +80,7 @@ namespace VaultDataApi.Vaults.Item.VaultOptions
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.VaultOptionCollection>(requestInfo, global::VaultDataApi.Models.VaultOptionCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a new option which applies to the particular vault
+        /// Creates a new option that applies to the specified Knowledge Vault.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.VaultOption"/></returns>
         /// <param name="body">The request body</param>
@@ -105,7 +111,7 @@ namespace VaultDataApi.Vaults.Item.VaultOptions
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.VaultOption>(requestInfo, global::VaultDataApi.Models.VaultOption.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns list of options which applies to the entire vault. 
+        /// Retrieves the list of options that apply to the specified Knowledge Vault.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -124,7 +130,7 @@ namespace VaultDataApi.Vaults.Item.VaultOptions
             return requestInfo;
         }
         /// <summary>
-        /// Creates a new option which applies to the particular vault
+        /// Creates a new option that applies to the specified Knowledge Vault.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -155,12 +161,12 @@ namespace VaultDataApi.Vaults.Item.VaultOptions
             return new global::VaultDataApi.Vaults.Item.VaultOptions.VaultOptionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns list of options which applies to the entire vault. 
+        /// Retrieves the list of options that apply to the specified Knowledge Vault.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class VaultOptionsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Indicates the state of the cursor for pagination. Use this parameter to navigate through paged results</summary>
+            /// <summary>The cursor token used to fetch the next page of results. Pass the value returned in ``pagination.nextUrl`` from the previous response to continue paging.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cursorState")]
@@ -170,7 +176,17 @@ namespace VaultDataApi.Vaults.Item.VaultOptions
             [QueryParameter("cursorState")]
             public string CursorState { get; set; }
 #endif
-            /// <summary>Filters and returns items whose names start with the specified string</summary>
+            /// <summary>A filter that returns only Knowledge Vault options whose name exactly matches the specified value.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("filter%5Bname%5D")]
+            public string? Filtername { get; set; }
+#nullable restore
+#else
+            [QueryParameter("filter%5Bname%5D")]
+            public string Filtername { get; set; }
+#endif
+            /// <summary>A filter that returns only Knowledge Vault options whose names begin with the specified string.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("filter%5Bname%5D%2Dstarts")]
@@ -180,7 +196,7 @@ namespace VaultDataApi.Vaults.Item.VaultOptions
             [QueryParameter("filter%5Bname%5D%2Dstarts")]
             public string FilternameStarts { get; set; }
 #endif
-            /// <summary>Specifies the number of results to return per page. Maximum limit is controlled by &quot;Page size conifguration&quot; settingwhich could be updated using ADMS (&quot;Global Setting&quot; -&gt; &quot;Page size conifguration&quot;).</summary>
+            /// <summary>The maximum number of results to return per page. Defaults to ``100``.The hard upper bound is controlled by the **Page size configuration** setting, which an administrator can update through ADMS (**Global Setting** -&gt; **Page size configuration**).</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
         }

@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// BOM link master ID with which this occurrence is associated.
+    /// Contains occurrence metadata for a node in an item BOM tree, including path and parent linkage.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ItemBomOccurrence : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The bomLinkMasterId property</summary>
+        /// <summary>The master identifier of the BOM link associated with this occurrence.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BomLinkMasterId { get; set; }
@@ -23,7 +23,7 @@ namespace VaultDataApi.Models
 #else
         public string BomLinkMasterId { get; set; }
 #endif
-        /// <summary>The value of the occurrence. Also known as the &apos;Detail Id.&apos;</summary>
+        /// <summary>The value of the occurrence, also known as the detail ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DetailId { get; set; }

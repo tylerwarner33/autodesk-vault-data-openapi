@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// The unique identifier for the object.
+    /// Contains metadata for an item iteration, including numbering, lifecycle, and referenced item master.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ItemVersion : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Category assigned to the item </summary>
+        /// <summary>The category assigned to this item.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Category { get; set; }
@@ -23,9 +23,9 @@ namespace VaultDataApi.Models
 #else
         public string Category { get; set; }
 #endif
-        /// <summary>The categoryColor property</summary>
+        /// <summary>The color associated with the item&apos;s category.</summary>
         public double? CategoryColor { get; set; }
-        /// <summary>The comment property</summary>
+        /// <summary>The comment associated with this item version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Comment { get; set; }
@@ -33,7 +33,7 @@ namespace VaultDataApi.Models
 #else
         public string Comment { get; set; }
 #endif
-        /// <summary>The entityType property</summary>
+        /// <summary>The type of entity represented by this item version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EntityType { get; set; }
@@ -41,7 +41,7 @@ namespace VaultDataApi.Models
 #else
         public string EntityType { get; set; }
 #endif
-        /// <summary>Item Iteration Id</summary>
+        /// <summary>The unique identifier (iteration ID) of the item version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -49,13 +49,13 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>If true, the logged-in user is restricted from seeing this item.</summary>
+        /// <summary>Indicates whether this item version is cloaked for the logged-in user.``true``: The logged-in user is restricted from seeing this item version.``false``: The logged-in user can view this item version.</summary>
         public bool? IsCloaked { get; set; }
-        /// <summary>Flag to check if an latest Item&apos;s  version is obsolete</summary>
+        /// <summary>Indicates whether the latest item version is obsolete.``true``: The latest item version is obsolete.``false``: The latest item version is not obsolete.</summary>
         public bool? IsLatestObsolete { get; set; }
-        /// <summary>The isReadOnly property</summary>
+        /// <summary>Indicates whether this item version is read-only for the current user.``true``: This item version is read-only.``false``: This item version is editable.</summary>
         public bool? IsReadOnly { get; set; }
-        /// <summary>Item object.</summary>
+        /// <summary>The item master associated with this item version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.Item? Item { get; set; }
@@ -63,7 +63,15 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.Item Item { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>The lifecycle state of this item version.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::VaultDataApi.Models.LifecycleState? LifecycleState { get; set; }
+#nullable restore
+#else
+        public global::VaultDataApi.Models.LifecycleState LifecycleState { get; set; }
+#endif
+        /// <summary>The display name of the item.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -79,7 +87,7 @@ namespace VaultDataApi.Models
 #else
         public string Number { get; set; }
 #endif
-        /// <summary>The properties property</summary>
+        /// <summary>An array of property values for this item version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.Property>? Properties { get; set; }
@@ -95,7 +103,7 @@ namespace VaultDataApi.Models
 #else
         public string Revision { get; set; }
 #endif
-        /// <summary>Life cycle state of the item</summary>
+        /// <summary>The lifecycle state of this item version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? State { get; set; }
@@ -103,7 +111,7 @@ namespace VaultDataApi.Models
 #else
         public string State { get; set; }
 #endif
-        /// <summary>The stateColor property</summary>
+        /// <summary>The color associated with the item&apos;s lifecycle state.</summary>
         public double? StateColor { get; set; }
         /// <summary>The display title.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -113,7 +121,7 @@ namespace VaultDataApi.Models
 #else
         public string Title { get; set; }
 #endif
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this item version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -157,6 +165,7 @@ namespace VaultDataApi.Models
                 { "isLatestObsolete", n => { IsLatestObsolete = n.GetBoolValue(); } },
                 { "isReadOnly", n => { IsReadOnly = n.GetBoolValue(); } },
                 { "item", n => { Item = n.GetObjectValue<global::VaultDataApi.Models.Item>(global::VaultDataApi.Models.Item.CreateFromDiscriminatorValue); } },
+                { "lifecycleState", n => { LifecycleState = n.GetObjectValue<global::VaultDataApi.Models.LifecycleState>(global::VaultDataApi.Models.LifecycleState.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "number", n => { Number = n.GetStringValue(); } },
                 { "properties", n => { Properties = n.GetCollectionOfObjectValues<global::VaultDataApi.Models.Property>(global::VaultDataApi.Models.Property.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -184,6 +193,7 @@ namespace VaultDataApi.Models
             writer.WriteBoolValue("isLatestObsolete", IsLatestObsolete);
             writer.WriteBoolValue("isReadOnly", IsReadOnly);
             writer.WriteObjectValue<global::VaultDataApi.Models.Item>("item", Item);
+            writer.WriteObjectValue<global::VaultDataApi.Models.LifecycleState>("lifecycleState", LifecycleState);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("number", Number);
             writer.WriteCollectionOfObjectValues<global::VaultDataApi.Models.Property>("properties", Properties);

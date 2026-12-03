@@ -34,7 +34,7 @@ namespace VaultDataApi.Vaults.Item.PropertyDefinitions.Item
         {
         }
         /// <summary>
-        /// Get the propertyDef object for the given id
+        /// Retrieves a property definition by its ID.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.PropertyDefinition"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace VaultDataApi.Vaults.Item.PropertyDefinitions.Item
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.PropertyDefinition>(requestInfo, global::VaultDataApi.Models.PropertyDefinition.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the propertyDef object for the given id
+        /// Retrieves a property definition by its ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

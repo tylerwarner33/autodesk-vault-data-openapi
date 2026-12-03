@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace VaultDataApi.Models
 {
-    /// <summary>The classification of the file.</summary>
+    /// <summary>The Vault classification for the file master. Possible values:- ``None`` - No specialized classification.- ``DesignVisualization`` - Design visualization asset (for example, DWF).- ``DesignDocument`` - Primary design document.- ``ConfigurationMember`` - Member of a configuration.- ``ConfigurationFactory`` - Factory configuration asset.- ``ElectricalProject`` - Electrical project content.- ``DesignSubstitute`` - Substitute component representation.- ``DesignRepresentation`` - Alternate design representation.- ``DesignPresentation`` - Presentation-oriented design content.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum FileClassificationEnum
     {

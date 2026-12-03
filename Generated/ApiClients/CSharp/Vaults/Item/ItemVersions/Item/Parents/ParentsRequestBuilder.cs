@@ -34,7 +34,7 @@ namespace VaultDataApi.Vaults.Item.ItemVersions.Item.Parents
         {
         }
         /// <summary>
-        /// Get item where used for item version
+        /// Retrieves the parent item versions that use the specified item version.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.BOMLinksAndRevisions"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -61,7 +61,7 @@ namespace VaultDataApi.Vaults.Item.ItemVersions.Item.Parents
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.BOMLinksAndRevisions>(requestInfo, global::VaultDataApi.Models.BOMLinksAndRevisions.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get item where used for item version
+        /// Retrieves the parent item versions that use the specified item version.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -89,15 +89,15 @@ namespace VaultDataApi.Vaults.Item.ItemVersions.Item.Parents
             return new global::VaultDataApi.Vaults.Item.ItemVersions.Item.Parents.ParentsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get item where used for item version
+        /// Retrieves the parent item versions that use the specified item version.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ParentsRequestBuilderGetQueryParameters 
         {
-            /// <summary>The type of BOM. Possible values: Effective, Historic, Latest, Tip. Default value is Latest</summary>
+            /// <summary>The type of BOM snapshot to return. Possible values:- ``Effective`` - Use the BOM that was effective for the date supplied in ``option[date]``.- ``Historic`` - Use a historic BOM view.- ``Latest`` (Default) - Use the latest BOM view.- ``Tip`` - Use the tip BOM view.</summary>
             [QueryParameter("option%5BbomType%5D")]
             public global::VaultDataApi.Models.BOMTypeEnum? OptionbomType { get; set; }
-            /// <summary>The date that it was effective</summary>
+            /// <summary>The effective date used when ``option[bomType]`` is ``Effective``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("option%5Bdate%5D")]

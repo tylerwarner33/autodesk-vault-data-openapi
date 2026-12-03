@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Item associated file version object, contains the file version and the association type.
+    /// Contains a file version paired with its item association type.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ItemAssociatedFileVersion : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>file version extended object</summary>
+        /// <summary>The associated file version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.FileVersionExtended? File { get; set; }
@@ -23,7 +23,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.FileVersionExtended File { get; set; }
 #endif
-        /// <summary>Item File Link Types.</summary>
+        /// <summary>The association type between the item and the file version.</summary>
         public global::VaultDataApi.Models.ItemAssociationTypeEnum? ItemAssociationType { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::VaultDataApi.Models.ItemAssociatedFileVersion"/> and sets the default values.

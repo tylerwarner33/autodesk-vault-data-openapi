@@ -34,7 +34,7 @@ namespace VaultDataApi.Vaults.Item.ItemVersions.Item.AssociatedFiles
         {
         }
         /// <summary>
-        /// Get all File associations on a given item version id
+        /// Retrieves all file associations for the specified item version.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.ItemAssociatedFileVersionCollection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace VaultDataApi.Vaults.Item.ItemVersions.Item.AssociatedFiles
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.ItemAssociatedFileVersionCollection>(requestInfo, global::VaultDataApi.Models.ItemAssociatedFileVersionCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all File associations on a given item version id
+        /// Retrieves all file associations for the specified item version.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -91,15 +91,15 @@ namespace VaultDataApi.Vaults.Item.ItemVersions.Item.AssociatedFiles
             return new global::VaultDataApi.Vaults.Item.ItemVersions.Item.AssociatedFiles.AssociatedFilesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get all File associations on a given item version id
+        /// Retrieves all file associations for the specified item version.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AssociatedFilesRequestBuilderGetQueryParameters 
         {
-            /// <summary>``true``: The response will include additional detailed information for each entity. Examples include:- For folders (getFolders), it will return `FolderExtended` instead of `Folder`, which includes additional information such as the parent folder.- For file versions (getFileVersions), it will return `FileVersionExtended` instead of `FileVersion`, which includes extra details like the checkout user ID.- For change orders (getChangeOrders), it will return `ChangeOrderExtended` instead of `ChangeOrder`, which provides further information such as the list of assignees.- For property definitions (getPropertyDefinitions), it will return `PropertyDefinitionExtended` instead of `PropertyDefinition`, which includes extra details like list values.``false``: (Default) The response will include basic information for each entity.</summary>
+            /// <summary>``true``: The response will include additional detailed information for each entity. Examples include:- For folders (getFolders), it will return ``FolderExtended`` instead of ``Folder``, which includes additional information such as the parent folder.- For file versions (getFileVersions), it will return ``FileVersionExtended`` instead of ``FileVersion``, which includes extra details like the checkout user ID.- For change orders (getChangeOrders), it will return ``ChangeOrderExtended`` instead of ``ChangeOrder``, which provides further information such as the list of assignees.- For property definitions (getPropertyDefinitions), it will return ``PropertyDefinitionExtended`` instead of ``PropertyDefinition``, which includes extra details like list values.``false``: (Default) The response will include basic information for each entity.</summary>
             [QueryParameter("option%5BextendedModels%5D")]
             public bool? OptionextendedModels { get; set; }
-            /// <summary>The properties that need to be returned. property ids separated by &apos;,&apos;, e.g. &apos;1,2,3&apos; &apos;all&apos; means return all properties.</summary>
+            /// <summary>The properties to include in the response. Provide a comma-separated list of property definition IDs (for example, ``1,2,3``) or pass ``all`` to return every property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("option%5BpropDefIds%5D")]

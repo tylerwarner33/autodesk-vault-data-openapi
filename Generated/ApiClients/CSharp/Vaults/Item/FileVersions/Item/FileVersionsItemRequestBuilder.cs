@@ -88,7 +88,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item
         {
         }
         /// <summary>
-        /// Get file version object by Id.
+        /// Retrieves a file version by its ID.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.FileVersionExtended"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -117,7 +117,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.FileVersionExtended>(requestInfo, global::VaultDataApi.Models.FileVersionExtended.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get file version object by Id.
+        /// Retrieves a file version by its ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

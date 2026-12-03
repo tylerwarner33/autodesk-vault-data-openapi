@@ -35,7 +35,7 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ChangeOrdersRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/vaults/{%2Did}/change-orders{?cursorState*,filter%5BState%5D*,filter%5Bassignees%5D*,filter%5BopenCOsOnly%5D*,limit*,option%5BextendedModels%5D*,option%5BpropDefIds%5D*,q*,sort*}", pathParameters)
+        public ChangeOrdersRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/vaults/{%2Did}/change-orders{?cursorState*,filter%5Bassignees%5D*,filter%5BopenCosOnly%5D*,filter%5Bstate%5D*,limit*,option%5BextendedModels%5D*,option%5BpropDefIds%5D*,q*,sort*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,16 +43,17 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public ChangeOrdersRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/vaults/{%2Did}/change-orders{?cursorState*,filter%5BState%5D*,filter%5Bassignees%5D*,filter%5BopenCOsOnly%5D*,limit*,option%5BextendedModels%5D*,option%5BpropDefIds%5D*,q*,sort*}", rawUrl)
+        public ChangeOrdersRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/vaults/{%2Did}/change-orders{?cursorState*,filter%5Bassignees%5D*,filter%5BopenCosOnly%5D*,filter%5Bstate%5D*,limit*,option%5BextendedModels%5D*,option%5BpropDefIds%5D*,q*,sort*}", rawUrl)
         {
         }
         /// <summary>
-        /// Get list of change orders based on a set of conditions. E.g. /vaults/{vaultId}/change-orders?filter[state]=open&amp;filter[assignees]=1,2,3,4Note that [assignees] is an additional filter that does not exists in property definitions.
+        /// Retrieves a list of change orders matching the supplied filters and search criteria.The ``filter[assignees]`` query parameter is an additional filter that does not correspond to a property definition.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.ChangeOrderCollection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::VaultDataApi.Models.ChangeOrderCollection?> GetAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.ChangeOrders.ChangeOrdersRequestBuilder.ChangeOrdersRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -66,11 +67,12 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "401", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.ChangeOrderCollection>(requestInfo, global::VaultDataApi.Models.ChangeOrderCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get list of change orders based on a set of conditions. E.g. /vaults/{vaultId}/change-orders?filter[state]=open&amp;filter[assignees]=1,2,3,4Note that [assignees] is an additional filter that does not exists in property definitions.
+        /// Retrieves a list of change orders matching the supplied filters and search criteria.The ``filter[assignees]`` query parameter is an additional filter that does not correspond to a property definition.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,12 +100,12 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders
             return new global::VaultDataApi.Vaults.Item.ChangeOrders.ChangeOrdersRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get list of change orders based on a set of conditions. E.g. /vaults/{vaultId}/change-orders?filter[state]=open&amp;filter[assignees]=1,2,3,4Note that [assignees] is an additional filter that does not exists in property definitions.
+        /// Retrieves a list of change orders matching the supplied filters and search criteria.The ``filter[assignees]`` query parameter is an additional filter that does not correspond to a property definition.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ChangeOrdersRequestBuilderGetQueryParameters 
         {
-            /// <summary>Indicates the state of the cursor for pagination. Use this parameter to navigate through paged results</summary>
+            /// <summary>The cursor token used to fetch the next page of results. Pass the value returned in ``pagination.nextUrl`` from the previous response to continue paging.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cursorState")]
@@ -113,7 +115,7 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders
             [QueryParameter("cursorState")]
             public string CursorState { get; set; }
 #endif
-            /// <summary>Search filter to include only change orders that assignees user list can perform. ex: filter[assignees]=1,2,3,4</summary>
+            /// <summary>A filter that includes only change orders assigned to one of the specified user IDs. Provide a comma-separated list of user IDs. Example: ``filter[assignees]=1,2,3,4``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("filter%5Bassignees%5D")]
@@ -124,25 +126,25 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders
             public string Filterassignees { get; set; }
 #endif
             /// <summary>``true``: Include only open change orders.``false``: (Default) Include all change orders.</summary>
-            [QueryParameter("filter%5BopenCOsOnly%5D")]
-            public bool? FilteropenCOsOnly { get; set; }
-            /// <summary>Search filter to include only change orders that match state property. e.g. filter[state]=open</summary>
+            [QueryParameter("filter%5BopenCosOnly%5D")]
+            public bool? FilteropenCosOnly { get; set; }
+            /// <summary>A filter that includes only change orders matching the specified state. Example: ``filter[state]=open``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("filter%5BState%5D")]
-            public string? FilterState { get; set; }
+            [QueryParameter("filter%5Bstate%5D")]
+            public string? Filterstate { get; set; }
 #nullable restore
 #else
-            [QueryParameter("filter%5BState%5D")]
-            public string FilterState { get; set; }
+            [QueryParameter("filter%5Bstate%5D")]
+            public string Filterstate { get; set; }
 #endif
-            /// <summary>Specifies the number of results to return per page. Maximum limit is controlled by &quot;Page size conifguration&quot; settingwhich could be updated using ADMS (&quot;Global Setting&quot; -&gt; &quot;Page size conifguration&quot;).</summary>
+            /// <summary>The maximum number of results to return per page. Defaults to ``100``.The hard upper bound is controlled by the **Page size configuration** setting, which an administrator can update through ADMS (**Global Setting** -&gt; **Page size configuration**).</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>``true``: The response will include additional detailed information for each entity. Examples include:- For folders (getFolders), it will return `FolderExtended` instead of `Folder`, which includes additional information such as the parent folder.- For file versions (getFileVersions), it will return `FileVersionExtended` instead of `FileVersion`, which includes extra details like the checkout user ID.- For change orders (getChangeOrders), it will return `ChangeOrderExtended` instead of `ChangeOrder`, which provides further information such as the list of assignees.- For property definitions (getPropertyDefinitions), it will return `PropertyDefinitionExtended` instead of `PropertyDefinition`, which includes extra details like list values.``false``: (Default) The response will include basic information for each entity.</summary>
+            /// <summary>``true``: The response will include additional detailed information for each entity. Examples include:- For folders (getFolders), it will return ``FolderExtended`` instead of ``Folder``, which includes additional information such as the parent folder.- For file versions (getFileVersions), it will return ``FileVersionExtended`` instead of ``FileVersion``, which includes extra details like the checkout user ID.- For change orders (getChangeOrders), it will return ``ChangeOrderExtended`` instead of ``ChangeOrder``, which provides further information such as the list of assignees.- For property definitions (getPropertyDefinitions), it will return ``PropertyDefinitionExtended`` instead of ``PropertyDefinition``, which includes extra details like list values.``false``: (Default) The response will include basic information for each entity.</summary>
             [QueryParameter("option%5BextendedModels%5D")]
             public bool? OptionextendedModels { get; set; }
-            /// <summary>The properties that need to be returned. property ids separated by &apos;,&apos;, e.g. &apos;1,2,3&apos; &apos;all&apos; means return all properties.</summary>
+            /// <summary>The properties to include in the response. Provide a comma-separated list of property definition IDs (for example, ``1,2,3``) or pass ``all`` to return every property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("option%5BpropDefIds%5D")]
@@ -152,7 +154,7 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders
             [QueryParameter("option%5BpropDefIds%5D")]
             public string OptionpropDefIds { get; set; }
 #endif
-            /// <summary>The value to use for the search. Based on &apos;SearchContent&apos; option, this parameter will either search across all properties  or across all properties and content. Ex: q=Assembly, all objects that contain &apos;Assembly&apos; within their properties will be returned. </summary>
+            /// <summary>The value to search for. By default, Vault searches across all properties of the entity.When the ``option[searchContent]`` query parameter is ``true``, Vault searches both properties and content.Example: ``q=Assembly`` returns all objects whose properties (or content, if enabled) contain ``Assembly``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("q")]
@@ -162,7 +164,7 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders
             [QueryParameter("q")]
             public string Q { get; set; }
 #endif
-            /// <summary>Specifies sorting criteria for search results. Supports multi-sort and accepted values for sort-order: asc, desc.  Ex: sort = Revision desc,Name asc</summary>
+            /// <summary>The sorting criteria for the results. Supports multi-sort with one or more comma-separated entries.Each entry takes the form ``{propertyDefSysName} {sort-order}``, where ``sort-order`` is ``asc`` or ``desc``. Example: ``sort=Revision desc,Name asc``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("sort")]

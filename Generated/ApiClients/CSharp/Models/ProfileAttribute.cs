@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Profile attribute object.
+    /// Contains a persisted profile attribute assignment for a user or group.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ProfileAttribute : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The id of the current attribute.</summary>
+        /// <summary>The unique identifier of the profile attribute definition.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AttributeId { get; set; }
@@ -23,7 +23,7 @@ namespace VaultDataApi.Models
 #else
         public string AttributeId { get; set; }
 #endif
-        /// <summary>User or group id that profile attribute is associated with.</summary>
+        /// <summary>The unique identifier of the user or group that this profile attribute is associated with.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? UserGroupId { get; set; }

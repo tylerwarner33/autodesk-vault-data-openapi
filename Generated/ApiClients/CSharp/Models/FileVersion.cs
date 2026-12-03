@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// file version basic object.
+    /// Contains standard file iteration metadata returned by Vault.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class FileVersion : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Category information about this file</summary>
+        /// <summary>The category assigned to this file.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Category { get; set; }
@@ -23,25 +23,13 @@ namespace VaultDataApi.Models
 #else
         public string Category { get; set; }
 #endif
-        /// <summary>Category color</summary>
+        /// <summary>The color of the category.</summary>
         public double? CategoryColor { get; set; }
         /// <summary>The date and time that the file was checked in. This property is only valid if isCheckedOut is false.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CheckinDate { get; set; }
-#nullable restore
-#else
-        public string CheckinDate { get; set; }
-#endif
-        /// <summary>The date and time that the file was last checked out</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CheckoutDate { get; set; }
-#nullable restore
-#else
-        public string CheckoutDate { get; set; }
-#endif
-        /// <summary>User that has the file checked out</summary>
+        public DateTimeOffset? CheckinDate { get; set; }
+        /// <summary>The date and time when the file was last checked out.</summary>
+        public DateTimeOffset? CheckoutDate { get; set; }
+        /// <summary>The user name of the user who currently has the file checked out.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CheckoutUserName { get; set; }
@@ -49,16 +37,10 @@ namespace VaultDataApi.Models
 #else
         public string CheckoutUserName { get; set; }
 #endif
-        /// <summary>The classification of the file.</summary>
+        /// <summary>The classification assigned to this file.</summary>
         public global::VaultDataApi.Models.FileClassificationEnum? Classification { get; set; }
-        /// <summary>Tells the date and time that this version of the file was created in the Vault. For the first version of a file, this date will match CkInDate. For later versions, this value will have the time when the previous version was checked out.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CreateDate { get; set; }
-#nullable restore
-#else
-        public string CreateDate { get; set; }
-#endif
+        /// <summary>The date and time when this version of the file was created in the Vault. For the first version of a file, this matches the check-in date. For later versions, this is the time when the previous version was checked out.</summary>
+        public DateTimeOffset? CreateDate { get; set; }
         /// <summary>The Name of the user who checked-in or uploaded this file.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -67,7 +49,7 @@ namespace VaultDataApi.Models
 #else
         public string CreateUserName { get; set; }
 #endif
-        /// <summary>The entityType property</summary>
+        /// <summary>The type of entity represented by this file version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EntityType { get; set; }
@@ -75,7 +57,7 @@ namespace VaultDataApi.Models
 #else
         public string EntityType { get; set; }
 #endif
-        /// <summary>The file property</summary>
+        /// <summary>The file master object for this file version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.FileObject? File { get; set; }
@@ -83,9 +65,9 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.FileObject File { get; set; }
 #endif
-        /// <summary>Flag to determine if valid VizAttachmentStatus (Not None)</summary>
+        /// <summary>Indicates whether a valid visualization attachment status is available (value is not ``None``).``true``: A valid visualization attachment status is available.``false``: A valid visualization attachment status is not available.</summary>
         public bool? HasVisualizationAttachment { get; set; }
-        /// <summary>File IterationId</summary>
+        /// <summary>The unique identifier (iteration ID) of the file version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -93,23 +75,17 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>If true, then the latest version of this file is in the checked-out state</summary>
+        /// <summary>Indicates whether the latest version of this file is in the checked-out state.``true``: The latest file version is checked out.``false``: The latest file version is not checked out.</summary>
         public bool? IsCheckedOut { get; set; }
-        /// <summary>Get if this file is cloaked. A cloaked object is one that the caller does not have permissions to view</summary>
+        /// <summary>Indicates whether this file is cloaked. A cloaked object is one that the caller does not have permissions to view.``true``: This file is cloaked.``false``: This file is not cloaked.</summary>
         public bool? IsCloaked { get; set; }
-        /// <summary>Gets whether or not the file is on the local site (in a multi-site environment). This value will always be true on a single-site environment.</summary>
+        /// <summary>Indicates whether the file is on the local site (in a multi-site environment). This value is always ``true`` in a single-site environment.``true``: The file is on the local site.``false``: The file is not on the local site.</summary>
         public bool? IsOnSite { get; set; }
-        /// <summary>The isReadOnly property</summary>
+        /// <summary>Indicates whether this file is read-only for the current user.``true``: This file is read-only.``false``: This file is editable.</summary>
         public bool? IsReadOnly { get; set; }
         /// <summary>The last modified date of the file. This value is set by the client that uploaded the file.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LastModifiedDate { get; set; }
-#nullable restore
-#else
-        public string LastModifiedDate { get; set; }
-#endif
-        /// <summary>The name of the file. This value applies to all versions of the file</summary>
+        public DateTimeOffset? LastModifiedDate { get; set; }
+        /// <summary>The name of the file. This value applies to all versions of the file.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -117,7 +93,7 @@ namespace VaultDataApi.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>folder object</summary>
+        /// <summary>The parent folder containing this file version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.Folder? Parent { get; set; }
@@ -125,7 +101,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.Folder Parent { get; set; }
 #endif
-        /// <summary>FolderId of the parent the current file  resides in</summary>
+        /// <summary>The unique identifier of the parent folder containing this file.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ParentFolderId { get; set; }
@@ -133,7 +109,7 @@ namespace VaultDataApi.Models
 #else
         public string ParentFolderId { get; set; }
 #endif
-        /// <summary>The properties property</summary>
+        /// <summary>An array of property values for this file version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.Property>? Properties { get; set; }
@@ -141,7 +117,7 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.Property> Properties { get; set; }
 #endif
-        /// <summary>Revision information about this file.</summary>
+        /// <summary>The revision label for this file.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Revision { get; set; }
@@ -149,9 +125,9 @@ namespace VaultDataApi.Models
 #else
         public string Revision { get; set; }
 #endif
-        /// <summary>The size, in bytes, of the file. This property is only valid if CheckedOut is false.</summary>
+        /// <summary>The size, in bytes, of the file. This property is only valid if isCheckedOut is false.</summary>
         public double? Size { get; set; }
-        /// <summary>The name of the life cycle state for the current file</summary>
+        /// <summary>The name of the lifecycle state for this file version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? State { get; set; }
@@ -159,9 +135,9 @@ namespace VaultDataApi.Models
 #else
         public string State { get; set; }
 #endif
-        /// <summary>The color of the state.</summary>
+        /// <summary>The color of the lifecycle state.</summary>
         public double? StateColor { get; set; }
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this file version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -169,9 +145,9 @@ namespace VaultDataApi.Models
 #else
         public string Url { get; set; }
 #endif
-        /// <summary>The version of the file. A file that has just been added to the Vault, will have 1 as its VerNum</summary>
+        /// <summary>The sequential version number of the file. A file that has just been added to the Vault has a version of ``1``.</summary>
         public double? Version { get; set; }
-        /// <summary>The design visualization attachment status of the file.</summary>
+        /// <summary>The visualization attachment status for this file version.</summary>
         public global::VaultDataApi.Models.FileVisualizationAttachmentStatusEnum? VisualizationAttachmentStatus { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::VaultDataApi.Models.FileVersion"/> and sets the default values.
@@ -200,11 +176,11 @@ namespace VaultDataApi.Models
             {
                 { "category", n => { Category = n.GetStringValue(); } },
                 { "categoryColor", n => { CategoryColor = n.GetDoubleValue(); } },
-                { "checkinDate", n => { CheckinDate = n.GetStringValue(); } },
-                { "checkoutDate", n => { CheckoutDate = n.GetStringValue(); } },
+                { "checkinDate", n => { CheckinDate = n.GetDateTimeOffsetValue(); } },
+                { "checkoutDate", n => { CheckoutDate = n.GetDateTimeOffsetValue(); } },
                 { "checkoutUserName", n => { CheckoutUserName = n.GetStringValue(); } },
                 { "classification", n => { Classification = n.GetEnumValue<global::VaultDataApi.Models.FileClassificationEnum>(); } },
-                { "createDate", n => { CreateDate = n.GetStringValue(); } },
+                { "createDate", n => { CreateDate = n.GetDateTimeOffsetValue(); } },
                 { "createUserName", n => { CreateUserName = n.GetStringValue(); } },
                 { "entityType", n => { EntityType = n.GetStringValue(); } },
                 { "file", n => { File = n.GetObjectValue<global::VaultDataApi.Models.FileObject>(global::VaultDataApi.Models.FileObject.CreateFromDiscriminatorValue); } },
@@ -214,7 +190,7 @@ namespace VaultDataApi.Models
                 { "isCloaked", n => { IsCloaked = n.GetBoolValue(); } },
                 { "isOnSite", n => { IsOnSite = n.GetBoolValue(); } },
                 { "isReadOnly", n => { IsReadOnly = n.GetBoolValue(); } },
-                { "lastModifiedDate", n => { LastModifiedDate = n.GetStringValue(); } },
+                { "lastModifiedDate", n => { LastModifiedDate = n.GetDateTimeOffsetValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "parent", n => { Parent = n.GetObjectValue<global::VaultDataApi.Models.Folder>(global::VaultDataApi.Models.Folder.CreateFromDiscriminatorValue); } },
                 { "parentFolderId", n => { ParentFolderId = n.GetStringValue(); } },
@@ -237,11 +213,11 @@ namespace VaultDataApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("category", Category);
             writer.WriteDoubleValue("categoryColor", CategoryColor);
-            writer.WriteStringValue("checkinDate", CheckinDate);
-            writer.WriteStringValue("checkoutDate", CheckoutDate);
+            writer.WriteDateTimeOffsetValue("checkinDate", CheckinDate);
+            writer.WriteDateTimeOffsetValue("checkoutDate", CheckoutDate);
             writer.WriteStringValue("checkoutUserName", CheckoutUserName);
             writer.WriteEnumValue<global::VaultDataApi.Models.FileClassificationEnum>("classification", Classification);
-            writer.WriteStringValue("createDate", CreateDate);
+            writer.WriteDateTimeOffsetValue("createDate", CreateDate);
             writer.WriteStringValue("createUserName", CreateUserName);
             writer.WriteStringValue("entityType", EntityType);
             writer.WriteObjectValue<global::VaultDataApi.Models.FileObject>("file", File);
@@ -251,7 +227,7 @@ namespace VaultDataApi.Models
             writer.WriteBoolValue("isCloaked", IsCloaked);
             writer.WriteBoolValue("isOnSite", IsOnSite);
             writer.WriteBoolValue("isReadOnly", IsReadOnly);
-            writer.WriteStringValue("lastModifiedDate", LastModifiedDate);
+            writer.WriteDateTimeOffsetValue("lastModifiedDate", LastModifiedDate);
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::VaultDataApi.Models.Folder>("parent", Parent);
             writer.WriteStringValue("parentFolderId", ParentFolderId);

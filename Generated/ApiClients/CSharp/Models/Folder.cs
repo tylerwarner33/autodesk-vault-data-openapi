@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// folder object
+    /// Contains standard folder metadata returned by Vault.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Folder : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Get the category that is assigned to this folder</summary>
+        /// <summary>The category assigned to this folder.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Category { get; set; }
@@ -23,9 +23,9 @@ namespace VaultDataApi.Models
 #else
         public string Category { get; set; }
 #endif
-        /// <summary>Category color</summary>
+        /// <summary>The color of the category.</summary>
         public double? CategoryColor { get; set; }
-        /// <summary>The children property</summary>
+        /// <summary>The URI to retrieve child folders.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Children { get; set; }
@@ -33,15 +33,9 @@ namespace VaultDataApi.Models
 #else
         public string Children { get; set; }
 #endif
-        /// <summary>Get the date and time that the folder was created.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CreateDate { get; set; }
-#nullable restore
-#else
-        public string CreateDate { get; set; }
-#endif
-        /// <summary>Get the name of the user who created this folder.</summary>
+        /// <summary>The date and time when the folder was created.</summary>
+        public DateTimeOffset? CreateDate { get; set; }
+        /// <summary>The name of the user who created this folder.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CreateUserName { get; set; }
@@ -57,7 +51,7 @@ namespace VaultDataApi.Models
 #else
         public string EntityType { get; set; }
 #endif
-        /// <summary>Get the full vault path for this folder (ie. $/Folder1)</summary>
+        /// <summary>The full Vault path for this folder (for example, ``$/Folder1``).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FullName { get; set; }
@@ -65,7 +59,7 @@ namespace VaultDataApi.Models
 #else
         public string FullName { get; set; }
 #endif
-        /// <summary>Get the unique identifier for this folder</summary>
+        /// <summary>The unique identifier of this folder.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -73,13 +67,13 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>Get if this folder is cloaked. A cloaked object is one that the caller does not have permissions to view.</summary>
+        /// <summary>Indicates whether this folder is cloaked. A cloaked object is one that the caller does not have permissions to view.``true``: This folder is cloaked.``false``: This folder is not cloaked.</summary>
         public bool? IsCloaked { get; set; }
-        /// <summary>Get whether or not this folder is a library folder </summary>
+        /// <summary>Indicates whether this folder is a library folder.``true``: This folder is a library folder.``false``: This folder is not a library folder.</summary>
         public bool? IsLibrary { get; set; }
-        /// <summary>Get whether this folder can be modified by the logged in user.</summary>
+        /// <summary>Indicates whether this folder can be modified by the logged-in user.``true``: This folder is read-only for the logged-in user.``false``: This folder can be modified by the logged-in user.</summary>
         public bool? IsReadOnly { get; set; }
-        /// <summary>Get the descriptive name for this Folder. This is always the Folder Name without the full path.</summary>
+        /// <summary>The descriptive name of this folder. This is the folder name without the full path.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -87,7 +81,7 @@ namespace VaultDataApi.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The properties property</summary>
+        /// <summary>An array of property values for this folder.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.Property>? Properties { get; set; }
@@ -95,7 +89,7 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.Property> Properties { get; set; }
 #endif
-        /// <summary>The name of the life cycle state for the current folder</summary>
+        /// <summary>The name of the lifecycle state for this folder.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? State { get; set; }
@@ -103,11 +97,11 @@ namespace VaultDataApi.Models
 #else
         public string State { get; set; }
 #endif
-        /// <summary>The color of the state.</summary>
+        /// <summary>The color of the lifecycle state.</summary>
         public double? StateColor { get; set; }
-        /// <summary>Get the number of immediate child folders.</summary>
+        /// <summary>The number of immediate child folders.</summary>
         public double? SubfolderCount { get; set; }
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this folder.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -143,7 +137,7 @@ namespace VaultDataApi.Models
                 { "category", n => { Category = n.GetStringValue(); } },
                 { "categoryColor", n => { CategoryColor = n.GetDoubleValue(); } },
                 { "children", n => { Children = n.GetStringValue(); } },
-                { "createDate", n => { CreateDate = n.GetStringValue(); } },
+                { "createDate", n => { CreateDate = n.GetDateTimeOffsetValue(); } },
                 { "createUserName", n => { CreateUserName = n.GetStringValue(); } },
                 { "entityType", n => { EntityType = n.GetStringValue(); } },
                 { "fullName", n => { FullName = n.GetStringValue(); } },
@@ -169,7 +163,7 @@ namespace VaultDataApi.Models
             writer.WriteStringValue("category", Category);
             writer.WriteDoubleValue("categoryColor", CategoryColor);
             writer.WriteStringValue("children", Children);
-            writer.WriteStringValue("createDate", CreateDate);
+            writer.WriteDateTimeOffsetValue("createDate", CreateDate);
             writer.WriteStringValue("createUserName", CreateUserName);
             writer.WriteStringValue("entityType", EntityType);
             writer.WriteStringValue("fullName", FullName);

@@ -8,7 +8,7 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// change order extended object
+    /// Contains extended change order details, including assignees, in addition to core change order fields.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ChangeOrderExtended : global::VaultDataApi.Models.ChangeOrder, IParsable

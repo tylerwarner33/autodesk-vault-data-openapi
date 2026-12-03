@@ -10,6 +10,7 @@ using System.Threading;
 using System;
 using VaultDataApi.Models;
 using VaultDataApi.Vaults.Item.Items.Item.ChangeOrders;
+using VaultDataApi.Vaults.Item.Items.Item.ExtSyncInfos;
 using VaultDataApi.Vaults.Item.Items.Item.Versions;
 namespace VaultDataApi.Vaults.Item.Items.Item
 {
@@ -23,6 +24,11 @@ namespace VaultDataApi.Vaults.Item.Items.Item
         public global::VaultDataApi.Vaults.Item.Items.Item.ChangeOrders.ChangeOrdersRequestBuilder ChangeOrders
         {
             get => new global::VaultDataApi.Vaults.Item.Items.Item.ChangeOrders.ChangeOrdersRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The extSyncInfos property</summary>
+        public global::VaultDataApi.Vaults.Item.Items.Item.ExtSyncInfos.ExtSyncInfosRequestBuilder ExtSyncInfos
+        {
+            get => new global::VaultDataApi.Vaults.Item.Items.Item.ExtSyncInfos.ExtSyncInfosRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The versions property</summary>
         public global::VaultDataApi.Vaults.Item.Items.Item.Versions.VersionsRequestBuilder Versions
@@ -46,7 +52,7 @@ namespace VaultDataApi.Vaults.Item.Items.Item
         {
         }
         /// <summary>
-        /// Get item by id.
+        /// Retrieves an item by its ID.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.Item"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -75,7 +81,7 @@ namespace VaultDataApi.Vaults.Item.Items.Item
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.Item>(requestInfo, global::VaultDataApi.Models.Item.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get item by id.
+        /// Retrieves an item by its ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -103,12 +109,12 @@ namespace VaultDataApi.Vaults.Item.Items.Item
             return new global::VaultDataApi.Vaults.Item.Items.Item.ItemsItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get item by id.
+        /// Retrieves an item by its ID.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ItemsItemRequestBuilderGetQueryParameters 
         {
-            /// <summary>``true``: Return latest consumable(released) item revision.``false``: (Default) Return tip item revision.</summary>
+            /// <summary>``true``: Return latest consumable (released) item revision.``false``: (Default) Return tip item revision.</summary>
             [QueryParameter("option%5BreleasedOnly%5D")]
             public bool? OptionreleasedOnly { get; set; }
         }

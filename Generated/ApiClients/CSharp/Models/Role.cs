@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Role object. A role is a collection of permissions that can be assigned to users and groups.
+    /// Contains a Vault role. Roles group permissions granted to users and groups.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Role : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Friendly description of the role&apos;s purpose </summary>
+        /// <summary>A human-readable description of the role&apos;s purpose.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -47,7 +47,7 @@ namespace VaultDataApi.Models
 #else
         public string SystemName { get; set; }
 #endif
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this role.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }

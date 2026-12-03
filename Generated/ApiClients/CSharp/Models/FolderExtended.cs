@@ -8,12 +8,20 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// folder extended object
+    /// Contains extended folder metadata such as parent folder and lifecycle state.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class FolderExtended : global::VaultDataApi.Models.Folder, IParsable
     {
-        /// <summary>folder object</summary>
+        /// <summary>The lifecycle state of this folder.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::VaultDataApi.Models.LifecycleState? LifecycleState { get; set; }
+#nullable restore
+#else
+        public global::VaultDataApi.Models.LifecycleState LifecycleState { get; set; }
+#endif
+        /// <summary>The parent folder of this folder.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.Folder? Parent { get; set; }
@@ -21,7 +29,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.Folder Parent { get; set; }
 #endif
-        /// <summary>The parentFolderId property</summary>
+        /// <summary>The unique identifier of the parent folder.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ParentFolderId { get; set; }
@@ -47,6 +55,7 @@ namespace VaultDataApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
+                { "lifecycleState", n => { LifecycleState = n.GetObjectValue<global::VaultDataApi.Models.LifecycleState>(global::VaultDataApi.Models.LifecycleState.CreateFromDiscriminatorValue); } },
                 { "parent", n => { Parent = n.GetObjectValue<global::VaultDataApi.Models.Folder>(global::VaultDataApi.Models.Folder.CreateFromDiscriminatorValue); } },
                 { "parentFolderId", n => { ParentFolderId = n.GetStringValue(); } },
             };
@@ -59,6 +68,7 @@ namespace VaultDataApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
+            writer.WriteObjectValue<global::VaultDataApi.Models.LifecycleState>("lifecycleState", LifecycleState);
             writer.WriteObjectValue<global::VaultDataApi.Models.Folder>("parent", Parent);
             writer.WriteStringValue("parentFolderId", ParentFolderId);
         }

@@ -34,7 +34,7 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders.Item.AllRelatedFiles
         {
         }
         /// <summary>
-        /// Get all change order related Files by its Id. This includes files that are not only tracked by the change order, but also its associated items file associations as well. Note: The result also includes related attachments.
+        /// Retrieves all files related to the specified change order.The result includes files tracked directly by the change order, files associated through the change order&apos;s items, and any related attachments.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.FileVersionCollection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders.Item.AllRelatedFiles
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.FileVersionCollection>(requestInfo, global::VaultDataApi.Models.FileVersionCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all change order related Files by its Id. This includes files that are not only tracked by the change order, but also its associated items file associations as well. Note: The result also includes related attachments.
+        /// Retrieves all files related to the specified change order.The result includes files tracked directly by the change order, files associated through the change order&apos;s items, and any related attachments.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -91,12 +91,12 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders.Item.AllRelatedFiles
             return new global::VaultDataApi.Vaults.Item.ChangeOrders.Item.AllRelatedFiles.AllRelatedFilesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get all change order related Files by its Id. This includes files that are not only tracked by the change order, but also its associated items file associations as well. Note: The result also includes related attachments.
+        /// Retrieves all files related to the specified change order.The result includes files tracked directly by the change order, files associated through the change order&apos;s items, and any related attachments.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AllRelatedFilesRequestBuilderGetQueryParameters 
         {
-            /// <summary>Indicates the state of the cursor for pagination. Use this parameter to navigate through paged results</summary>
+            /// <summary>The cursor token used to fetch the next page of results. Pass the value returned in ``pagination.nextUrl`` from the previous response to continue paging.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cursorState")]
@@ -106,13 +106,13 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders.Item.AllRelatedFiles
             [QueryParameter("cursorState")]
             public string CursorState { get; set; }
 #endif
-            /// <summary>Specifies the number of results to return per page. Maximum limit is controlled by &quot;Page size conifguration&quot; settingwhich could be updated using ADMS (&quot;Global Setting&quot; -&gt; &quot;Page size conifguration&quot;).</summary>
+            /// <summary>The maximum number of results to return per page. Defaults to ``100``.The hard upper bound is controlled by the **Page size configuration** setting, which an administrator can update through ADMS (**Global Setting** -&gt; **Page size configuration**).</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>``true``: The response will include additional detailed information for each entity. Examples include:- For folders (getFolders), it will return `FolderExtended` instead of `Folder`, which includes additional information such as the parent folder.- For file versions (getFileVersions), it will return `FileVersionExtended` instead of `FileVersion`, which includes extra details like the checkout user ID.- For change orders (getChangeOrders), it will return `ChangeOrderExtended` instead of `ChangeOrder`, which provides further information such as the list of assignees.- For property definitions (getPropertyDefinitions), it will return `PropertyDefinitionExtended` instead of `PropertyDefinition`, which includes extra details like list values.``false``: (Default) The response will include basic information for each entity.</summary>
+            /// <summary>``true``: The response will include additional detailed information for each entity. Examples include:- For folders (getFolders), it will return ``FolderExtended`` instead of ``Folder``, which includes additional information such as the parent folder.- For file versions (getFileVersions), it will return ``FileVersionExtended`` instead of ``FileVersion``, which includes extra details like the checkout user ID.- For change orders (getChangeOrders), it will return ``ChangeOrderExtended`` instead of ``ChangeOrder``, which provides further information such as the list of assignees.- For property definitions (getPropertyDefinitions), it will return ``PropertyDefinitionExtended`` instead of ``PropertyDefinition``, which includes extra details like list values.``false``: (Default) The response will include basic information for each entity.</summary>
             [QueryParameter("option%5BextendedModels%5D")]
             public bool? OptionextendedModels { get; set; }
-            /// <summary>The properties that need to be returned. property ids separated by &apos;,&apos;, e.g. &apos;1,2,3&apos; &apos;all&apos; means return all properties.</summary>
+            /// <summary>The properties to include in the response. Provide a comma-separated list of property definition IDs (for example, ``1,2,3``) or pass ``all`` to return every property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("option%5BpropDefIds%5D")]
@@ -122,7 +122,7 @@ namespace VaultDataApi.Vaults.Item.ChangeOrders.Item.AllRelatedFiles
             [QueryParameter("option%5BpropDefIds%5D")]
             public string OptionpropDefIds { get; set; }
 #endif
-            /// <summary>``true``: Include only associated files that are in consumable(released) state.``false``: (Default) Include all associated files.</summary>
+            /// <summary>``true``: Include only associated files that are in consumable (released) state.``false``: (Default) Include all associated files.</summary>
             [QueryParameter("option%5BreleasedOnly%5D")]
             public bool? OptionreleasedOnly { get; set; }
         }

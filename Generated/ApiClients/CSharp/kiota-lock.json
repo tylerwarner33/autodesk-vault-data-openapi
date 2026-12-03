@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "02A2F529DF907AC94FDC9B1C5E63F6FF7429127AB52311FC0511BF4C7EE8B587EBFB5D800F7868276D7AF6AC2E0A71E7D6F1EA0EE474EEE81F01CF217211E1F5",
+  "descriptionHash": "921489B9EA1BE7E68F6BDBFB46B9F6D0EE11B27E73F6AE0A2AE31F6BB449663B11E88FEA3F9855374E0F042DD48FF558E90F3C5FAA77D5BC7578257B43F5541E",
   "descriptionLocation": "../../../VaultDataApi.yml",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.32.2",
+  "kiotaVersion": "1.32.5",
   "clientClassName": "VaultApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "VaultDataApi",
@@ -30,5 +30,6 @@
   ],
   "includePatterns": [],
   "excludePatterns": [],
-  "disabledValidationRules": []
+  "disabledValidationRules": [],
+  "allowedExternalOrigins": []
 }

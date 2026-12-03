@@ -8,7 +8,7 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// An array of parameters which provide metadata about the job.
+    /// Contains a user-defined map of string key-value pairs that provide metadata about the job.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Job_params : IAdditionalDataHolder, IParsable

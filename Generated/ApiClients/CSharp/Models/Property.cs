@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Property object.
+    /// Contains a single property-value pair anchored to its property definition identifier.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Property : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Property definition object.</summary>
+        /// <summary>The property definition metadata for this property value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.PropertyDefinition? Definition { get; set; }
@@ -23,7 +23,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.PropertyDefinition Definition { get; set; }
 #endif
-        /// <summary>Unique identifier for a server-based property definition</summary>
+        /// <summary>The unique identifier of the property definition that this value belongs to.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PropertyDefinitionId { get; set; }
@@ -31,7 +31,7 @@ namespace VaultDataApi.Models
 #else
         public string PropertyDefinitionId { get; set; }
 #endif
-        /// <summary>The property value associated with the entity and PropertyDefinition</summary>
+        /// <summary>The property value associated with the entity for the referenced property definition.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Value { get; set; }

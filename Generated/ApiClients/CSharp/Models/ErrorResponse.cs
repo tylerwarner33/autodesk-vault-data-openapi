@@ -9,14 +9,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// The format for an error response
+    /// Specifies the fields returned in a Vault REST API error response.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ErrorResponse : ApiException, IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The detail property</summary>
+        /// <summary>The detailed human-readable error message.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Detail { get; set; }
@@ -24,7 +24,7 @@ namespace VaultDataApi.Models
 #else
         public string Detail { get; set; }
 #endif
-        /// <summary>The vault error code. Client can use it to look up the localized error message</summary>
+        /// <summary>The Vault error code. The client can use this value to look up the localized error message.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ErrorCode { get; set; }
@@ -34,7 +34,7 @@ namespace VaultDataApi.Models
 #endif
         /// <summary>The primary error message.</summary>
         public override string Message { get => base.Message; }
-        /// <summary>The params property</summary>
+        /// <summary>Additional parameter values associated with the error details.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Params { get; set; }
@@ -42,9 +42,9 @@ namespace VaultDataApi.Models
 #else
         public List<string> Params { get; set; }
 #endif
-        /// <summary>The statusCode property</summary>
+        /// <summary>The HTTP status code returned by the API.</summary>
         public int? StatusCode { get; set; }
-        /// <summary>The title property</summary>
+        /// <summary>The short title of the error.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get; set; }

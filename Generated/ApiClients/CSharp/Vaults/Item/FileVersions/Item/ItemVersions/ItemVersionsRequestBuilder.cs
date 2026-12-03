@@ -34,9 +34,9 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.ItemVersions
         {
         }
         /// <summary>
-        /// Get all of the Items assigned to a file version. 
+        /// Retrieves all items assigned to the specified file version.
         /// </summary>
-        /// <returns>A <see cref="global::VaultDataApi.Models.ItemVersionCollection"/></returns>
+        /// <returns>A <see cref="global::VaultDataApi.Models.ItemVersionResults"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 400 status code</exception>
@@ -45,11 +45,11 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.ItemVersions
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::VaultDataApi.Models.ItemVersionCollection?> GetAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.FileVersions.Item.ItemVersions.ItemVersionsRequestBuilder.ItemVersionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::VaultDataApi.Models.ItemVersionResults?> GetAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.FileVersions.Item.ItemVersions.ItemVersionsRequestBuilder.ItemVersionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::VaultDataApi.Models.ItemVersionCollection> GetAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.FileVersions.Item.ItemVersions.ItemVersionsRequestBuilder.ItemVersionsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::VaultDataApi.Models.ItemVersionResults> GetAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.FileVersions.Item.ItemVersions.ItemVersionsRequestBuilder.ItemVersionsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -60,10 +60,10 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.ItemVersions
                 { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::VaultDataApi.Models.ItemVersionCollection>(requestInfo, global::VaultDataApi.Models.ItemVersionCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::VaultDataApi.Models.ItemVersionResults>(requestInfo, global::VaultDataApi.Models.ItemVersionResults.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all of the Items assigned to a file version. 
+        /// Retrieves all items assigned to the specified file version.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -91,12 +91,12 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.ItemVersions
             return new global::VaultDataApi.Vaults.Item.FileVersions.Item.ItemVersions.ItemVersionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get all of the Items assigned to a file version. 
+        /// Retrieves all items assigned to the specified file version.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ItemVersionsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Indicates the state of the cursor for pagination. Use this parameter to navigate through paged results</summary>
+            /// <summary>The cursor token used to fetch the next page of results. Pass the value returned in ``pagination.nextUrl`` from the previous response to continue paging.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cursorState")]
@@ -106,10 +106,10 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.ItemVersions
             [QueryParameter("cursorState")]
             public string CursorState { get; set; }
 #endif
-            /// <summary>Specifies the number of results to return per page. Maximum limit is controlled by &quot;Page size conifguration&quot; settingwhich could be updated using ADMS (&quot;Global Setting&quot; -&gt; &quot;Page size conifguration&quot;).</summary>
+            /// <summary>The maximum number of results to return per page. Defaults to ``100``.The hard upper bound is controlled by the **Page size configuration** setting, which an administrator can update through ADMS (**Global Setting** -&gt; **Page size configuration**).</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>The properties that need to be returned. property ids separated by &apos;,&apos;, e.g. &apos;1,2,3&apos; &apos;all&apos; means return all properties.</summary>
+            /// <summary>The properties to include in the response. Provide a comma-separated list of property definition IDs (for example, ``1,2,3``) or pass ``all`` to return every property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("option%5BpropDefIds%5D")]

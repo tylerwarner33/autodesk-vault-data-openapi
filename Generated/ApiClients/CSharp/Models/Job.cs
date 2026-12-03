@@ -8,7 +8,7 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Job object. A job is a task that is run by the job processor.
+    /// Contains job queue metadata. A job represents work executed by the job processor.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Job : IAdditionalDataHolder, IParsable
@@ -31,14 +31,8 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>In a multi-site environment, this property tells if the file is on the local site.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? IsOnSite { get; set; }
-#nullable restore
-#else
-        public string IsOnSite { get; set; }
-#endif
+        /// <summary>Indicates whether the file is on the local site in a multi-site environment.</summary>
+        public bool? IsOnSite { get; set; }
         /// <summary>The job type.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -47,7 +41,7 @@ namespace VaultDataApi.Models
 #else
         public string JobType { get; set; }
 #endif
-        /// <summary>An array of parameters which provide metadata about the job.</summary>
+        /// <summary>Contains a user-defined map of string key-value pairs that provide metadata about the job.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.Job_params? Params { get; set; }
@@ -55,11 +49,11 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.Job_params Params { get; set; }
 #endif
-        /// <summary>The priority of the job. A lower number means a higher priority. 1 is the lowest possible number.</summary>
+        /// <summary>The priority of the job. Lower numeric values indicate higher priority; the lowest accepted value is ``1`` (highest priority).</summary>
         public double? Priority { get; set; }
-        /// <summary>The status of the job:- ``Ready`` - The job is ready to be run.- ``Running`` - The job is currently running.- ``Success`` - The job has completed successfully.- ``Failure`` - The job has failed.</summary>
+        /// <summary>The status of the job. Possible values:- ``Ready`` - The job is ready to be run.- ``Running`` - The job is currently running.- ``Success`` - The job has completed successfully.- ``Failure`` - The job has failed.</summary>
         public global::VaultDataApi.Models.Job_status? Status { get; set; }
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this job.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -94,7 +88,7 @@ namespace VaultDataApi.Models
             {
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "isOnSite", n => { IsOnSite = n.GetStringValue(); } },
+                { "isOnSite", n => { IsOnSite = n.GetBoolValue(); } },
                 { "jobType", n => { JobType = n.GetStringValue(); } },
                 { "params", n => { Params = n.GetObjectValue<global::VaultDataApi.Models.Job_params>(global::VaultDataApi.Models.Job_params.CreateFromDiscriminatorValue); } },
                 { "priority", n => { Priority = n.GetDoubleValue(); } },
@@ -111,7 +105,7 @@ namespace VaultDataApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("id", Id);
-            writer.WriteStringValue("isOnSite", IsOnSite);
+            writer.WriteBoolValue("isOnSite", IsOnSite);
             writer.WriteStringValue("jobType", JobType);
             writer.WriteObjectValue<global::VaultDataApi.Models.Job_params>("params", Params);
             writer.WriteDoubleValue("priority", Priority);

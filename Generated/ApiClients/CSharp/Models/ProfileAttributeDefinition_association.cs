@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace VaultDataApi.Models
 {
-    /// <summary>The association type.</summary>
+    /// <summary>Specifies which directory objects may use this profile attribute definition. Possible values:- ``None`` - Not associated with users or groups.- ``User`` - Applies to user profiles.- ``Group`` - Applies to group profiles.- ``All`` - Applies to both users and groups.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ProfileAttributeDefinition_association
     {

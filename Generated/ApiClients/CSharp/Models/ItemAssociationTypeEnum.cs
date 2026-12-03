@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace VaultDataApi.Models
 {
-    /// <summary>Item File Link Types.</summary>
+    /// <summary>Describes how an item links to a file version. Possible values:- ``Primary`` - Primary item-to-file association.- ``Secondary`` - Secondary association.- ``Tertiary`` - Tertiary association.- ``StandardComponent`` - Standard component row in a BOM context.- ``PrimarySub`` - Primary sub-component association.- ``SecondarySub`` - Secondary sub-component association.- ``PinnedAttachment`` - Pinned attachment association.- ``NotPinnedAttachment`` - Attachment that is not pinned.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum ItemAssociationTypeEnum
     {

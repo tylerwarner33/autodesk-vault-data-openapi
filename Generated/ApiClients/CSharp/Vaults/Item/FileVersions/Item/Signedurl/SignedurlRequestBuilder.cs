@@ -34,7 +34,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Signedurl
         {
         }
         /// <summary>
-        /// A time-limited, cryptographically signed URL providing secure access to download a file resource. Endpoint allows generation of signed download url for given file version Id. 
+        /// Generates a time-limited, cryptographically signed URL that provides secure access to download the file resource for the specified file version ID.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Vaults.Item.FileVersions.Item.Signedurl.SignedurlGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Signedurl
             return await RequestAdapter.SendAsync<global::VaultDataApi.Vaults.Item.FileVersions.Item.Signedurl.SignedurlGetResponse>(requestInfo, global::VaultDataApi.Vaults.Item.FileVersions.Item.Signedurl.SignedurlGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// A time-limited, cryptographically signed URL providing secure access to download a file resource. Endpoint allows generation of signed download url for given file version Id. 
+        /// Generates a time-limited, cryptographically signed URL that provides secure access to download the file resource for the specified file version ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -91,12 +91,12 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Signedurl
             return new global::VaultDataApi.Vaults.Item.FileVersions.Item.Signedurl.SignedurlRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// A time-limited, cryptographically signed URL providing secure access to download a file resource. Endpoint allows generation of signed download url for given file version Id. 
+        /// Generates a time-limited, cryptographically signed URL that provides secure access to download the file resource for the specified file version ID.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SignedurlRequestBuilderGetQueryParameters 
         {
-            /// <summary>Specify the content disposition of the response header. Pass in &apos;inline&apos; to allow the file to be displayed inside the web page; &apos;attachment&apos; or null to save the file. Other values would be directly used as it is, but the behavior can&apos;t be guaranteed.</summary>
+            /// <summary>The Content-Disposition header value to apply to the response.- ``inline``: The file is displayed inside the web page.- ``attachment`` (or ``null``): The file is saved as a download.Any other value is passed through as-is, but the resulting browser behavior is not guaranteed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("contentDisposition")]
@@ -106,10 +106,10 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Signedurl
             [QueryParameter("contentDisposition")]
             public string ContentDisposition { get; set; }
 #endif
-            /// <summary>Duration for the signed url to be valid in seconds. Max allowed time is 180 seconds. Ex: expirationTime=120  </summary>
+            /// <summary>The duration in seconds for which the signed URL remains valid. The maximum allowed value is 180 seconds. Example: ``expirationTime=120``.</summary>
             [QueryParameter("expirationTime")]
             public int? ExpirationTime { get; set; }
-            /// <summary>When current file is a dwf associated to an Item, directly or as a CAD file&apos;s visualization attachment, to download its watermarked version, supply this File Version&apos;s id or its CAD File Version&apos;s id as the watermark source.</summary>
+            /// <summary>The file version ID (or CAD file version ID) to use as the watermark source. Supply this when the current file is a DWF associated with an Item, either directly or as a CAD file&apos;s visualization attachment, and you want to download its watermarked version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("wmSrcFileVerId")]
@@ -119,7 +119,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Signedurl
             [QueryParameter("wmSrcFileVerId")]
             public string WmSrcFileVerId { get; set; }
 #endif
-            /// <summary>When current file is a dwf associated to an Item, to download its watermarked version, supply this Item Version&apos;s id as the watermark source.</summary>
+            /// <summary>The item version ID to use as the watermark source. Supply this when the current file is a DWF associated with an Item and you want to download its watermarked version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("wmSrcItemVerId")]

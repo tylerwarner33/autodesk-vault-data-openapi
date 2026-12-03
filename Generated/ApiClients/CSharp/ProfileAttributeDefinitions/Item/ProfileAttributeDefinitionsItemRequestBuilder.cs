@@ -34,7 +34,7 @@ namespace VaultDataApi.ProfileAttributeDefinitions.Item
         {
         }
         /// <summary>
-        /// Get profile attribute definition by its ID
+        /// Retrieves a profile attribute definition by its ID.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.ProfileAttributeDefinition"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace VaultDataApi.ProfileAttributeDefinitions.Item
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.ProfileAttributeDefinition>(requestInfo, global::VaultDataApi.Models.ProfileAttributeDefinition.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get profile attribute definition by its ID
+        /// Retrieves a profile attribute definition by its ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -34,7 +34,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Svf.BubbleJson
         {
         }
         /// <summary>
-        /// This endpoint should be invoked only for DWF/DWFx file. Retrieves the bubble.json file, which serves as the root file for the Autodesk Large Model Viewer (LMV) format. It provides essential metadata and structure information required to render 2D/3D models or other complex visualizations in the LMV viewer.Note: When requesting this endpoint for a file version first time, the server would trigger a low priority job in background to generate the bubble.json and other LMV related visualization files, which will be cached for subsequent use. Subsequent calls to this endpoint will retrieve the bubble.json from the cache directly.In order to get the associated DWF/DWFx file (if available) for a CAD file, &quot;visualization-attachments&quot; endpoint should be used.
+        /// Retrieves the bubble.json file, which serves as the root file for the Autodesk Large Model Viewer (LMV) format, when the file version is DWF or DWFx. It provides essential metadata and structure information required to render 2D/3D models or other complex visualizations in the LMV viewer.**Note:** The first call to this operation for a given file version triggers a low-priority background job that generates the ``bubble.json`` and other LMV visualization files. The generated files are cached, and subsequent calls retrieve the ``bubble.json`` from the cache directly.To retrieve the associated DWF or DWFx file (if available) for a CAD file, use the **Get Visualization Attachments** operation.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Vaults.Item.FileVersions.Item.Svf.BubbleJson.BubbleGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Svf.BubbleJson
             return await RequestAdapter.SendAsync<global::VaultDataApi.Vaults.Item.FileVersions.Item.Svf.BubbleJson.BubbleGetResponse>(requestInfo, global::VaultDataApi.Vaults.Item.FileVersions.Item.Svf.BubbleJson.BubbleGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// This endpoint should be invoked only for DWF/DWFx file. Retrieves the bubble.json file, which serves as the root file for the Autodesk Large Model Viewer (LMV) format. It provides essential metadata and structure information required to render 2D/3D models or other complex visualizations in the LMV viewer.Note: When requesting this endpoint for a file version first time, the server would trigger a low priority job in background to generate the bubble.json and other LMV related visualization files, which will be cached for subsequent use. Subsequent calls to this endpoint will retrieve the bubble.json from the cache directly.In order to get the associated DWF/DWFx file (if available) for a CAD file, &quot;visualization-attachments&quot; endpoint should be used.
+        /// Retrieves the bubble.json file, which serves as the root file for the Autodesk Large Model Viewer (LMV) format, when the file version is DWF or DWFx. It provides essential metadata and structure information required to render 2D/3D models or other complex visualizations in the LMV viewer.**Note:** The first call to this operation for a given file version triggers a low-priority background job that generates the ``bubble.json`` and other LMV visualization files. The generated files are cached, and subsequent calls retrieve the ``bubble.json`` from the cache directly.To retrieve the associated DWF or DWFx file (if available) for a CAD file, use the **Get Visualization Attachments** operation.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -91,15 +91,15 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Svf.BubbleJson
             return new global::VaultDataApi.Vaults.Item.FileVersions.Item.Svf.BubbleJson.BubbleJsonRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// This endpoint should be invoked only for DWF/DWFx file. Retrieves the bubble.json file, which serves as the root file for the Autodesk Large Model Viewer (LMV) format. It provides essential metadata and structure information required to render 2D/3D models or other complex visualizations in the LMV viewer.Note: When requesting this endpoint for a file version first time, the server would trigger a low priority job in background to generate the bubble.json and other LMV related visualization files, which will be cached for subsequent use. Subsequent calls to this endpoint will retrieve the bubble.json from the cache directly.In order to get the associated DWF/DWFx file (if available) for a CAD file, &quot;visualization-attachments&quot; endpoint should be used.
+        /// Retrieves the bubble.json file, which serves as the root file for the Autodesk Large Model Viewer (LMV) format, when the file version is DWF or DWFx. It provides essential metadata and structure information required to render 2D/3D models or other complex visualizations in the LMV viewer.**Note:** The first call to this operation for a given file version triggers a low-priority background job that generates the ``bubble.json`` and other LMV visualization files. The generated files are cached, and subsequent calls retrieve the ``bubble.json`` from the cache directly.To retrieve the associated DWF or DWFx file (if available) for a CAD file, use the **Get Visualization Attachments** operation.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BubbleJsonRequestBuilderGetQueryParameters 
         {
-            /// <summary>In a multi-site environment, this field tells if the file should be synched to the local site.``true``: File is not on the local site, it will be copied to the local site.``false``: (Default) File is not copied to the local site.</summary>
+            /// <summary>In a multi-site environment, this field tells if the file should be synced to the local site.``true``: File is not on the local site, it will be copied to the local site.``false``: (Default) File is not copied to the local site.</summary>
             [QueryParameter("allowSync")]
             public bool? AllowSync { get; set; }
-            /// <summary>When current file is a dwf associated to an Item, directly or as a CAD file&apos;s visualization attachment, to download its watermarked version, supply this File Version&apos;s id or its CAD File Version&apos;s id as the watermark source.</summary>
+            /// <summary>The file version ID (or CAD file version ID) to use as the watermark source. Supply this when the current file is a DWF associated with an Item, either directly or as a CAD file&apos;s visualization attachment, and you want to download its watermarked version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("wmSrcFileVerId")]
@@ -109,7 +109,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Svf.BubbleJson
             [QueryParameter("wmSrcFileVerId")]
             public string WmSrcFileVerId { get; set; }
 #endif
-            /// <summary>When current file is a dwf associated to an Item, to download its watermarked version, supply this Item Version&apos;s id as the watermark source.</summary>
+            /// <summary>The item version ID to use as the watermark source. Supply this when the current file is a DWF associated with an Item and you want to download its watermarked version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("wmSrcItemVerId")]

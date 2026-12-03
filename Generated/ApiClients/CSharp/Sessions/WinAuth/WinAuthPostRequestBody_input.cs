@@ -22,7 +22,7 @@ namespace VaultDataApi.Sessions.WinAuth
 #else
         public string AppCode { get; set; }
 #endif
-        /// <summary>The knowledge vault to sign in to.</summary>
+        /// <summary>The Knowledge Vault to sign in to.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Vault { get; set; }

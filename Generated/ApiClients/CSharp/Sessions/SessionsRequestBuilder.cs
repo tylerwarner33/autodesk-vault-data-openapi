@@ -53,7 +53,7 @@ namespace VaultDataApi.Sessions
         {
         }
         /// <summary>
-        /// Create a new session with the input username/password and vault name
+        /// Creates a new session using the supplied user name, password, and Knowledge Vault name.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.Session"/></returns>
         /// <param name="body">The request body</param>
@@ -61,6 +61,7 @@ namespace VaultDataApi.Sessions
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -77,12 +78,13 @@ namespace VaultDataApi.Sessions
             {
                 { "400", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "401", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.Session>(requestInfo, global::VaultDataApi.Models.Session.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new session with the input username/password and vault name
+        /// Creates a new session using the supplied user name, password, and Knowledge Vault name.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

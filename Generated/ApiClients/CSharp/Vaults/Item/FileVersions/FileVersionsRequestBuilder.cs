@@ -35,7 +35,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FileVersionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/vaults/{%2Did}/file-versions{?cursorState*,filter%5BCategoryName%5D*,filter%5BCheckoutUserName%5D*,filter%5BCreateUserName%5D*,filter%5BState%5D*,limit*,option%5BextendedModels%5D*,option%5BlatestOnly%5D*,option%5BpropDefIds%5D*,option%5BreleasedFilesOnly%5D*,q*,sort*}", pathParameters)
+        public FileVersionsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/vaults/{%2Did}/file-versions{?cursorState*,filter%5BCategoryName%5D*,filter%5BCheckoutUserName%5D*,filter%5BCreateUserName%5D*,filter%5Bstate%5D*,limit*,option%5BextendedModels%5D*,option%5BlatestOnly%5D*,option%5BpropDefIds%5D*,option%5BreleasedFilesOnly%5D*,q*,sort*}", pathParameters)
         {
         }
         /// <summary>
@@ -43,13 +43,13 @@ namespace VaultDataApi.Vaults.Item.FileVersions
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FileVersionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/vaults/{%2Did}/file-versions{?cursorState*,filter%5BCategoryName%5D*,filter%5BCheckoutUserName%5D*,filter%5BCreateUserName%5D*,filter%5BState%5D*,limit*,option%5BextendedModels%5D*,option%5BlatestOnly%5D*,option%5BpropDefIds%5D*,option%5BreleasedFilesOnly%5D*,q*,sort*}", rawUrl)
+        public FileVersionsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/vaults/{%2Did}/file-versions{?cursorState*,filter%5BCategoryName%5D*,filter%5BCheckoutUserName%5D*,filter%5BCreateUserName%5D*,filter%5Bstate%5D*,limit*,option%5BextendedModels%5D*,option%5BlatestOnly%5D*,option%5BpropDefIds%5D*,option%5BreleasedFilesOnly%5D*,q*,sort*}", rawUrl)
         {
         }
         /// <summary>
-        /// Get list of file versions based on a set of conditions.
+        /// Retrieves a list of file versions based on a set of conditions.
         /// </summary>
-        /// <returns>A <see cref="global::VaultDataApi.Models.FileVersionCollection"/></returns>
+        /// <returns>A <see cref="global::VaultDataApi.Models.FileVersionResults"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 400 status code</exception>
@@ -57,11 +57,11 @@ namespace VaultDataApi.Vaults.Item.FileVersions
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::VaultDataApi.Models.FileVersionCollection?> GetAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.FileVersions.FileVersionsRequestBuilder.FileVersionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::VaultDataApi.Models.FileVersionResults?> GetAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.FileVersions.FileVersionsRequestBuilder.FileVersionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::VaultDataApi.Models.FileVersionCollection> GetAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.FileVersions.FileVersionsRequestBuilder.FileVersionsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::VaultDataApi.Models.FileVersionResults> GetAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.FileVersions.FileVersionsRequestBuilder.FileVersionsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -71,10 +71,10 @@ namespace VaultDataApi.Vaults.Item.FileVersions
                 { "401", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::VaultDataApi.Models.FileVersionCollection>(requestInfo, global::VaultDataApi.Models.FileVersionCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::VaultDataApi.Models.FileVersionResults>(requestInfo, global::VaultDataApi.Models.FileVersionResults.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get list of file versions based on a set of conditions.
+        /// Retrieves a list of file versions based on a set of conditions.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -102,12 +102,12 @@ namespace VaultDataApi.Vaults.Item.FileVersions
             return new global::VaultDataApi.Vaults.Item.FileVersions.FileVersionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get list of file versions based on a set of conditions.
+        /// Retrieves a list of file versions based on a set of conditions.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FileVersionsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Indicates the state of the cursor for pagination. Use this parameter to navigate through paged results</summary>
+            /// <summary>The cursor token used to fetch the next page of results. Pass the value returned in ``pagination.nextUrl`` from the previous response to continue paging.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cursorState")]
@@ -117,7 +117,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions
             [QueryParameter("cursorState")]
             public string CursorState { get; set; }
 #endif
-            /// <summary>Search filter to include only file versions that match CategoryName property.  e.g. filter[CategoryName]=Office</summary>
+            /// <summary>A filter that includes only file versions matching the specified category. Example: ``filter[CategoryName]=Office``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("filter%5BCategoryName%5D")]
@@ -127,7 +127,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions
             [QueryParameter("filter%5BCategoryName%5D")]
             public string FilterCategoryName { get; set; }
 #endif
-            /// <summary>Search filter to include only file versions that match CheckoutUserName property.  e.g. filter[CheckoutUserName]=userA</summary>
+            /// <summary>A filter that includes only file versions checked out by the specified user. Example: ``filter[CheckoutUserName]=userA``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("filter%5BCheckoutUserName%5D")]
@@ -137,7 +137,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions
             [QueryParameter("filter%5BCheckoutUserName%5D")]
             public string FilterCheckoutUserName { get; set; }
 #endif
-            /// <summary>Search filter to include only file versions that matchCreateUserName property.  e.g. filter[CreateUserName]=userA</summary>
+            /// <summary>A filter that includes only file versions created by the specified user. Example: ``filter[CreateUserName]=userA``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("filter%5BCreateUserName%5D")]
@@ -147,26 +147,26 @@ namespace VaultDataApi.Vaults.Item.FileVersions
             [QueryParameter("filter%5BCreateUserName%5D")]
             public string FilterCreateUserName { get; set; }
 #endif
-            /// <summary>Search filter to include only file versions that match state property.  e.g. filter[state]=Review</summary>
+            /// <summary>A filter that includes only file versions matching the specified lifecycle state. Example: ``filter[state]=Review``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-            [QueryParameter("filter%5BState%5D")]
-            public string? FilterState { get; set; }
+            [QueryParameter("filter%5Bstate%5D")]
+            public string? Filterstate { get; set; }
 #nullable restore
 #else
-            [QueryParameter("filter%5BState%5D")]
-            public string FilterState { get; set; }
+            [QueryParameter("filter%5Bstate%5D")]
+            public string Filterstate { get; set; }
 #endif
-            /// <summary>Specifies the number of results to return per page. Maximum limit is controlled by &quot;Page size conifguration&quot; settingwhich could be updated using ADMS (&quot;Global Setting&quot; -&gt; &quot;Page size conifguration&quot;).</summary>
+            /// <summary>The maximum number of results to return per page. Defaults to ``100``.The hard upper bound is controlled by the **Page size configuration** setting, which an administrator can update through ADMS (**Global Setting** -&gt; **Page size configuration**).</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>``true``: The response will include additional detailed information for each entity. Examples include:- For folders (getFolders), it will return `FolderExtended` instead of `Folder`, which includes additional information such as the parent folder.- For file versions (getFileVersions), it will return `FileVersionExtended` instead of `FileVersion`, which includes extra details like the checkout user ID.- For change orders (getChangeOrders), it will return `ChangeOrderExtended` instead of `ChangeOrder`, which provides further information such as the list of assignees.- For property definitions (getPropertyDefinitions), it will return `PropertyDefinitionExtended` instead of `PropertyDefinition`, which includes extra details like list values.``false``: (Default) The response will include basic information for each entity.</summary>
+            /// <summary>``true``: The response will include additional detailed information for each entity. Examples include:- For folders (getFolders), it will return ``FolderExtended`` instead of ``Folder``, which includes additional information such as the parent folder.- For file versions (getFileVersions), it will return ``FileVersionExtended`` instead of ``FileVersion``, which includes extra details like the checkout user ID.- For change orders (getChangeOrders), it will return ``ChangeOrderExtended`` instead of ``ChangeOrder``, which provides further information such as the list of assignees.- For property definitions (getPropertyDefinitions), it will return ``PropertyDefinitionExtended`` instead of ``PropertyDefinition``, which includes extra details like list values.``false``: (Default) The response will include basic information for each entity.</summary>
             [QueryParameter("option%5BextendedModels%5D")]
             public bool? OptionextendedModels { get; set; }
             /// <summary>``true``: (Default) Include only the latest version.``false``: Include all versions.</summary>
             [QueryParameter("option%5BlatestOnly%5D")]
             public bool? OptionlatestOnly { get; set; }
-            /// <summary>The properties that need to be returned. property ids separated by &apos;,&apos;, e.g. &apos;1,2,3&apos; &apos;all&apos; means return all properties.</summary>
+            /// <summary>The properties to include in the response. Provide a comma-separated list of property definition IDs (for example, ``1,2,3``) or pass ``all`` to return every property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("option%5BpropDefIds%5D")]
@@ -179,7 +179,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions
             /// <summary>``true``: Include only file versions that are consumable (released) state.``false``: (Default) Include all file versions.</summary>
             [QueryParameter("option%5BreleasedFilesOnly%5D")]
             public bool? OptionreleasedFilesOnly { get; set; }
-            /// <summary>The value to use for the search. Based on &apos;SearchContent&apos; option, this parameter will either search across all properties  or across all properties and content. Ex: q=Assembly, all objects that contain &apos;Assembly&apos; within their properties will be returned. </summary>
+            /// <summary>The value to search for. By default, Vault searches across all properties of the entity.When the ``option[searchContent]`` query parameter is ``true``, Vault searches both properties and content.Example: ``q=Assembly`` returns all objects whose properties (or content, if enabled) contain ``Assembly``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("q")]
@@ -189,7 +189,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions
             [QueryParameter("q")]
             public string Q { get; set; }
 #endif
-            /// <summary>Specifies sorting criteria for search results. Format: {propertyDefSysName} {sort-order} Accepted values for sort-order: asc, desc.  Ex: sort = Revision desc,Name asc</summary>
+            /// <summary>The sorting criteria for the results. Supports multi-sort with one or more comma-separated entries.Each entry takes the form ``{propertyDefSysName} {sort-order}``, where ``sort-order`` is ``asc`` or ``desc``. Example: ``sort=Revision desc,Name asc``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("sort")]

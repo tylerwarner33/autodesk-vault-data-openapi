@@ -8,12 +8,12 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// property definition object
+    /// Contains extended property definition data, including enumerated list values where applicable.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PropertyDefinitionExtended : global::VaultDataApi.Models.PropertyDefinition, IParsable
     {
-        /// <summary>Array of possible values for properties based on this property definition</summary>
+        /// <summary>An array of possible values for properties based on this property definition.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? ListValues { get; set; }

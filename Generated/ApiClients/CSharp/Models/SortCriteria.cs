@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Sort criteria object.
+    /// Specifies sorting instructions referencing a property definition URL and ascending flag.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SortCriteria : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>If true, the sort is ascending. If false, the sort is descending.</summary>
+        /// <summary>``true``: Sort results in ascending order.``false``: Sort results in descending order.</summary>
         public bool? Ascending { get; set; }
         /// <summary>URL string to the property definition</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

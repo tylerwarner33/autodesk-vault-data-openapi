@@ -34,13 +34,14 @@ namespace VaultDataApi.Vaults.Item.Files.Item.Versions
         {
         }
         /// <summary>
-        /// Get file versions history for given file. Based on option[history] and option[revision] values, following will be the behavior:When revision is AllRevision: either all file versions (history=All) or all file versions that are in consumable state (history=ReleasedOnly) or all file versions that are either highest version in revision or consumable state is returned (history=ReleasedAndRevisionTip).When revision is CurrentRevision: either all file versions in the same revision (history=All) or all file versions in same revision that are in consumable state (history=ReleasedOnly) or all file versions in same revision that are either highest version in revision or consumable state is returned (history=ReleasedAndRevisionTip).
+        /// Retrieves the version history of the specified file.The result depends on the combination of ``option[revision]`` and ``option[history]``:**When ``option[revision]`` is ``AllRevision``:**- ``option[history]=All`` - Returns every file version across all revisions.- ``option[history]=ReleasedOnly`` - Returns only file versions in a consumable (released) state.- ``option[history]=ReleasedAndRevisionTip`` - Returns file versions that are either the revision tip or in a consumable state.**When ``option[revision]`` is ``CurrentRevision``:**- ``option[history]=All`` - Returns every file version within the current revision.- ``option[history]=ReleasedOnly`` - Returns only file versions in the current revision that are in a consumable state.- ``option[history]=ReleasedAndRevisionTip`` - Returns file versions in the current revision that are either the revision tip or in a consumable state.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.FileVersionCollection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -56,12 +57,13 @@ namespace VaultDataApi.Vaults.Item.Files.Item.Versions
             {
                 { "400", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "401", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.FileVersionCollection>(requestInfo, global::VaultDataApi.Models.FileVersionCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get file versions history for given file. Based on option[history] and option[revision] values, following will be the behavior:When revision is AllRevision: either all file versions (history=All) or all file versions that are in consumable state (history=ReleasedOnly) or all file versions that are either highest version in revision or consumable state is returned (history=ReleasedAndRevisionTip).When revision is CurrentRevision: either all file versions in the same revision (history=All) or all file versions in same revision that are in consumable state (history=ReleasedOnly) or all file versions in same revision that are either highest version in revision or consumable state is returned (history=ReleasedAndRevisionTip).
+        /// Retrieves the version history of the specified file.The result depends on the combination of ``option[revision]`` and ``option[history]``:**When ``option[revision]`` is ``AllRevision``:**- ``option[history]=All`` - Returns every file version across all revisions.- ``option[history]=ReleasedOnly`` - Returns only file versions in a consumable (released) state.- ``option[history]=ReleasedAndRevisionTip`` - Returns file versions that are either the revision tip or in a consumable state.**When ``option[revision]`` is ``CurrentRevision``:**- ``option[history]=All`` - Returns every file version within the current revision.- ``option[history]=ReleasedOnly`` - Returns only file versions in the current revision that are in a consumable state.- ``option[history]=ReleasedAndRevisionTip`` - Returns file versions in the current revision that are either the revision tip or in a consumable state.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -89,12 +91,12 @@ namespace VaultDataApi.Vaults.Item.Files.Item.Versions
             return new global::VaultDataApi.Vaults.Item.Files.Item.Versions.VersionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get file versions history for given file. Based on option[history] and option[revision] values, following will be the behavior:When revision is AllRevision: either all file versions (history=All) or all file versions that are in consumable state (history=ReleasedOnly) or all file versions that are either highest version in revision or consumable state is returned (history=ReleasedAndRevisionTip).When revision is CurrentRevision: either all file versions in the same revision (history=All) or all file versions in same revision that are in consumable state (history=ReleasedOnly) or all file versions in same revision that are either highest version in revision or consumable state is returned (history=ReleasedAndRevisionTip).
+        /// Retrieves the version history of the specified file.The result depends on the combination of ``option[revision]`` and ``option[history]``:**When ``option[revision]`` is ``AllRevision``:**- ``option[history]=All`` - Returns every file version across all revisions.- ``option[history]=ReleasedOnly`` - Returns only file versions in a consumable (released) state.- ``option[history]=ReleasedAndRevisionTip`` - Returns file versions that are either the revision tip or in a consumable state.**When ``option[revision]`` is ``CurrentRevision``:**- ``option[history]=All`` - Returns every file version within the current revision.- ``option[history]=ReleasedOnly`` - Returns only file versions in the current revision that are in a consumable state.- ``option[history]=ReleasedAndRevisionTip`` - Returns file versions in the current revision that are either the revision tip or in a consumable state.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class VersionsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Indicates the state of the cursor for pagination. Use this parameter to navigate through paged results</summary>
+            /// <summary>The cursor token used to fetch the next page of results. Pass the value returned in ``pagination.nextUrl`` from the previous response to continue paging.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cursorState")]
@@ -104,22 +106,22 @@ namespace VaultDataApi.Vaults.Item.Files.Item.Versions
             [QueryParameter("cursorState")]
             public string CursorState { get; set; }
 #endif
-            /// <summary>``true``: Return latest file version at top.``false``: (Default) Return latest file version at bottom.</summary>
+            /// <summary>Indicates whether the latest file version is returned first.``true``: Return the latest file version at the top.``false``: (Default) Return the latest file version at the bottom.</summary>
             [QueryParameter("descending")]
             public bool? Descending { get; set; }
-            /// <summary>Specifies the number of results to return per page. Maximum limit is controlled by &quot;Page size conifguration&quot; settingwhich could be updated using ADMS (&quot;Global Setting&quot; -&gt; &quot;Page size conifguration&quot;).</summary>
+            /// <summary>The maximum number of results to return per page. Defaults to ``100``.The hard upper bound is controlled by the **Page size configuration** setting, which an administrator can update through ADMS (**Global Setting** -&gt; **Page size configuration**).</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>``true``: The response will include additional detailed information for each entity. Examples include:- For folders (getFolders), it will return `FolderExtended` instead of `Folder`, which includes additional information such as the parent folder.- For file versions (getFileVersions), it will return `FileVersionExtended` instead of `FileVersion`, which includes extra details like the checkout user ID.- For change orders (getChangeOrders), it will return `ChangeOrderExtended` instead of `ChangeOrder`, which provides further information such as the list of assignees.- For property definitions (getPropertyDefinitions), it will return `PropertyDefinitionExtended` instead of `PropertyDefinition`, which includes extra details like list values.``false``: (Default) The response will include basic information for each entity.</summary>
+            /// <summary>``true``: The response will include additional detailed information for each entity. Examples include:- For folders (getFolders), it will return ``FolderExtended`` instead of ``Folder``, which includes additional information such as the parent folder.- For file versions (getFileVersions), it will return ``FileVersionExtended`` instead of ``FileVersion``, which includes extra details like the checkout user ID.- For change orders (getChangeOrders), it will return ``ChangeOrderExtended`` instead of ``ChangeOrder``, which provides further information such as the list of assignees.- For property definitions (getPropertyDefinitions), it will return ``PropertyDefinitionExtended`` instead of ``PropertyDefinition``, which includes extra details like list values.``false``: (Default) The response will include basic information for each entity.</summary>
             [QueryParameter("option%5BextendedModels%5D")]
             public bool? OptionextendedModels { get; set; }
-            /// <summary>Allow option is: All, ReleasedOnly or ReleasedAndRevisionTip. Default value is All</summary>
+            /// <summary>The scope of file versions to include in the history. Possible values:- ``All`` (Default) - Include every iteration in scope.- ``ReleasedOnly`` - Include only iterations in a consumable (released) state.- ``ReleasedAndRevisionTip`` - Include iterations that are either the revision tip or released.</summary>
             [QueryParameter("option%5Bhistory%5D")]
             public global::VaultDataApi.Models.HistoryOptionsEnum? Optionhistory { get; set; }
-            /// <summary>``true``: (Default) Only show the tip released version for each revision.``false``: Show all released versions for each revision.This parameter won&apos;&apos;t take effect if option[history]=All</summary>
+            /// <summary>Indicates whether only the tip released version is shown for each revision.``true``: (Default) Only show the tip released version for each revision.``false``: Show all released versions for each revision.This parameter has no effect when ``option[history]=All``.</summary>
             [QueryParameter("option%5BonlyShowTipReleasedForEachRev%5D")]
             public bool? OptiononlyShowTipReleasedForEachRev { get; set; }
-            /// <summary>The properties that need to be returned. property ids separated by &apos;,&apos;, e.g. &apos;1,2,3&apos; &apos;all&apos; means return all properties.</summary>
+            /// <summary>The properties to include in the response. Provide a comma-separated list of property definition IDs (for example, ``1,2,3``) or pass ``all`` to return every property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("option%5BpropDefIds%5D")]
@@ -129,7 +131,7 @@ namespace VaultDataApi.Vaults.Item.Files.Item.Versions
             [QueryParameter("option%5BpropDefIds%5D")]
             public string OptionpropDefIds { get; set; }
 #endif
-            /// <summary>Allow option is: AllRevision or CurrentRevision. Default value is AllRevision</summary>
+            /// <summary>The revision scope for the history query. Possible values:- ``AllRevision`` (Default) - Include all revisions.- ``CurrentRevision`` - Restrict results to the current revision only.</summary>
             [QueryParameter("option%5Brevision%5D")]
             public global::VaultDataApi.Models.RevisionOptionsEnum? Optionrevision { get; set; }
         }

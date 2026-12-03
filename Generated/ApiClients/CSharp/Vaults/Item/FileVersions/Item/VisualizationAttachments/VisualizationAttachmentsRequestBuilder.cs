@@ -34,7 +34,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.VisualizationAttachments
         {
         }
         /// <summary>
-        /// Get the visualization attachments for file version id.
+        /// Retrieves the visualization attachments for the specified file version.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.FileVersionCollection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.VisualizationAttachments
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.FileVersionCollection>(requestInfo, global::VaultDataApi.Models.FileVersionCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the visualization attachments for file version id.
+        /// Retrieves the visualization attachments for the specified file version.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -91,12 +91,12 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.VisualizationAttachments
             return new global::VaultDataApi.Vaults.Item.FileVersions.Item.VisualizationAttachments.VisualizationAttachmentsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get the visualization attachments for file version id.
+        /// Retrieves the visualization attachments for the specified file version.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class VisualizationAttachmentsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Indicates the state of the cursor for pagination. Use this parameter to navigate through paged results</summary>
+            /// <summary>The cursor token used to fetch the next page of results. Pass the value returned in ``pagination.nextUrl`` from the previous response to continue paging.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cursorState")]
@@ -106,7 +106,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.VisualizationAttachments
             [QueryParameter("cursorState")]
             public string CursorState { get; set; }
 #endif
-            /// <summary>Specifies the number of results to return per page. Maximum limit is controlled by &quot;Page size conifguration&quot; settingwhich could be updated using ADMS (&quot;Global Setting&quot; -&gt; &quot;Page size conifguration&quot;).</summary>
+            /// <summary>The maximum number of results to return per page. Defaults to ``100``.The hard upper bound is controlled by the **Page size configuration** setting, which an administrator can update through ADMS (**Global Setting** -&gt; **Page size configuration**).</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
         }

@@ -34,7 +34,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Thumbnail
         {
         }
         /// <summary>
-        /// Get thumbnail for given file version Id
+        /// Retrieves the thumbnail for the specified file version.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Thumbnail
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get thumbnail for given file version Id
+        /// Retrieves the thumbnail for the specified file version.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

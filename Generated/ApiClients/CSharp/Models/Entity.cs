@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// A generic entity object with all supported fields.
+    /// Contains a generic entity representation with every field the API supports for mixed search results.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Entity : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Category information  about this entity</summary>
+        /// <summary>The category assigned to this entity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Category { get; set; }
@@ -23,25 +23,13 @@ namespace VaultDataApi.Models
 #else
         public string Category { get; set; }
 #endif
-        /// <summary>Category color</summary>
+        /// <summary>The color of the category.</summary>
         public double? CategoryColor { get; set; }
-        /// <summary>The checkinDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CheckinDate { get; set; }
-#nullable restore
-#else
-        public string CheckinDate { get; set; }
-#endif
-        /// <summary>The checkoutDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CheckoutDate { get; set; }
-#nullable restore
-#else
-        public string CheckoutDate { get; set; }
-#endif
-        /// <summary>The checkoutUserName property</summary>
+        /// <summary>The date and time when this entity was checked in.</summary>
+        public DateTimeOffset? CheckinDate { get; set; }
+        /// <summary>The date and time when this entity was checked out.</summary>
+        public DateTimeOffset? CheckoutDate { get; set; }
+        /// <summary>The user name of the user who currently has this entity checked out.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CheckoutUserName { get; set; }
@@ -49,7 +37,7 @@ namespace VaultDataApi.Models
 #else
         public string CheckoutUserName { get; set; }
 #endif
-        /// <summary>The children property</summary>
+        /// <summary>The URI to retrieve child entities.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Children { get; set; }
@@ -57,15 +45,9 @@ namespace VaultDataApi.Models
 #else
         public string Children { get; set; }
 #endif
-        /// <summary>Tells the date and time that this version of the entity was created in the Vault.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CreateDate { get; set; }
-#nullable restore
-#else
-        public string CreateDate { get; set; }
-#endif
-        /// <summary>The createUserName property</summary>
+        /// <summary>The date and time when this version of the entity was created in the Vault.</summary>
+        public DateTimeOffset? CreateDate { get; set; }
+        /// <summary>The user name of the user who created this entity version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CreateUserName { get; set; }
@@ -73,7 +55,7 @@ namespace VaultDataApi.Models
 #else
         public string CreateUserName { get; set; }
 #endif
-        /// <summary>The entityType property</summary>
+        /// <summary>The type of entity represented by this result.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EntityType { get; set; }
@@ -81,7 +63,7 @@ namespace VaultDataApi.Models
 #else
         public string EntityType { get; set; }
 #endif
-        /// <summary>The file property</summary>
+        /// <summary>The file object associated with this entity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.FileObject? File { get; set; }
@@ -89,7 +71,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.FileObject File { get; set; }
 #endif
-        /// <summary>The full vault path if Entity is a folder</summary>
+        /// <summary>The full Vault path of this entity when it is a folder.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FullName { get; set; }
@@ -97,9 +79,9 @@ namespace VaultDataApi.Models
 #else
         public string FullName { get; set; }
 #endif
-        /// <summary>The hasVisualizationAttachment property</summary>
+        /// <summary>Indicates whether a visualization attachment is available for this entity.``true``: A visualization attachment is available.``false``: A visualization attachment is not available.</summary>
         public bool? HasVisualizationAttachment { get; set; }
-        /// <summary>A unique identifier for the object</summary>
+        /// <summary>The unique identifier of the entity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -107,15 +89,15 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The isCheckedOut property</summary>
+        /// <summary>Indicates whether the latest version of this entity is checked out.``true``: The latest version is checked out.``false``: The latest version is not checked out.</summary>
         public bool? IsCheckedOut { get; set; }
-        /// <summary>The isCloaked property</summary>
+        /// <summary>Indicates whether this entity is cloaked.``true``: This entity is cloaked.``false``: This entity is not cloaked.</summary>
         public bool? IsCloaked { get; set; }
-        /// <summary>The isLibrary property</summary>
+        /// <summary>Indicates whether this entity belongs to a library.``true``: This entity belongs to a library.``false``: This entity does not belong to a library.</summary>
         public bool? IsLibrary { get; set; }
-        /// <summary>The isReadOnly property</summary>
+        /// <summary>Indicates whether this entity is read-only for the current user.``true``: This entity is read-only.``false``: This entity is editable.</summary>
         public bool? IsReadOnly { get; set; }
-        /// <summary>Item object.</summary>
+        /// <summary>The item object associated with this entity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.Item? Item { get; set; }
@@ -123,15 +105,9 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.Item Item { get; set; }
 #endif
-        /// <summary>The lastModifiedDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LastModifiedDate { get; set; }
-#nullable restore
-#else
-        public string LastModifiedDate { get; set; }
-#endif
-        /// <summary>Name of the entity</summary>
+        /// <summary>The date and time when this entity was last modified.</summary>
+        public DateTimeOffset? LastModifiedDate { get; set; }
+        /// <summary>The name of the entity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -139,7 +115,7 @@ namespace VaultDataApi.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The number property</summary>
+        /// <summary>The entity number when this entity type supports numbering.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Number { get; set; }
@@ -147,7 +123,7 @@ namespace VaultDataApi.Models
 #else
         public string Number { get; set; }
 #endif
-        /// <summary>folder object</summary>
+        /// <summary>The parent folder of this entity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.Folder? Parent { get; set; }
@@ -155,7 +131,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.Folder Parent { get; set; }
 #endif
-        /// <summary>The parentFolderId property</summary>
+        /// <summary>The unique identifier of the parent folder.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ParentFolderId { get; set; }
@@ -163,7 +139,7 @@ namespace VaultDataApi.Models
 #else
         public string ParentFolderId { get; set; }
 #endif
-        /// <summary>The properties property</summary>
+        /// <summary>An array of property values for this entity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.Property>? Properties { get; set; }
@@ -171,7 +147,7 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.Property> Properties { get; set; }
 #endif
-        /// <summary>Revision information about this entity.</summary>
+        /// <summary>The revision label for this entity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Revision { get; set; }
@@ -179,9 +155,9 @@ namespace VaultDataApi.Models
 #else
         public string Revision { get; set; }
 #endif
-        /// <summary>The size property</summary>
+        /// <summary>The size of the entity content in bytes.</summary>
         public double? Size { get; set; }
-        /// <summary>The name of the life cycle state for the entity</summary>
+        /// <summary>The name of the lifecycle state for the entity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? State { get; set; }
@@ -191,9 +167,9 @@ namespace VaultDataApi.Models
 #endif
         /// <summary>The color of the state.</summary>
         public double? StateColor { get; set; }
-        /// <summary>The subfolderCount property</summary>
+        /// <summary>The number of immediate subfolders.</summary>
         public double? SubfolderCount { get; set; }
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this entity.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -201,7 +177,7 @@ namespace VaultDataApi.Models
 #else
         public string Url { get; set; }
 #endif
-        /// <summary>Version number if entity is an Iteration object</summary>
+        /// <summary>The version number when the entity is an iteration object.</summary>
         public double? Version { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::VaultDataApi.Models.Entity"/> and sets the default values.
@@ -230,11 +206,11 @@ namespace VaultDataApi.Models
             {
                 { "category", n => { Category = n.GetStringValue(); } },
                 { "categoryColor", n => { CategoryColor = n.GetDoubleValue(); } },
-                { "checkinDate", n => { CheckinDate = n.GetStringValue(); } },
-                { "checkoutDate", n => { CheckoutDate = n.GetStringValue(); } },
+                { "checkinDate", n => { CheckinDate = n.GetDateTimeOffsetValue(); } },
+                { "checkoutDate", n => { CheckoutDate = n.GetDateTimeOffsetValue(); } },
                 { "checkoutUserName", n => { CheckoutUserName = n.GetStringValue(); } },
                 { "children", n => { Children = n.GetStringValue(); } },
-                { "createDate", n => { CreateDate = n.GetStringValue(); } },
+                { "createDate", n => { CreateDate = n.GetDateTimeOffsetValue(); } },
                 { "createUserName", n => { CreateUserName = n.GetStringValue(); } },
                 { "entityType", n => { EntityType = n.GetStringValue(); } },
                 { "file", n => { File = n.GetObjectValue<global::VaultDataApi.Models.FileObject>(global::VaultDataApi.Models.FileObject.CreateFromDiscriminatorValue); } },
@@ -246,7 +222,7 @@ namespace VaultDataApi.Models
                 { "isLibrary", n => { IsLibrary = n.GetBoolValue(); } },
                 { "isReadOnly", n => { IsReadOnly = n.GetBoolValue(); } },
                 { "item", n => { Item = n.GetObjectValue<global::VaultDataApi.Models.Item>(global::VaultDataApi.Models.Item.CreateFromDiscriminatorValue); } },
-                { "lastModifiedDate", n => { LastModifiedDate = n.GetStringValue(); } },
+                { "lastModifiedDate", n => { LastModifiedDate = n.GetDateTimeOffsetValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "number", n => { Number = n.GetStringValue(); } },
                 { "parent", n => { Parent = n.GetObjectValue<global::VaultDataApi.Models.Folder>(global::VaultDataApi.Models.Folder.CreateFromDiscriminatorValue); } },
@@ -270,11 +246,11 @@ namespace VaultDataApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("category", Category);
             writer.WriteDoubleValue("categoryColor", CategoryColor);
-            writer.WriteStringValue("checkinDate", CheckinDate);
-            writer.WriteStringValue("checkoutDate", CheckoutDate);
+            writer.WriteDateTimeOffsetValue("checkinDate", CheckinDate);
+            writer.WriteDateTimeOffsetValue("checkoutDate", CheckoutDate);
             writer.WriteStringValue("checkoutUserName", CheckoutUserName);
             writer.WriteStringValue("children", Children);
-            writer.WriteStringValue("createDate", CreateDate);
+            writer.WriteDateTimeOffsetValue("createDate", CreateDate);
             writer.WriteStringValue("createUserName", CreateUserName);
             writer.WriteStringValue("entityType", EntityType);
             writer.WriteObjectValue<global::VaultDataApi.Models.FileObject>("file", File);
@@ -286,7 +262,7 @@ namespace VaultDataApi.Models
             writer.WriteBoolValue("isLibrary", IsLibrary);
             writer.WriteBoolValue("isReadOnly", IsReadOnly);
             writer.WriteObjectValue<global::VaultDataApi.Models.Item>("item", Item);
-            writer.WriteStringValue("lastModifiedDate", LastModifiedDate);
+            writer.WriteDateTimeOffsetValue("lastModifiedDate", LastModifiedDate);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("number", Number);
             writer.WriteObjectValue<global::VaultDataApi.Models.Folder>("parent", Parent);

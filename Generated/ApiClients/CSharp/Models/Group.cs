@@ -8,23 +8,17 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Group object. A group is a collection of users and other groups.
+    /// Contains a Vault security group. A group is a collection of users and other groups.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Group : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The type of account to retrieve. Allowed values are ActiveDirectory, Vault, and Autodesk.</summary>
+        /// <summary>The authentication types available for this group.</summary>
         public global::VaultDataApi.Models.AuthTypeEnum? AuthTypes { get; set; }
         /// <summary>The date the Group was created.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CreateDate { get; set; }
-#nullable restore
-#else
-        public string CreateDate { get; set; }
-#endif
+        public DateTimeOffset? CreateDate { get; set; }
         /// <summary>The email address (distribution list) for the Group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -41,7 +35,7 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>Is the group active</summary>
+        /// <summary>Indicates whether this group is active.``true``: The group is active.``false``: The group is inactive.</summary>
         public bool? IsActive { get; set; }
         /// <summary>The unique name of the Group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -51,7 +45,7 @@ namespace VaultDataApi.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The systemName property</summary>
+        /// <summary>The internal system name of the group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SystemName { get; set; }
@@ -59,7 +53,7 @@ namespace VaultDataApi.Models
 #else
         public string SystemName { get; set; }
 #endif
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this group.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -93,7 +87,7 @@ namespace VaultDataApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "authTypes", n => { AuthTypes = n.GetEnumValue<global::VaultDataApi.Models.AuthTypeEnum>(); } },
-                { "createDate", n => { CreateDate = n.GetStringValue(); } },
+                { "createDate", n => { CreateDate = n.GetDateTimeOffsetValue(); } },
                 { "emailDL", n => { EmailDL = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isActive", n => { IsActive = n.GetBoolValue(); } },
@@ -110,7 +104,7 @@ namespace VaultDataApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::VaultDataApi.Models.AuthTypeEnum>("authTypes", AuthTypes);
-            writer.WriteStringValue("createDate", CreateDate);
+            writer.WriteDateTimeOffsetValue("createDate", CreateDate);
             writer.WriteStringValue("emailDL", EmailDL);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isActive", IsActive);

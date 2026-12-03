@@ -8,22 +8,16 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Markup object. A markup is a visual annotation that is added to a file.
+    /// Contains markup annotation data tied to a file version. Markup captures visual overlays added by users.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Markup : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The createDateTime property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CreateDateTime { get; set; }
-#nullable restore
-#else
-        public string CreateDateTime { get; set; }
-#endif
-        /// <summary>User object.</summary>
+        /// <summary>The date and time when the markup was created.</summary>
+        public DateTimeOffset? CreateDateTime { get; set; }
+        /// <summary>The user who created this markup.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.User? CreatedByUser { get; set; }
@@ -31,7 +25,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.User CreatedByUser { get; set; }
 #endif
-        /// <summary>The data property</summary>
+        /// <summary>The serialized markup payload.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Data { get; set; }
@@ -39,7 +33,7 @@ namespace VaultDataApi.Models
 #else
         public string Data { get; set; }
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>The unique identifier of the markup.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -47,7 +41,7 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The parentId property</summary>
+        /// <summary>The unique identifier of the parent markup when this markup is a reply.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ParentId { get; set; }
@@ -55,7 +49,7 @@ namespace VaultDataApi.Models
 #else
         public string ParentId { get; set; }
 #endif
-        /// <summary>The thumbnail property</summary>
+        /// <summary>The thumbnail image data or URI for the markup.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Thumbnail { get; set; }
@@ -63,15 +57,9 @@ namespace VaultDataApi.Models
 #else
         public string Thumbnail { get; set; }
 #endif
-        /// <summary>The updateDateTime property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UpdateDateTime { get; set; }
-#nullable restore
-#else
-        public string UpdateDateTime { get; set; }
-#endif
-        /// <summary>User object.</summary>
+        /// <summary>The date and time when the markup was last updated.</summary>
+        public DateTimeOffset? UpdateDateTime { get; set; }
+        /// <summary>The user who last updated this markup.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.User? UpdatedByUser { get; set; }
@@ -79,7 +67,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.User UpdatedByUser { get; set; }
 #endif
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this markup.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -112,13 +100,13 @@ namespace VaultDataApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "createDateTime", n => { CreateDateTime = n.GetStringValue(); } },
+                { "createDateTime", n => { CreateDateTime = n.GetDateTimeOffsetValue(); } },
                 { "createdByUser", n => { CreatedByUser = n.GetObjectValue<global::VaultDataApi.Models.User>(global::VaultDataApi.Models.User.CreateFromDiscriminatorValue); } },
                 { "data", n => { Data = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "parentId", n => { ParentId = n.GetStringValue(); } },
                 { "thumbnail", n => { Thumbnail = n.GetStringValue(); } },
-                { "updateDateTime", n => { UpdateDateTime = n.GetStringValue(); } },
+                { "updateDateTime", n => { UpdateDateTime = n.GetDateTimeOffsetValue(); } },
                 { "updatedByUser", n => { UpdatedByUser = n.GetObjectValue<global::VaultDataApi.Models.User>(global::VaultDataApi.Models.User.CreateFromDiscriminatorValue); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
@@ -130,13 +118,13 @@ namespace VaultDataApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("createDateTime", CreateDateTime);
+            writer.WriteDateTimeOffsetValue("createDateTime", CreateDateTime);
             writer.WriteObjectValue<global::VaultDataApi.Models.User>("createdByUser", CreatedByUser);
             writer.WriteStringValue("data", Data);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("parentId", ParentId);
             writer.WriteStringValue("thumbnail", Thumbnail);
-            writer.WriteStringValue("updateDateTime", UpdateDateTime);
+            writer.WriteDateTimeOffsetValue("updateDateTime", UpdateDateTime);
             writer.WriteObjectValue<global::VaultDataApi.Models.User>("updatedByUser", UpdatedByUser);
             writer.WriteStringValue("url", Url);
             writer.WriteAdditionalData(AdditionalData);

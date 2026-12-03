@@ -19,7 +19,7 @@ namespace VaultDataApi.Users.Item.Accounts
     public partial class AccountsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the VaultDataApi.users.item.accounts.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The account type to retrieve. Possible values:- ``ActiveDirectory`` - The account is backed by Active Directory.- ``Vault`` - The account is backed by Vault.- ``Autodesk`` - The account is backed by Autodesk ID.</param>
         /// <returns>A <see cref="global::VaultDataApi.Users.Item.Accounts.Item.WithAuthTypeItemRequestBuilder"/></returns>
         public global::VaultDataApi.Users.Item.Accounts.Item.WithAuthTypeItemRequestBuilder this[string position]
         {
@@ -47,7 +47,7 @@ namespace VaultDataApi.Users.Item.Accounts
         {
         }
         /// <summary>
-        /// Get all accounts associated with the specified userId.
+        /// Retrieves all accounts associated with the specified user ``id``.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.AccountCollection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -74,7 +74,7 @@ namespace VaultDataApi.Users.Item.Accounts
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.AccountCollection>(requestInfo, global::VaultDataApi.Models.AccountCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get all accounts associated with the specified userId.
+        /// Retrieves all accounts associated with the specified user ``id``.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

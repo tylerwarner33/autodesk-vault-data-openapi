@@ -7,14 +7,15 @@ using System.IO;
 using System;
 namespace VaultDataApi.Models
 {
+    /// <summary>
+    /// Contains the Vault file master identity and referenced file version.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class FileObject : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>file version extended object</summary>
+        /// <summary>The referenced file version details.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.FileVersionExtended? FileVersion { get; set; }
@@ -22,7 +23,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.FileVersionExtended FileVersion { get; set; }
 #endif
-        /// <summary>File MasterId</summary>
+        /// <summary>The unique identifier (master ID) of the file.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -30,7 +31,7 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this file.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -38,7 +39,7 @@ namespace VaultDataApi.Models
 #else
         public string Url { get; set; }
 #endif
-        /// <summary>An enumerated value that specifies the type of version to retrieve.</summary>
+        /// <summary>The version type of the referenced file version.</summary>
         public global::VaultDataApi.Models.VersionTypeEnum? VersionType { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::VaultDataApi.Models.FileObject"/> and sets the default values.

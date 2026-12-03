@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// File association object.
+    /// Contains parent and child file versions for a dependency or attachment association.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class FileAssociation : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>file version extended object</summary>
+        /// <summary>The child file version in this association.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.FileVersionExtended? ChildFile { get; set; }
@@ -23,9 +23,9 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.FileVersionExtended ChildFile { get; set; }
 #endif
-        /// <summary>File association options.</summary>
+        /// <summary>The association type between the parent and child file versions.</summary>
         public global::VaultDataApi.Models.FileAssociationTypeEnum? FileAssocType { get; set; }
-        /// <summary>file version extended object</summary>
+        /// <summary>The parent file version in this association.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.FileVersionExtended? ParentFile { get; set; }

@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Role collection object.
+    /// Contains pagination metadata and security roles returned for the Vault.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RoleCollection : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Cursor-based pagination object.</summary>
+        /// <summary>Contains pagination metadata for this collection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.CursorBasedPagination? Pagination { get; set; }
@@ -23,7 +23,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.CursorBasedPagination Pagination { get; set; }
 #endif
-        /// <summary>The results property</summary>
+        /// <summary>An array of roles.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.Role>? Results { get; set; }

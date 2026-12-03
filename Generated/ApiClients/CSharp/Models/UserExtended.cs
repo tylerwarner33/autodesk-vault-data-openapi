@@ -8,12 +8,12 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// User extended object.
+    /// Contains expanded user metadata including memberships, Knowledge Vault associations, roles, accounts, profiles, audit info, and administration flags.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UserExtended : global::VaultDataApi.Models.User, IParsable
     {
-        /// <summary>Accounts associated with this user. </summary>
+        /// <summary>An array of accounts associated with this user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.Account>? Accounts { get; set; }
@@ -21,7 +21,7 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.Account> Accounts { get; set; }
 #endif
-        /// <summary>The analyticsId property</summary>
+        /// <summary>The analytics identifier associated with this user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AnalyticsId { get; set; }
@@ -29,7 +29,7 @@ namespace VaultDataApi.Models
 #else
         public string AnalyticsId { get; set; }
 #endif
-        /// <summary>Profile attributes of this user. </summary>
+        /// <summary>An array of profile attribute values for this user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.UserExtended_attributes>? Attributes { get; set; }
@@ -37,7 +37,7 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.UserExtended_attributes> Attributes { get; set; }
 #endif
-        /// <summary>User object.</summary>
+        /// <summary>Contains core Vault account metadata returned for directory operations.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.User? CreateUser { get; set; }
@@ -45,7 +45,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.User CreateUser { get; set; }
 #endif
-        /// <summary>First name of the user</summary>
+        /// <summary>The first name of the user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FirstName { get; set; }
@@ -53,7 +53,7 @@ namespace VaultDataApi.Models
 #else
         public string FirstName { get; set; }
 #endif
-        /// <summary>An array of Group objects the user is a direct member of </summary>
+        /// <summary>An array of groups in which the user is a direct member.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.Group>? Groups { get; set; }
@@ -61,9 +61,9 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.Group> Groups { get; set; }
 #endif
-        /// <summary>The isAdministrator property</summary>
+        /// <summary>Indicates whether the user has Vault administrator privileges for this server.``true``: The user has Vault administrator privileges for this server.``false``: The user does not have Vault administrator privileges.</summary>
         public bool? IsAdministrator { get; set; }
-        /// <summary>Last name of the user</summary>
+        /// <summary>The last name of the user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LastName { get; set; }
@@ -71,7 +71,7 @@ namespace VaultDataApi.Models
 #else
         public string LastName { get; set; }
 #endif
-        /// <summary>An array of Role objects associated with this user. </summary>
+        /// <summary>An array of roles associated with this user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.Role>? Roles { get; set; }
@@ -79,7 +79,7 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.Role> Roles { get; set; }
 #endif
-        /// <summary>An array of KnowledgeVault objects associated with this user. </summary>
+        /// <summary>An array of Knowledge Vaults associated with this user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.Vault>? Vaults { get; set; }
@@ -87,6 +87,13 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.Vault> Vaults { get; set; }
 #endif
+        /// <summary>
+        /// Instantiates a new <see cref="global::VaultDataApi.Models.UserExtended"/> and sets the default values.
+        /// </summary>
+        public UserExtended() : base()
+        {
+            IsAdministrator = false;
+        }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>

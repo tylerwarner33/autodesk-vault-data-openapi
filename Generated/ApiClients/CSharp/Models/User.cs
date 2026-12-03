@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// User object.
+    /// Contains core Vault account metadata returned for directory operations.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class User : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The type of account to retrieve. Allowed values are ActiveDirectory, Vault, and Autodesk.</summary>
+        /// <summary>The authentication types available for this user.</summary>
         public global::VaultDataApi.Models.AuthTypeEnum? AuthTypes { get; set; }
         /// <summary>The date that the user was created.</summary>
         public DateTimeOffset? CreateDate { get; set; }
@@ -35,14 +35,8 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>Is the user active </summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? IsActive { get; set; }
-#nullable restore
-#else
-        public string IsActive { get; set; }
-#endif
+        /// <summary>Indicates whether this user is active.``true``: The user is active.``false``: The user is inactive.</summary>
+        public bool? IsActive { get; set; }
         /// <summary>The login name of the user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -51,7 +45,7 @@ namespace VaultDataApi.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The systemName property</summary>
+        /// <summary>The internal system name of the user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SystemName { get; set; }
@@ -59,7 +53,7 @@ namespace VaultDataApi.Models
 #else
         public string SystemName { get; set; }
 #endif
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this user.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -96,7 +90,7 @@ namespace VaultDataApi.Models
                 { "createDate", n => { CreateDate = n.GetDateTimeOffsetValue(); } },
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
-                { "isActive", n => { IsActive = n.GetStringValue(); } },
+                { "isActive", n => { IsActive = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "systemName", n => { SystemName = n.GetStringValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
@@ -113,7 +107,7 @@ namespace VaultDataApi.Models
             writer.WriteDateTimeOffsetValue("createDate", CreateDate);
             writer.WriteStringValue("email", Email);
             writer.WriteStringValue("id", Id);
-            writer.WriteStringValue("isActive", IsActive);
+            writer.WriteBoolValue("isActive", IsActive);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("systemName", SystemName);
             writer.WriteStringValue("url", Url);

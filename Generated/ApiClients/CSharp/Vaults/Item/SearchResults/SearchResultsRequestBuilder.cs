@@ -34,7 +34,7 @@ namespace VaultDataApi.Vaults.Item.SearchResults
         {
         }
         /// <summary>
-        /// Basic Search: Find entities using a query string. The text is searched across all properties or both properties and content based on options passed.
+        /// Basic search: Retrieves entities using a query string. The text is searched across all properties or both properties and content based on options passed.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.EntityCollection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -61,7 +61,7 @@ namespace VaultDataApi.Vaults.Item.SearchResults
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.EntityCollection>(requestInfo, global::VaultDataApi.Models.EntityCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Basic Search: Find entities using a query string. The text is searched across all properties or both properties and content based on options passed.
+        /// Basic search: Retrieves entities using a query string. The text is searched across all properties or both properties and content based on options passed.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -89,12 +89,12 @@ namespace VaultDataApi.Vaults.Item.SearchResults
             return new global::VaultDataApi.Vaults.Item.SearchResults.SearchResultsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Basic Search: Find entities using a query string. The text is searched across all properties or both properties and content based on options passed.
+        /// Basic search: Retrieves entities using a query string. The text is searched across all properties or both properties and content based on options passed.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SearchResultsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Indicates the state of the cursor for pagination. Use this parameter to navigate through paged results</summary>
+            /// <summary>The cursor token used to fetch the next page of results. Pass the value returned in ``pagination.nextUrl`` from the previous response to continue paging.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cursorState")]
@@ -104,16 +104,16 @@ namespace VaultDataApi.Vaults.Item.SearchResults
             [QueryParameter("cursorState")]
             public string CursorState { get; set; }
 #endif
-            /// <summary>Specifies the number of results to return per page. Maximum limit is controlled by &quot;Page size conifguration&quot; settingwhich could be updated using ADMS (&quot;Global Setting&quot; -&gt; &quot;Page size conifguration&quot;).</summary>
+            /// <summary>The maximum number of results to return per page. Defaults to ``100``.The hard upper bound is controlled by the **Page size configuration** setting, which an administrator can update through ADMS (**Global Setting** -&gt; **Page size configuration**).</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>``true``: The response will include additional detailed information for each entity. Examples include:- For folders (getFolders), it will return `FolderExtended` instead of `Folder`, which includes additional information such as the parent folder.- For file versions (getFileVersions), it will return `FileVersionExtended` instead of `FileVersion`, which includes extra details like the checkout user ID.- For change orders (getChangeOrders), it will return `ChangeOrderExtended` instead of `ChangeOrder`, which provides further information such as the list of assignees.- For property definitions (getPropertyDefinitions), it will return `PropertyDefinitionExtended` instead of `PropertyDefinition`, which includes extra details like list values.``false``: (Default) The response will include basic information for each entity.</summary>
+            /// <summary>``true``: The response will include additional detailed information for each entity. Examples include:- For folders (getFolders), it will return ``FolderExtended`` instead of ``Folder``, which includes additional information such as the parent folder.- For file versions (getFileVersions), it will return ``FileVersionExtended`` instead of ``FileVersion``, which includes extra details like the checkout user ID.- For change orders (getChangeOrders), it will return ``ChangeOrderExtended`` instead of ``ChangeOrder``, which provides further information such as the list of assignees.- For property definitions (getPropertyDefinitions), it will return ``PropertyDefinitionExtended`` instead of ``PropertyDefinition``, which includes extra details like list values.``false``: (Default) The response will include basic information for each entity.</summary>
             [QueryParameter("option%5BextendedModels%5D")]
             public bool? OptionextendedModels { get; set; }
             /// <summary>``true``: (Default) Include only the latest version.``false``: Include all versions.</summary>
             [QueryParameter("option%5BlatestOnly%5D")]
             public bool? OptionlatestOnly { get; set; }
-            /// <summary>The properties that need to be returned. property ids separated by &apos;,&apos;, e.g. &apos;1,2,3&apos; &apos;all&apos; means return all properties.</summary>
+            /// <summary>The properties to include in the response. Provide a comma-separated list of property definition IDs (for example, ``1,2,3``) or pass ``all`` to return every property.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("option%5BpropDefIds%5D")]
@@ -135,7 +135,7 @@ namespace VaultDataApi.Vaults.Item.SearchResults
             /// <summary>``true``: Search sub folders.``false``: (Default) Do not search sub folders.</summary>
             [QueryParameter("option%5BsearchSubFolders%5D")]
             public bool? OptionsearchSubFolders { get; set; }
-            /// <summary>The value to use for the search. Based on &apos;SearchContent&apos; option, this parameter will either search across all properties  or across all properties and content. Ex: q=Assembly, all objects that contain &apos;Assembly&apos; within their properties will be returned. </summary>
+            /// <summary>The value to search for. By default, Vault searches across all properties of the entity.When the ``option[searchContent]`` query parameter is ``true``, Vault searches both properties and content.Example: ``q=Assembly`` returns all objects whose properties (or content, if enabled) contain ``Assembly``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("q")]
@@ -145,7 +145,7 @@ namespace VaultDataApi.Vaults.Item.SearchResults
             [QueryParameter("q")]
             public string Q { get; set; }
 #endif
-            /// <summary>Specifies sorting criteria for search results. Format: {propertyDefSysName} {sort-order} Accepted values for sort-order: asc, desc.  Ex: sort = Revision desc,Name asc</summary>
+            /// <summary>The sorting criteria for the results. Supports multi-sort with one or more comma-separated entries.Each entry takes the form ``{propertyDefSysName} {sort-order}``, where ``sort-order`` is ``asc`` or ``desc``. Example: ``sort=Revision desc,Name asc``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("sort")]

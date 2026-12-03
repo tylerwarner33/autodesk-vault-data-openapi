@@ -34,7 +34,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Content
         {
         }
         /// <summary>
-        /// Retrieve the content of a specific file version. Supports both full file download as well as partial content via range requests.
+        /// Retrieves the content of a specific file version. Supports both full file download as well as partial content via range requests.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,11 +63,12 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Content
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieve metadata for a specific file version content without fetching the full content body
+        /// Retrieves metadata for a file version&apos;s content without fetching the full content body.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<Stream?> HeadAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.FileVersions.Item.Content.ContentRequestBuilder.ContentRequestBuilderHeadQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -78,10 +79,14 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Content
         {
 #endif
             var requestInfo = ToHeadRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieve the content of a specific file version. Supports both full file download as well as partial content via range requests.
+        /// Retrieves the content of a specific file version. Supports both full file download as well as partial content via range requests.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -100,7 +105,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Content
             return requestInfo;
         }
         /// <summary>
-        /// Retrieve metadata for a specific file version content without fetching the full content body
+        /// Retrieves metadata for a file version&apos;s content without fetching the full content body.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -115,6 +120,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Content
 #endif
             var requestInfo = new RequestInformation(Method.HEAD, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;
         }
         /// <summary>
@@ -127,15 +133,15 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Content
             return new global::VaultDataApi.Vaults.Item.FileVersions.Item.Content.ContentRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieve the content of a specific file version. Supports both full file download as well as partial content via range requests.
+        /// Retrieves the content of a specific file version. Supports both full file download as well as partial content via range requests.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ContentRequestBuilderGetQueryParameters 
         {
-            /// <summary>In a multi-site environment, this field tells if the file should be synched to the local site.``true``: File is not on the local site, it will be copied to the local site.``false``: (Default) File is not copied to the local site.</summary>
+            /// <summary>In a multi-site environment, this field tells if the file should be synced to the local site.``true``: File is not on the local site, it will be copied to the local site.``false``: (Default) File is not copied to the local site.</summary>
             [QueryParameter("allowSync")]
             public bool? AllowSync { get; set; }
-            /// <summary>Specify the content disposition of the response header. Pass in &apos;inline&apos; to allow the file to be displayed inside the web page; &apos;attachment&apos; or null to save the file. Other values would be directly used as it is, but the behavior can&apos;t be guaranteed.</summary>
+            /// <summary>The Content-Disposition header value to apply to the response.- ``inline``: The file is displayed inside the web page.- ``attachment`` (or ``null``): The file is saved as a download.Any other value is passed through as-is, but the resulting browser behavior is not guaranteed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("contentDisposition")]
@@ -145,7 +151,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Content
             [QueryParameter("contentDisposition")]
             public string ContentDisposition { get; set; }
 #endif
-            /// <summary>When current file is a dwf associated to an Item, directly or as a CAD file&apos;s visualization attachment, to download its watermarked version, supply this File Version&apos;s id or its CAD File Version&apos;s id as the watermark source.</summary>
+            /// <summary>The file version ID (or CAD file version ID) to use as the watermark source. Supply this when the current file is a DWF associated with an Item, either directly or as a CAD file&apos;s visualization attachment, and you want to download its watermarked version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("wmSrcFileVerId")]
@@ -155,7 +161,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Content
             [QueryParameter("wmSrcFileVerId")]
             public string WmSrcFileVerId { get; set; }
 #endif
-            /// <summary>When current file is a dwf associated to an Item, to download its watermarked version, supply this Item Version&apos;s id as the watermark source.</summary>
+            /// <summary>The item version ID to use as the watermark source. Supply this when the current file is a DWF associated with an Item and you want to download its watermarked version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("wmSrcItemVerId")]
@@ -167,15 +173,15 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Content
 #endif
         }
         /// <summary>
-        /// Retrieve metadata for a specific file version content without fetching the full content body
+        /// Retrieves metadata for a file version&apos;s content without fetching the full content body.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ContentRequestBuilderHeadQueryParameters 
         {
-            /// <summary>In a multi-site environment, this field tells if the file should be synched to the local site.``true``: File is not on the local site, it will be copied to the local site.``false``: (Default) File is not copied to the local site.</summary>
+            /// <summary>In a multi-site environment, this field tells if the file should be synced to the local site.``true``: File is not on the local site, it will be copied to the local site.``false``: (Default) File is not copied to the local site.</summary>
             [QueryParameter("allowSync")]
             public bool? AllowSync { get; set; }
-            /// <summary>Specify the content disposition of the response header. Pass in &apos;inline&apos; to allow the file to be displayed inside the web page; &apos;attachment&apos; or null to save the file. Other values would be directly used as it is, but the behavior can&apos;t be guaranteed.</summary>
+            /// <summary>The Content-Disposition header value to apply to the response.- ``inline``: The file is displayed inside the web page.- ``attachment`` (or ``null``): The file is saved as a download.Any other value is passed through as-is, but the resulting browser behavior is not guaranteed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("contentDisposition")]
@@ -185,7 +191,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Content
             [QueryParameter("contentDisposition")]
             public string ContentDisposition { get; set; }
 #endif
-            /// <summary>When current file is a dwf associated to an Item, directly or as a CAD file&apos;s visualization attachment, to download its watermarked version, supply this File Version&apos;s id or its CAD File Version&apos;s id as the watermark source.</summary>
+            /// <summary>The file version ID (or CAD file version ID) to use as the watermark source. Supply this when the current file is a DWF associated with an Item, either directly or as a CAD file&apos;s visualization attachment, and you want to download its watermarked version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("wmSrcFileVerId")]
@@ -195,7 +201,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Content
             [QueryParameter("wmSrcFileVerId")]
             public string WmSrcFileVerId { get; set; }
 #endif
-            /// <summary>When current file is a dwf associated to an Item, to download its watermarked version, supply this Item Version&apos;s id as the watermark source.</summary>
+            /// <summary>The item version ID to use as the watermark source. Supply this when the current file is a DWF associated with an Item and you want to download its watermarked version.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("wmSrcItemVerId")]

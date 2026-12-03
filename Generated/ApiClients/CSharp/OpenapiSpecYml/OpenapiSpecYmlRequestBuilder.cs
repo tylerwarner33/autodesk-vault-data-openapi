@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using VaultDataApi.Models;
 namespace VaultDataApi.OpenapiSpecYml
 {
     /// <summary>
@@ -33,11 +34,12 @@ namespace VaultDataApi.OpenapiSpecYml
         {
         }
         /// <summary>
-        /// The GetAPISpec endpoint provides detailed information about the Vault Data API, including its functionalities, methods, and data structures. The returned data includes a YAML representation of the Vault Data API&apos;s specification, following the OpenAPI Specification (OAS) format.
+        /// Retrieves detailed information about the Vault Data API specification, including its functionalities, methods, and data structures. The response contains a YAML representation that follows the OpenAPI Specification (OAS) format.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<Stream?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,10 +50,14 @@ namespace VaultDataApi.OpenapiSpecYml
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The GetAPISpec endpoint provides detailed information about the Vault Data API, including its functionalities, methods, and data structures. The returned data includes a YAML representation of the Vault Data API&apos;s specification, following the OpenAPI Specification (OAS) format.
+        /// Retrieves detailed information about the Vault Data API specification, including its functionalities, methods, and data structures. The response contains a YAML representation that follows the OpenAPI Specification (OAS) format.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -66,7 +72,7 @@ namespace VaultDataApi.OpenapiSpecYml
 #endif
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
-            requestInfo.Headers.TryAdd("Accept", "application/x-yaml");
+            requestInfo.Headers.TryAdd("Accept", "application/x-yaml, application/json");
             return requestInfo;
         }
         /// <summary>

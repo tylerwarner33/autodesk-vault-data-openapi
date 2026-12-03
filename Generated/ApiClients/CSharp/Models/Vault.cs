@@ -8,7 +8,7 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Vault object.Contains information about the Knowledge Vault.
+    /// Contains identifying metadata for a Knowledge Vault.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Vault : IAdditionalDataHolder, IParsable
@@ -31,7 +31,7 @@ namespace VaultDataApi.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this Knowledge Vault.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }

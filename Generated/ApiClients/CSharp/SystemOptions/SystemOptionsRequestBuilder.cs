@@ -47,13 +47,14 @@ namespace VaultDataApi.SystemOptions
         {
         }
         /// <summary>
-        /// Returns list of options which applies to the entire system. 
+        /// Retrieves the list of options that apply to the entire system.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.VaultOptionCollection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 400 status code</exception>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::VaultDataApi.Models.VaultOptionCollection?> GetAsync(Action<RequestConfiguration<global::VaultDataApi.SystemOptions.SystemOptionsRequestBuilder.SystemOptionsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -68,11 +69,12 @@ namespace VaultDataApi.SystemOptions
             {
                 { "400", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "401", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.VaultOptionCollection>(requestInfo, global::VaultDataApi.Models.VaultOptionCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a system wide option with input name and value
+        /// Creates a system option with the supplied name and value.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.VaultOption"/></returns>
         /// <param name="body">The request body</param>
@@ -103,7 +105,7 @@ namespace VaultDataApi.SystemOptions
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.VaultOption>(requestInfo, global::VaultDataApi.Models.VaultOption.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns list of options which applies to the entire system. 
+        /// Retrieves the list of options that apply to the entire system.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -122,7 +124,7 @@ namespace VaultDataApi.SystemOptions
             return requestInfo;
         }
         /// <summary>
-        /// Creates a system wide option with input name and value
+        /// Creates a system option with the supplied name and value.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -153,12 +155,12 @@ namespace VaultDataApi.SystemOptions
             return new global::VaultDataApi.SystemOptions.SystemOptionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns list of options which applies to the entire system. 
+        /// Retrieves the list of options that apply to the entire system.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SystemOptionsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Indicates the state of the cursor for pagination. Use this parameter to navigate through paged results</summary>
+            /// <summary>The cursor token used to fetch the next page of results. Pass the value returned in ``pagination.nextUrl`` from the previous response to continue paging.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cursorState")]
@@ -168,7 +170,7 @@ namespace VaultDataApi.SystemOptions
             [QueryParameter("cursorState")]
             public string CursorState { get; set; }
 #endif
-            /// <summary>Filters and returns items with exact match</summary>
+            /// <summary>The exact option name to match. Returns only system options whose name equals the supplied value.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("filter%5Bname%5D")]
@@ -178,7 +180,7 @@ namespace VaultDataApi.SystemOptions
             [QueryParameter("filter%5Bname%5D")]
             public string Filtername { get; set; }
 #endif
-            /// <summary>Specifies the number of results to return per page. Maximum limit is controlled by &quot;Page size conifguration&quot; settingwhich could be updated using ADMS (&quot;Global Setting&quot; -&gt; &quot;Page size conifguration&quot;).</summary>
+            /// <summary>The maximum number of results to return per page. Defaults to ``100``.The hard upper bound is controlled by the **Page size configuration** setting, which an administrator can update through ADMS (**Global Setting** -&gt; **Page size configuration**).</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
         }

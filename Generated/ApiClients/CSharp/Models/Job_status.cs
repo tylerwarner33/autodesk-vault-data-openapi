@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace VaultDataApi.Models
 {
-    /// <summary>The status of the job:- ``Ready`` - The job is ready to be run.- ``Running`` - The job is currently running.- ``Success`` - The job has completed successfully.- ``Failure`` - The job has failed.</summary>
+    /// <summary>The status of the job. Possible values:- ``Ready`` - The job is ready to be run.- ``Running`` - The job is currently running.- ``Success`` - The job has completed successfully.- ``Failure`` - The job has failed.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum Job_status
     {

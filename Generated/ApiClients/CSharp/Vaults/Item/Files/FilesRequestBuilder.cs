@@ -16,7 +16,7 @@ namespace VaultDataApi.Vaults.Item.Files
     public partial class FilesRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the VaultDataApi.vaults.item.files.item collection</summary>
-        /// <param name="position">The unique identifier of a file used to group all the versions of a file. In other words, different versions of a file will have a different Id(version/iteration) but the same MasterId.</param>
+        /// <param name="position">The unique identifier (master ID) used to group all versions of a file. Different versions of a file have different version (iteration) IDs but share the same master ID.</param>
         /// <returns>A <see cref="global::VaultDataApi.Vaults.Item.Files.Item.FilesItemRequestBuilder"/></returns>
         public global::VaultDataApi.Vaults.Item.Files.Item.FilesItemRequestBuilder this[string position]
         {

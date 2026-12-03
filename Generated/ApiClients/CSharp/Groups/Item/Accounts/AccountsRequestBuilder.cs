@@ -16,7 +16,7 @@ namespace VaultDataApi.Groups.Item.Accounts
     public partial class AccountsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the VaultDataApi.groups.item.accounts.item collection</summary>
-        /// <param name="position">Unique identifier of the item</param>
+        /// <param name="position">The account type to retrieve. Possible values:- ``ActiveDirectory`` - The account is backed by Active Directory.- ``Vault`` - The account is backed by Vault.- ``Autodesk`` - The account is backed by Autodesk ID.</param>
         /// <returns>A <see cref="global::VaultDataApi.Groups.Item.Accounts.Item.WithAuthTypeItemRequestBuilder"/></returns>
         public global::VaultDataApi.Groups.Item.Accounts.Item.WithAuthTypeItemRequestBuilder this[string position]
         {

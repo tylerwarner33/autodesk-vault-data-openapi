@@ -8,7 +8,7 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Profile attribute definition object.
+    /// Contains metadata defining a Vault profile attribute, including mappings and applicability.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ProfileAttributeDefinition : IAdditionalDataHolder, IParsable
@@ -23,7 +23,7 @@ namespace VaultDataApi.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The association type.</summary>
+        /// <summary>Specifies which directory objects may use this profile attribute definition. Possible values:- ``None`` - Not associated with users or groups.- ``User`` - Applies to user profiles.- ``Group`` - Applies to group profiles.- ``All`` - Applies to both users and groups.</summary>
         public global::VaultDataApi.Models.ProfileAttributeDefinition_association? Association { get; set; }
         /// <summary>Name of the profile attribute (must be unique).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -33,7 +33,7 @@ namespace VaultDataApi.Models
 #else
         public string AttributeName { get; set; }
 #endif
-        /// <summary>The profile attribute id.</summary>
+        /// <summary>The unique identifier of the profile attribute definition.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -41,7 +41,7 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The systemName property</summary>
+        /// <summary>The internal system name of the profile attribute.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SystemName { get; set; }
@@ -49,7 +49,7 @@ namespace VaultDataApi.Models
 #else
         public string SystemName { get; set; }
 #endif
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this profile attribute definition.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }

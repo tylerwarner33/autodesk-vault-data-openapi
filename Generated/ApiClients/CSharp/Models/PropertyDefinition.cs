@@ -8,18 +8,18 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Property definition object.
+    /// Contains server-side metadata for a Vault property definition, including datatype and naming.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PropertyDefinition : IAdditionalDataHolder, IParsable
     {
-        /// <summary>Get or sets whether this Property Definition is Active.</summary>
+        /// <summary>Indicates whether this property definition is active.``true``: This property definition is active.``false``: This property definition is inactive.</summary>
         public bool? Active { get; set; }
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The value defined in SQL database.</summary>
+        /// <summary>The underlying data type stored for values of this property.</summary>
         public global::VaultDataApi.Models.PropertyDefinition_dataType? DataType { get; set; }
-        /// <summary>Get or sets the Display name for this Property Definition </summary>
+        /// <summary>The display name of this property definition.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DisplayName { get; set; }
@@ -27,7 +27,7 @@ namespace VaultDataApi.Models
 #else
         public string DisplayName { get; set; }
 #endif
-        /// <summary>Get the unique identifier for a server-based property definition</summary>
+        /// <summary>The unique identifier of the property definition.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -35,7 +35,7 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary> Default Value that will be applied to entities that do not have an existing value associated with this PropertyDefinition </summary>
+        /// <summary>The default value applied to entities that do not have an existing value for this property definition.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? InitialValue { get; set; }
@@ -43,9 +43,9 @@ namespace VaultDataApi.Models
 #else
         public string InitialValue { get; set; }
 #endif
-        /// <summary>Get whether or not this is a System Property (as opposed to an userDefined property) </summary>
+        /// <summary>Indicates whether this property definition is a built-in system property.``true``: This is a system property.``false``: This is a user-defined property.</summary>
         public bool? IsSystem { get; set; }
-        /// <summary>Get the System Name for this Property Definition.</summary>
+        /// <summary>The system name of this property definition.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SystemName { get; set; }
@@ -53,7 +53,7 @@ namespace VaultDataApi.Models
 #else
         public string SystemName { get; set; }
 #endif
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this property definition.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }

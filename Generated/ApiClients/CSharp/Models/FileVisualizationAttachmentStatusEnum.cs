@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace VaultDataApi.Models
 {
-    /// <summary>The design visualization attachment status of the file.</summary>
+    /// <summary>The synchronization state of design visualization attachments. Possible values:- ``None`` - No visualization attachment status applies.- ``Syncronized`` - Visualization is synchronized with the CAD source (wire spelling as returned by Vault).- ``NotSyncronized`` - Visualization is not synchronized.- ``UserVerified`` - A user verified the visualization attachment.- ``Legacy`` - Legacy visualization attachment record.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum FileVisualizationAttachmentStatusEnum
     {

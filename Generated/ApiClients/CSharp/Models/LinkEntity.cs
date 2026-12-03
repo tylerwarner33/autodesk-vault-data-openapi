@@ -8,22 +8,16 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// link object.
+    /// Contains metadata linking two Vault entities.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class LinkEntity : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The createDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CreateDate { get; set; }
-#nullable restore
-#else
-        public string CreateDate { get; set; }
-#endif
-        /// <summary>The createUserName property</summary>
+        /// <summary>The date and time when the link was created.</summary>
+        public DateTimeOffset? CreateDate { get; set; }
+        /// <summary>The user name of the user who created the link.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CreateUserName { get; set; }
@@ -31,7 +25,7 @@ namespace VaultDataApi.Models
 #else
         public string CreateUserName { get; set; }
 #endif
-        /// <summary>The entityType property</summary>
+        /// <summary>The type of entity represented by this link.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EntityType { get; set; }
@@ -39,7 +33,7 @@ namespace VaultDataApi.Models
 #else
         public string EntityType { get; set; }
 #endif
-        /// <summary>folder object</summary>
+        /// <summary>The source entity for this link.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.Folder? FromEntity { get; set; }
@@ -47,7 +41,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.Folder FromEntity { get; set; }
 #endif
-        /// <summary>Get the unique identifier for this link object </summary>
+        /// <summary>The unique identifier of this link.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -55,7 +49,7 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The name property</summary>
+        /// <summary>The name of the link.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -63,7 +57,7 @@ namespace VaultDataApi.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>A generic entity object with all supported fields.</summary>
+        /// <summary>The destination entity for this link.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.Entity? ToEntity { get; set; }
@@ -71,7 +65,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.Entity ToEntity { get; set; }
 #endif
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this link.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -104,7 +98,7 @@ namespace VaultDataApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "createDate", n => { CreateDate = n.GetStringValue(); } },
+                { "createDate", n => { CreateDate = n.GetDateTimeOffsetValue(); } },
                 { "createUserName", n => { CreateUserName = n.GetStringValue(); } },
                 { "entityType", n => { EntityType = n.GetStringValue(); } },
                 { "fromEntity", n => { FromEntity = n.GetObjectValue<global::VaultDataApi.Models.Folder>(global::VaultDataApi.Models.Folder.CreateFromDiscriminatorValue); } },
@@ -121,7 +115,7 @@ namespace VaultDataApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("createDate", CreateDate);
+            writer.WriteDateTimeOffsetValue("createDate", CreateDate);
             writer.WriteStringValue("createUserName", CreateUserName);
             writer.WriteStringValue("entityType", EntityType);
             writer.WriteObjectValue<global::VaultDataApi.Models.Folder>("fromEntity", FromEntity);

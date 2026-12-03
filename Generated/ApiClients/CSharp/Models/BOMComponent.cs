@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// BOM component object.
+    /// Contains a row in an item bill of materials (BOM).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BOMComponent : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A numeric value quantifying a single instance of the Component. For Components with discreet quantities, &quot;1&quot; should always be used. For measured quantities, a positive decimal value can be used. For example, a rod cut to 3.5 feet would have a BaseUOM of &quot;foot&quot; and a BaseQty of &quot;3.5&quot;.</summary>
+        /// <summary>The numeric quantity of a single instance of the component.For components with discrete quantities, use ``1``. For measured quantities, use a positive decimal value. For example, a rod cut to 3.5 feet would have a ``baseUOM`` of ``foot`` and a ``baseQty`` of ``3.5``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BaseQty { get; set; }
@@ -23,7 +23,7 @@ namespace VaultDataApi.Models
 #else
         public string BaseQty { get; set; }
 #endif
-        /// <summary>The Unit of Measure the Component is quantified with. For discreet quantities, &quot;Each&quot; should be used. For measured quantities, a length (inch, cm, foot, etc.) volume (ounce, ml, liter, quart, etc.) or mass (gram, pound, kg, etc.) unit of measure should be used.</summary>
+        /// <summary>The unit of measure used to quantify this component.For discrete quantities, use ``Each``. For measured quantities, use a length unit (inch, cm, foot), a volume unit (ounce, ml, liter, quart), or a mass unit (gram, pound, kg).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BaseUOM { get; set; }
@@ -31,11 +31,11 @@ namespace VaultDataApi.Models
 #else
         public string BaseUOM { get; set; }
 #endif
-        /// <summary>An enumerated value representing the BOMStructure value of Component:- ``Normal`` - 0,- ``Purchased`` - 1,- ``Inseperable`` - 2,- ``Phantom`` - 3,- ``Reference`` - 4,- ``DynamicPhantom`` - 5</summary>
-        public global::VaultDataApi.Models.BOMStructureEnum? BOMStructure { get; set; }
-        /// <summary>An enumerated value specifying the type of component.  Enum of Component Type:- ``Part`` - 0- ``Assembly`` - 1- ``Virtual`` - 2- ``Standard`` - 3- ``Purchased`` - 4- ``Document`` - 5</summary>
-        public global::VaultDataApi.Models.ComponentTypeEnum? ComponentType { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>The BOM structure classification for this component.</summary>
+        public int? BOMStructure { get; set; }
+        /// <summary>The component type for this BOM component.</summary>
+        public int? ComponentType { get; set; }
+        /// <summary>The unique identifier of this BOM component.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -43,7 +43,7 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>Indicates if a BOM component is cloaked </summary>
+        /// <summary>Indicates whether this BOM component is cloaked.``true``: This BOM component is cloaked.``false``: This BOM component is not cloaked.</summary>
         public bool? IsCloaked { get; set; }
         /// <summary>The name of this component.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -53,7 +53,7 @@ namespace VaultDataApi.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Unique data within the scope of the design file used to identify the Component. For Inventor files, the GUID used to identify the Component is used (or GUID plus VirtualComponentDefinition._PropertySetsId for Virtual components). For DWG files, the HandleID associated with the Component is used.</summary>
+        /// <summary>The unique identifier of the component within the scope of its design file.For Inventor files, this is the GUID used to identify the component (or the GUID plus ``VirtualComponentDefinition._PropertySetsId`` for virtual components). For DWG files, this is the HandleID associated with the component.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? UniqueId { get; set; }
@@ -69,7 +69,7 @@ namespace VaultDataApi.Models
 #else
         public string XRefId { get; set; }
 #endif
-        /// <summary>An enumerated value that specifies whether the Component is internal or external in relation to the design file.Enum of XRefType  Internal = 0,  External = 1</summary>
+        /// <summary>The cross-reference type for this BOM component.</summary>
         public global::VaultDataApi.Models.XRefTypeEnum? XRefType { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::VaultDataApi.Models.BOMComponent"/> and sets the default values.
@@ -96,10 +96,10 @@ namespace VaultDataApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "bOMStructure", n => { BOMStructure = n.GetEnumValue<global::VaultDataApi.Models.BOMStructureEnum>(); } },
+                { "bOMStructure", n => { BOMStructure = n.GetIntValue(); } },
                 { "baseQty", n => { BaseQty = n.GetStringValue(); } },
                 { "baseUOM", n => { BaseUOM = n.GetStringValue(); } },
-                { "componentType", n => { ComponentType = n.GetEnumValue<global::VaultDataApi.Models.ComponentTypeEnum>(); } },
+                { "componentType", n => { ComponentType = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isCloaked", n => { IsCloaked = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -117,8 +117,8 @@ namespace VaultDataApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("baseQty", BaseQty);
             writer.WriteStringValue("baseUOM", BaseUOM);
-            writer.WriteEnumValue<global::VaultDataApi.Models.BOMStructureEnum>("bOMStructure", BOMStructure);
-            writer.WriteEnumValue<global::VaultDataApi.Models.ComponentTypeEnum>("componentType", ComponentType);
+            writer.WriteIntValue("bOMStructure", BOMStructure);
+            writer.WriteIntValue("componentType", ComponentType);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isCloaked", IsCloaked);
             writer.WriteStringValue("name", Name);

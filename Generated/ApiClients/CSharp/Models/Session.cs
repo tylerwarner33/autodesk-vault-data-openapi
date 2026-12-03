@@ -8,12 +8,12 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Session object.
+    /// Contains session credentials issued by Vault sign-in flows, alongside resolved user and Vault context.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Session : IAdditionalDataHolder, IParsable
     {
-        /// <summary>The access token</summary>
+        /// <summary>The access token issued for this session. Pass this value in the ``Authorization`` header on subsequent requests.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AccessToken { get; set; }
@@ -23,7 +23,7 @@ namespace VaultDataApi.Models
 #endif
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The id property</summary>
+        /// <summary>The unique identifier of the session.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -31,7 +31,7 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>User object.</summary>
+        /// <summary>The user context associated with this session.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.User? UserInformation { get; set; }
@@ -39,7 +39,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.User UserInformation { get; set; }
 #endif
-        /// <summary>Vault object.Contains information about the Knowledge Vault.</summary>
+        /// <summary>The Vault context associated with this session.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.Vault? VaultInformation { get; set; }

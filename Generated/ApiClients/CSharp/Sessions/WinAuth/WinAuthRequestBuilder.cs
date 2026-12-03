@@ -34,13 +34,14 @@ namespace VaultDataApi.Sessions.WinAuth
         {
         }
         /// <summary>
-        /// Create a new session with the windows identity to a specific Knowledge Vault
+        /// Creates a new session for the specified Knowledge Vault using the caller&apos;s Windows identity.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.Session"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::VaultDataApi.Models.Session?> PostAsync(global::VaultDataApi.Sessions.WinAuth.WinAuthPostRequestBody body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -55,11 +56,12 @@ namespace VaultDataApi.Sessions.WinAuth
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.Session>(requestInfo, global::VaultDataApi.Models.Session.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Create a new session with the windows identity to a specific Knowledge Vault
+        /// Creates a new session for the specified Knowledge Vault using the caller&apos;s Windows identity.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

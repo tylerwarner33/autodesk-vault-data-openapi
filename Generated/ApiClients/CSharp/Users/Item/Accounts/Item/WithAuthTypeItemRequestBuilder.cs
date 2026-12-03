@@ -34,7 +34,7 @@ namespace VaultDataApi.Users.Item.Accounts.Item
         {
         }
         /// <summary>
-        /// Get user account information for a specific type.
+        /// Retrieves user account information for a specific type.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.Account"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace VaultDataApi.Users.Item.Accounts.Item
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.Account>(requestInfo, global::VaultDataApi.Models.Account.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get user account information for a specific type.
+        /// Retrieves user account information for a specific type.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

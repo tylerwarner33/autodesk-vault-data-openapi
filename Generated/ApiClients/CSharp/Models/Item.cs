@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Item object.
+    /// Contains the item identity and referenced item iteration returned by list operations.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Item : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>MasterId of the item</summary>
+        /// <summary>The unique identifier (master ID) of the item.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -23,7 +23,7 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The unique identifier for the object.</summary>
+        /// <summary>The referenced item version details.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.ItemVersion? ItemVersion { get; set; }
@@ -31,7 +31,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.ItemVersion ItemVersion { get; set; }
 #endif
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this item.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -39,7 +39,7 @@ namespace VaultDataApi.Models
 #else
         public string Url { get; set; }
 #endif
-        /// <summary>An enumerated value that specifies the type of version to retrieve.</summary>
+        /// <summary>The version type of the referenced item version.</summary>
         public global::VaultDataApi.Models.VersionTypeEnum? VersionType { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::VaultDataApi.Models.Item"/> and sets the default values.

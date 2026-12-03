@@ -34,7 +34,7 @@ namespace VaultDataApi.Vaults.Item.ItemVersions.Item.BillOfMaterials
         {
         }
         /// <summary>
-        /// Get Bill of Materials for the item version that was effective for the given date
+        /// Retrieves the bill of materials (BOM) for the specified item version. The snapshot returned depends on the ``option[bomType]`` and ``option[date]`` query parameters.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.BOMLinksAndRevisions"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -61,7 +61,7 @@ namespace VaultDataApi.Vaults.Item.ItemVersions.Item.BillOfMaterials
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.BOMLinksAndRevisions>(requestInfo, global::VaultDataApi.Models.BOMLinksAndRevisions.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get Bill of Materials for the item version that was effective for the given date
+        /// Retrieves the bill of materials (BOM) for the specified item version. The snapshot returned depends on the ``option[bomType]`` and ``option[date]`` query parameters.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -89,15 +89,15 @@ namespace VaultDataApi.Vaults.Item.ItemVersions.Item.BillOfMaterials
             return new global::VaultDataApi.Vaults.Item.ItemVersions.Item.BillOfMaterials.BillOfMaterialsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get Bill of Materials for the item version that was effective for the given date
+        /// Retrieves the bill of materials (BOM) for the specified item version. The snapshot returned depends on the ``option[bomType]`` and ``option[date]`` query parameters.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class BillOfMaterialsRequestBuilderGetQueryParameters 
         {
-            /// <summary>The type of BOM. Possible values: Effective, Historic, Latest, Tip. Default value is Latest </summary>
+            /// <summary>The type of BOM snapshot to return. Possible values:- ``Effective`` - Use the BOM that was effective for the date supplied in ``option[date]``.- ``Historic`` - Use a historic BOM view.- ``Latest`` (Default) - Use the latest BOM view.- ``Tip`` - Use the tip BOM view.</summary>
             [QueryParameter("option%5BbomType%5D")]
             public global::VaultDataApi.Models.BOMTypeEnum? OptionbomType { get; set; }
-            /// <summary>The date that it was effective. Default value is DateTime.MinValue</summary>
+            /// <summary>The effective date used when ``option[bomType]`` is ``Effective``. Defaults to ``DateTime.MinValue``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("option%5Bdate%5D")]

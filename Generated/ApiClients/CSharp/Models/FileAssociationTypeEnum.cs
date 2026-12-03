@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace VaultDataApi.Models
 {
-    /// <summary>File association options.</summary>
+    /// <summary>Classifies how two file versions relate. Possible values:- ``Dependency`` - The child file is a dependent design reference.- ``Attachment`` - The child file is an attachment to the parent.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum FileAssociationTypeEnum
     {

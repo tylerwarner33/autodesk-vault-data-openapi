@@ -11,12 +11,23 @@ using System;
 using VaultDataApi.Models;
 using VaultDataApi.Vaults.Item.ChangeOrderComments;
 using VaultDataApi.Vaults.Item.ChangeOrders;
+using VaultDataApi.Vaults.Item.ExtSyncTasks;
+using VaultDataApi.Vaults.Item.ExtSyncTasksBatchCreate;
+using VaultDataApi.Vaults.Item.ExtSyncTasksFindByEntityIds;
 using VaultDataApi.Vaults.Item.FileVersions;
 using VaultDataApi.Vaults.Item.Files;
+using VaultDataApi.Vaults.Item.FilesUpdateLifecycleDefinitions;
+using VaultDataApi.Vaults.Item.FilesUpdateStates;
 using VaultDataApi.Vaults.Item.Folders;
+using VaultDataApi.Vaults.Item.FoldersUpdateLifecycleDefinitions;
+using VaultDataApi.Vaults.Item.FoldersUpdateStates;
 using VaultDataApi.Vaults.Item.ItemVersions;
 using VaultDataApi.Vaults.Item.Items;
+using VaultDataApi.Vaults.Item.ItemsUpdateLifecycleDefinitions;
+using VaultDataApi.Vaults.Item.ItemsUpdateStates;
 using VaultDataApi.Vaults.Item.Jobs;
+using VaultDataApi.Vaults.Item.LifecycleDefinitions;
+using VaultDataApi.Vaults.Item.LifecycleStates;
 using VaultDataApi.Vaults.Item.Links;
 using VaultDataApi.Vaults.Item.PropertyDefinitions;
 using VaultDataApi.Vaults.Item.SearchResults;
@@ -39,10 +50,35 @@ namespace VaultDataApi.Vaults.Item
         {
             get => new global::VaultDataApi.Vaults.Item.ChangeOrders.ChangeOrdersRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The extSyncTasks property</summary>
+        public global::VaultDataApi.Vaults.Item.ExtSyncTasks.ExtSyncTasksRequestBuilder ExtSyncTasks
+        {
+            get => new global::VaultDataApi.Vaults.Item.ExtSyncTasks.ExtSyncTasksRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The extSyncTasksBatchCreate property</summary>
+        public global::VaultDataApi.Vaults.Item.ExtSyncTasksBatchCreate.ExtSyncTasksBatchCreateRequestBuilder ExtSyncTasksBatchCreate
+        {
+            get => new global::VaultDataApi.Vaults.Item.ExtSyncTasksBatchCreate.ExtSyncTasksBatchCreateRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The extSyncTasksFindByEntityIds property</summary>
+        public global::VaultDataApi.Vaults.Item.ExtSyncTasksFindByEntityIds.ExtSyncTasksFindByEntityIdsRequestBuilder ExtSyncTasksFindByEntityIds
+        {
+            get => new global::VaultDataApi.Vaults.Item.ExtSyncTasksFindByEntityIds.ExtSyncTasksFindByEntityIdsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The files property</summary>
         public global::VaultDataApi.Vaults.Item.Files.FilesRequestBuilder Files
         {
             get => new global::VaultDataApi.Vaults.Item.Files.FilesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The filesUpdateLifecycleDefinitions property</summary>
+        public global::VaultDataApi.Vaults.Item.FilesUpdateLifecycleDefinitions.FilesUpdateLifecycleDefinitionsRequestBuilder FilesUpdateLifecycleDefinitions
+        {
+            get => new global::VaultDataApi.Vaults.Item.FilesUpdateLifecycleDefinitions.FilesUpdateLifecycleDefinitionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The filesUpdateStates property</summary>
+        public global::VaultDataApi.Vaults.Item.FilesUpdateStates.FilesUpdateStatesRequestBuilder FilesUpdateStates
+        {
+            get => new global::VaultDataApi.Vaults.Item.FilesUpdateStates.FilesUpdateStatesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The fileVersions property</summary>
         public global::VaultDataApi.Vaults.Item.FileVersions.FileVersionsRequestBuilder FileVersions
@@ -54,10 +90,30 @@ namespace VaultDataApi.Vaults.Item
         {
             get => new global::VaultDataApi.Vaults.Item.Folders.FoldersRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The foldersUpdateLifecycleDefinitions property</summary>
+        public global::VaultDataApi.Vaults.Item.FoldersUpdateLifecycleDefinitions.FoldersUpdateLifecycleDefinitionsRequestBuilder FoldersUpdateLifecycleDefinitions
+        {
+            get => new global::VaultDataApi.Vaults.Item.FoldersUpdateLifecycleDefinitions.FoldersUpdateLifecycleDefinitionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The foldersUpdateStates property</summary>
+        public global::VaultDataApi.Vaults.Item.FoldersUpdateStates.FoldersUpdateStatesRequestBuilder FoldersUpdateStates
+        {
+            get => new global::VaultDataApi.Vaults.Item.FoldersUpdateStates.FoldersUpdateStatesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The items property</summary>
         public global::VaultDataApi.Vaults.Item.Items.ItemsRequestBuilder Items
         {
             get => new global::VaultDataApi.Vaults.Item.Items.ItemsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The itemsUpdateLifecycleDefinitions property</summary>
+        public global::VaultDataApi.Vaults.Item.ItemsUpdateLifecycleDefinitions.ItemsUpdateLifecycleDefinitionsRequestBuilder ItemsUpdateLifecycleDefinitions
+        {
+            get => new global::VaultDataApi.Vaults.Item.ItemsUpdateLifecycleDefinitions.ItemsUpdateLifecycleDefinitionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The itemsUpdateStates property</summary>
+        public global::VaultDataApi.Vaults.Item.ItemsUpdateStates.ItemsUpdateStatesRequestBuilder ItemsUpdateStates
+        {
+            get => new global::VaultDataApi.Vaults.Item.ItemsUpdateStates.ItemsUpdateStatesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The itemVersions property</summary>
         public global::VaultDataApi.Vaults.Item.ItemVersions.ItemVersionsRequestBuilder ItemVersions
@@ -68,6 +124,16 @@ namespace VaultDataApi.Vaults.Item
         public global::VaultDataApi.Vaults.Item.Jobs.JobsRequestBuilder Jobs
         {
             get => new global::VaultDataApi.Vaults.Item.Jobs.JobsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The lifecycleDefinitions property</summary>
+        public global::VaultDataApi.Vaults.Item.LifecycleDefinitions.LifecycleDefinitionsRequestBuilder LifecycleDefinitions
+        {
+            get => new global::VaultDataApi.Vaults.Item.LifecycleDefinitions.LifecycleDefinitionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The lifecycleStates property</summary>
+        public global::VaultDataApi.Vaults.Item.LifecycleStates.LifecycleStatesRequestBuilder LifecycleStates
+        {
+            get => new global::VaultDataApi.Vaults.Item.LifecycleStates.LifecycleStatesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The links property</summary>
         public global::VaultDataApi.Vaults.Item.Links.LinksRequestBuilder Links
@@ -106,11 +172,12 @@ namespace VaultDataApi.Vaults.Item
         {
         }
         /// <summary>
-        /// Get Knowledge vault based on its ID
+        /// Retrieves a Knowledge Vault by its ID.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.Vault"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 404 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -124,12 +191,13 @@ namespace VaultDataApi.Vaults.Item
             var requestInfo = ToGetRequestInformation(requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
+                { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.Vault>(requestInfo, global::VaultDataApi.Models.Vault.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get Knowledge vault based on its ID
+        /// Retrieves a Knowledge Vault by its ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

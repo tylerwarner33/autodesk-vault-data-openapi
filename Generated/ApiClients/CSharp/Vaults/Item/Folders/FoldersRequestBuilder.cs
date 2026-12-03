@@ -16,7 +16,7 @@ namespace VaultDataApi.Vaults.Item.Folders
     public partial class FoldersRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the VaultDataApi.vaults.item.folders.item collection</summary>
-        /// <param name="position">The unique identifier of a folder. If the id is &apos;root&apos;, return root folder object.</param>
+        /// <param name="position">The unique identifier of a folder. If the value is ``root``, the root folder is returned.</param>
         /// <returns>A <see cref="global::VaultDataApi.Vaults.Item.Folders.Item.FoldersItemRequestBuilder"/></returns>
         public global::VaultDataApi.Vaults.Item.Folders.Item.FoldersItemRequestBuilder this[string position]
         {

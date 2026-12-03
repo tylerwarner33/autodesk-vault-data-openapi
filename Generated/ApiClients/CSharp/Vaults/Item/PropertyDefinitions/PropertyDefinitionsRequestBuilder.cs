@@ -47,7 +47,7 @@ namespace VaultDataApi.Vaults.Item.PropertyDefinitions
         {
         }
         /// <summary>
-        /// Get property definitions in the vault.
+        /// Retrieves all property definitions in the specified Knowledge Vault.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.PropertyDefinitionCollection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -74,7 +74,7 @@ namespace VaultDataApi.Vaults.Item.PropertyDefinitions
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.PropertyDefinitionCollection>(requestInfo, global::VaultDataApi.Models.PropertyDefinitionCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get property definitions in the vault.
+        /// Retrieves all property definitions in the specified Knowledge Vault.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -102,12 +102,12 @@ namespace VaultDataApi.Vaults.Item.PropertyDefinitions
             return new global::VaultDataApi.Vaults.Item.PropertyDefinitions.PropertyDefinitionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get property definitions in the vault.
+        /// Retrieves all property definitions in the specified Knowledge Vault.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PropertyDefinitionsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Indicates the state of the cursor for pagination. Use this parameter to navigate through paged results</summary>
+            /// <summary>The cursor token used to fetch the next page of results. Pass the value returned in ``pagination.nextUrl`` from the previous response to continue paging.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cursorState")]
@@ -117,7 +117,7 @@ namespace VaultDataApi.Vaults.Item.PropertyDefinitions
             [QueryParameter("cursorState")]
             public string CursorState { get; set; }
 #endif
-            /// <summary>The value should be from EntityClass, e.g., FILE, FLDR, ITEM, CO. if null of empty will return property defs for all Entity Classes.</summary>
+            /// <summary>The entity class identifier to filter by. Allowed values are ``FILE``, ``FLDR``, ``ITEM``, and ``CO``. If null or empty, property definitions for all entity classes are returned.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("filter%5BentityClassId%5D")]
@@ -127,7 +127,7 @@ namespace VaultDataApi.Vaults.Item.PropertyDefinitions
             [QueryParameter("filter%5BentityClassId%5D")]
             public string FilterentityClassId { get; set; }
 #endif
-            /// <summary>Search filter to include only propertyDefs that match Id. PropertyDefIds, separated by &apos;,&apos;</summary>
+            /// <summary>A filter that includes only property definitions matching the specified IDs. Provide a comma-separated list of property definition IDs.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("filter%5BpropDefIds%5D")]
@@ -137,7 +137,7 @@ namespace VaultDataApi.Vaults.Item.PropertyDefinitions
             [QueryParameter("filter%5BpropDefIds%5D")]
             public string FilterpropDefIds { get; set; }
 #endif
-            /// <summary>Search filter to include only propertyDefs that match SystemName. SystemNames, separated by &apos;,&apos;</summary>
+            /// <summary>A filter that includes only property definitions matching the specified system names. Provide a comma-separated list of system names.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("filter%5BsystemNames%5D")]
@@ -147,10 +147,10 @@ namespace VaultDataApi.Vaults.Item.PropertyDefinitions
             [QueryParameter("filter%5BsystemNames%5D")]
             public string FiltersystemNames { get; set; }
 #endif
-            /// <summary>Specifies the number of results to return per page. Maximum limit is controlled by &quot;Page size conifguration&quot; settingwhich could be updated using ADMS (&quot;Global Setting&quot; -&gt; &quot;Page size conifguration&quot;).</summary>
+            /// <summary>The maximum number of results to return per page. Defaults to ``100``.The hard upper bound is controlled by the **Page size configuration** setting, which an administrator can update through ADMS (**Global Setting** -&gt; **Page size configuration**).</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>``true``: The response will include additional detailed information for each entity. Examples include:- For folders (getFolders), it will return `FolderExtended` instead of `Folder`, which includes additional information such as the parent folder.- For file versions (getFileVersions), it will return `FileVersionExtended` instead of `FileVersion`, which includes extra details like the checkout user ID.- For change orders (getChangeOrders), it will return `ChangeOrderExtended` instead of `ChangeOrder`, which provides further information such as the list of assignees.- For property definitions (getPropertyDefinitions), it will return `PropertyDefinitionExtended` instead of `PropertyDefinition`, which includes extra details like list values.``false``: (Default) The response will include basic information for each entity.</summary>
+            /// <summary>``true``: The response will include additional detailed information for each entity. Examples include:- For folders (getFolders), it will return ``FolderExtended`` instead of ``Folder``, which includes additional information such as the parent folder.- For file versions (getFileVersions), it will return ``FileVersionExtended`` instead of ``FileVersion``, which includes extra details like the checkout user ID.- For change orders (getChangeOrders), it will return ``ChangeOrderExtended`` instead of ``ChangeOrder``, which provides further information such as the list of assignees.- For property definitions (getPropertyDefinitions), it will return ``PropertyDefinitionExtended`` instead of ``PropertyDefinition``, which includes extra details like list values.``false``: (Default) The response will include basic information for each entity.</summary>
             [QueryParameter("option%5BextendedModels%5D")]
             public bool? OptionextendedModels { get; set; }
             /// <summary>``true``: Include BOM Association Property definitions.``false``: (Default) Exclude BOM Association Property definitions.</summary>

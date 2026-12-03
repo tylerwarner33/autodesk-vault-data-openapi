@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace VaultDataApi.Models
 {
-    /// <summary>The type of account to retrieve. Allowed values are ActiveDirectory, Vault, and Autodesk.</summary>
+    /// <summary>Specifies which account directory backs the sign-in record. Possible values:- ``ActiveDirectory`` - Account is linked to Active Directory.- ``Vault`` - Account is native to Vault.- ``Autodesk`` - Account is linked to Autodesk ID.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum AuthTypeEnum
     {

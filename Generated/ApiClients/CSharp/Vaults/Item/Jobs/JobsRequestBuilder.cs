@@ -53,10 +53,10 @@ namespace VaultDataApi.Vaults.Item.Jobs
         {
         }
         /// <summary>
-        /// Add a job into the job queue.
+        /// Creates a job and adds it to the Knowledge Vault job queue.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.Job"/></returns>
-        /// <param name="body">Job object. A job is a task that is run by the job processor.</param>
+        /// <param name="body">Specifies the payload for creating a Vault job queue entry.</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 400 status code</exception>
@@ -64,11 +64,11 @@ namespace VaultDataApi.Vaults.Item.Jobs
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::VaultDataApi.Models.Job?> PostAsync(global::VaultDataApi.Models.Job body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::VaultDataApi.Models.Job?> PostAsync(global::VaultDataApi.Models.CreateJobRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::VaultDataApi.Models.Job> PostAsync(global::VaultDataApi.Models.Job body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::VaultDataApi.Models.Job> PostAsync(global::VaultDataApi.Models.CreateJobRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -82,18 +82,18 @@ namespace VaultDataApi.Vaults.Item.Jobs
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.Job>(requestInfo, global::VaultDataApi.Models.Job.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Add a job into the job queue.
+        /// Creates a job and adds it to the Knowledge Vault job queue.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
-        /// <param name="body">Job object. A job is a task that is run by the job processor.</param>
+        /// <param name="body">Specifies the payload for creating a Vault job queue entry.</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(global::VaultDataApi.Models.Job body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::VaultDataApi.Models.CreateJobRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(global::VaultDataApi.Models.Job body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::VaultDataApi.Models.CreateJobRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));

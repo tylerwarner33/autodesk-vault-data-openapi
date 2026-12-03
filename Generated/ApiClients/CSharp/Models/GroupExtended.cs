@@ -8,7 +8,7 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Group extended object.
+    /// Contains extended group metadata including creators, roles, accounts, nested members, profile attributes, and managers.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GroupExtended : global::VaultDataApi.Models.Group, IParsable
@@ -29,7 +29,7 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.ProfileAttribute> Attributes { get; set; }
 #endif
-        /// <summary>User object.</summary>
+        /// <summary>Contains core Vault account metadata returned for directory operations.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.User? CreateUser { get; set; }

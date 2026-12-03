@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace VaultDataApi.Models
 {
-    /// <summary>Revision options:- ``AllRevision`` - All Revisions- ``CurrentRevision`` - Current Revision</summary>
+    /// <summary>Specifies the revision scope for history queries. Possible values:- ``AllRevision`` - Include all revisions.- ``CurrentRevision`` - Restrict results to the current revision only.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum RevisionOptionsEnum
     {

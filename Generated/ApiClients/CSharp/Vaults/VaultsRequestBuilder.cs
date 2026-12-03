@@ -20,7 +20,7 @@ namespace VaultDataApi.Vaults
     public partial class VaultsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the VaultDataApi.vaults.item collection</summary>
-        /// <param name="position">The unique identifier of a vault.</param>
+        /// <param name="position">The unique identifier of a Knowledge Vault.</param>
         /// <returns>A <see cref="global::VaultDataApi.Vaults.Item.ItemRequestBuilder"/></returns>
         public global::VaultDataApi.Vaults.Item.ItemRequestBuilder this[string position]
         {
@@ -48,11 +48,12 @@ namespace VaultDataApi.Vaults
         {
         }
         /// <summary>
-        /// Get the list of all knowledge vaults on the server without logging in.
+        /// Retrieves the list of all Knowledge Vaults on the server without requiring sign-in.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.VaultCollection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::VaultDataApi.Models.VaultCollection?> GetAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.VaultsRequestBuilder.VaultsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -63,10 +64,14 @@ namespace VaultDataApi.Vaults
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::VaultDataApi.Models.VaultCollection>(requestInfo, global::VaultDataApi.Models.VaultCollection.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::VaultDataApi.Models.VaultCollection>(requestInfo, global::VaultDataApi.Models.VaultCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the list of all knowledge vaults on the server without logging in.
+        /// Retrieves the list of all Knowledge Vaults on the server without requiring sign-in.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -97,19 +102,19 @@ namespace VaultDataApi.Vaults
         /// Builds and executes requests for operations under \vaults\{vaultId}:advanced-search
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Vaults.WithVaultIdAdvancedSearch.WithVaultIdAdvancedSearchRequestBuilder"/></returns>
-        /// <param name="vaultId">The unique identifier of a vault.</param>
+        /// <param name="vaultId">The unique identifier of a Knowledge Vault.</param>
         public global::VaultDataApi.Vaults.WithVaultIdAdvancedSearch.WithVaultIdAdvancedSearchRequestBuilder WithVaultIdAdvancedSearch(string vaultId)
         {
             if(string.IsNullOrEmpty(vaultId)) throw new ArgumentNullException(nameof(vaultId));
             return new global::VaultDataApi.Vaults.WithVaultIdAdvancedSearch.WithVaultIdAdvancedSearchRequestBuilder(PathParameters, RequestAdapter, vaultId);
         }
         /// <summary>
-        /// Get the list of all knowledge vaults on the server without logging in.
+        /// Retrieves the list of all Knowledge Vaults on the server without requiring sign-in.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class VaultsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Indicates the state of the cursor for pagination. Use this parameter to navigate through paged results</summary>
+            /// <summary>The cursor token used to fetch the next page of results. Pass the value returned in ``pagination.nextUrl`` from the previous response to continue paging.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cursorState")]
@@ -119,7 +124,7 @@ namespace VaultDataApi.Vaults
             [QueryParameter("cursorState")]
             public string CursorState { get; set; }
 #endif
-            /// <summary>Specifies the number of results to return per page. Maximum limit is controlled by &quot;Page size conifguration&quot; settingwhich could be updated using ADMS (&quot;Global Setting&quot; -&gt; &quot;Page size conifguration&quot;).</summary>
+            /// <summary>The maximum number of results to return per page. Defaults to ``100``.The hard upper bound is controlled by the **Page size configuration** setting, which an administrator can update through ADMS (**Global Setting** -&gt; **Page size configuration**).</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
         }

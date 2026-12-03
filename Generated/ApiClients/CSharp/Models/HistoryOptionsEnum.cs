@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace VaultDataApi.Models
 {
-    /// <summary>options for viewing file history.</summary>
+    /// <summary>Specifies which iterations to include when reading file or item history. Possible values:- ``All`` - Include every iteration in scope.- ``ReleasedOnly`` - Include only iterations in a consumable (released) state.- ``ReleasedAndRevisionTip`` - Include iterations that are either the revision tip or released.- ``RevisionTip`` - Include only the tip iteration for each revision.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum HistoryOptionsEnum
     {

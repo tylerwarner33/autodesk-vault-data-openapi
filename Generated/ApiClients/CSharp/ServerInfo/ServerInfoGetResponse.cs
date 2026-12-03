@@ -14,7 +14,7 @@ namespace VaultDataApi.ServerInfo
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The internal product name. For backward compatibility, this value contains the original product name, which may not be the same as the current product name. </summary>
+        /// <summary>The internal product name. For backward compatibility, this value contains the original product name, which may not match the current product name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -22,7 +22,7 @@ namespace VaultDataApi.ServerInfo
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The product version currently installed. ex:30.0.91.0</summary>
+        /// <summary>The product version currently installed. Example: ``30.0.91.0``.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ProductVersion { get; set; }

@@ -14,7 +14,7 @@ namespace VaultDataApi.Vaults.Item.VaultOptions
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Option name</summary>
+        /// <summary>The name of the new Knowledge Vault option.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -22,7 +22,7 @@ namespace VaultDataApi.Vaults.Item.VaultOptions
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Option value</summary>
+        /// <summary>The value of the new Knowledge Vault option.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Value { get; set; }

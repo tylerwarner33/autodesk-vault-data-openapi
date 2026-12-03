@@ -8,18 +8,18 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Cursor-based pagination object.
+    /// Contains pagination metadata for navigating through large result sets.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CursorBasedPagination : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Indicates the current status of the indexing engine. This status helps users understand whether the indexing operation is complete or still in progress. This is particularly important for customers with large datasets, as indexing can take a considerable amount of time to complete.The statuses include:- ``IndexingComplete`` - All properties and content have been indexed.- ``IndexingProperties`` - File properties are currently being indexed.- ``IndexingContent`` - File content is currently being indexed.- ``NA`` - Not applicable as data not retrieved from index.Note: When the status is either &apos;IndexingProperties&apos; or &apos;IndexingContent&apos;, the search results are incomplete because the indexes are still being created. Complete search results will be available once fully indexed.</summary>
+        /// <summary>The indexing status for the current query scope.</summary>
         public global::VaultDataApi.Models.IndexingStatus? IndexingStatus { get; set; }
-        /// <summary>Limit requested for the current search</summary>
+        /// <summary>The maximum number of results that can be returned in this response. The actual number of results may be fewer due to filtering, data availability, or other constraints. This reflects the limit value applied by the server, which may differ from the requested limit.</summary>
         public int? Limit { get; set; }
-        /// <summary>Used to continue a search if the results are too large for a single call. Url has bookmark string embedded for subsequent calls on that search</summary>
+        /// <summary>The URL used to retrieve the next page of results. The URL includes an embedded cursor token for the subsequent call. When ``null`` or absent, this is the final page. Note that a page may be empty but still include a next page URL. Continue paging until this attribute is ``null`` or absent.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NextUrl { get; set; }
@@ -27,7 +27,7 @@ namespace VaultDataApi.Models
 #else
         public string NextUrl { get; set; }
 #endif
-        /// <summary>Number of total hits. If this value is larger than the objects returned, then multiple searches will have to be performed to get the complete result set.</summary>
+        /// <summary>The total number of results available across all pages that match the query criteria, regardless of pagination limits.</summary>
         public int? TotalResults { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::VaultDataApi.Models.CursorBasedPagination"/> and sets the default values.

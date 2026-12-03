@@ -40,7 +40,7 @@ namespace VaultDataApi.Users.Item
         {
         }
         /// <summary>
-        /// Get full user object associated with the specified userId.
+        /// Retrieves the full user object associated with the specified ``id``.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.UserExtended"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace VaultDataApi.Users.Item
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.UserExtended>(requestInfo, global::VaultDataApi.Models.UserExtended.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get full user object associated with the specified userId.
+        /// Retrieves the full user object associated with the specified ``id``.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

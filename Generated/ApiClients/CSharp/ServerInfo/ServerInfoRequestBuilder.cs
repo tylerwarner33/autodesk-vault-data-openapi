@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
+using VaultDataApi.Models;
 namespace VaultDataApi.ServerInfo
 {
     /// <summary>
@@ -33,11 +34,12 @@ namespace VaultDataApi.ServerInfo
         {
         }
         /// <summary>
-        /// Get some metadata information about server such as product version, etc.
+        /// Retrieves server metadata such as product version.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.ServerInfo.ServerInfoGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::VaultDataApi.ServerInfo.ServerInfoGetResponse?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -48,10 +50,14 @@ namespace VaultDataApi.ServerInfo
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
-            return await RequestAdapter.SendAsync<global::VaultDataApi.ServerInfo.ServerInfoGetResponse>(requestInfo, global::VaultDataApi.ServerInfo.ServerInfoGetResponse.CreateFromDiscriminatorValue, default, cancellationToken).ConfigureAwait(false);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::VaultDataApi.ServerInfo.ServerInfoGetResponse>(requestInfo, global::VaultDataApi.ServerInfo.ServerInfoGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get some metadata information about server such as product version, etc.
+        /// Retrieves server metadata such as product version.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

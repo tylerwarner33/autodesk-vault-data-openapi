@@ -8,18 +8,26 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// file version extended object
+    /// Contains extended file version metadata including checkout user and lifecycle state.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class FileVersionExtended : global::VaultDataApi.Models.FileVersion, IParsable
     {
-        /// <summary>User object.</summary>
+        /// <summary>The user who currently has this file version checked out.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.User? CheckoutUser { get; set; }
 #nullable restore
 #else
         public global::VaultDataApi.Models.User CheckoutUser { get; set; }
+#endif
+        /// <summary>The lifecycle state of this file version.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::VaultDataApi.Models.LifecycleState? LifecycleState { get; set; }
+#nullable restore
+#else
+        public global::VaultDataApi.Models.LifecycleState LifecycleState { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -40,6 +48,7 @@ namespace VaultDataApi.Models
             return new Dictionary<string, Action<IParseNode>>(base.GetFieldDeserializers())
             {
                 { "checkoutUser", n => { CheckoutUser = n.GetObjectValue<global::VaultDataApi.Models.User>(global::VaultDataApi.Models.User.CreateFromDiscriminatorValue); } },
+                { "lifecycleState", n => { LifecycleState = n.GetObjectValue<global::VaultDataApi.Models.LifecycleState>(global::VaultDataApi.Models.LifecycleState.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -51,6 +60,7 @@ namespace VaultDataApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             base.Serialize(writer);
             writer.WriteObjectValue<global::VaultDataApi.Models.User>("checkoutUser", CheckoutUser);
+            writer.WriteObjectValue<global::VaultDataApi.Models.LifecycleState>("lifecycleState", LifecycleState);
         }
     }
 }

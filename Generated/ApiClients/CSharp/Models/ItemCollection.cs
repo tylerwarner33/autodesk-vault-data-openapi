@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Item collection object.
+    /// Contains pagination metadata and item rows, with optional inlined property definitions.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ItemCollection : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The included property</summary>
+        /// <summary>Contains additional resources included with the item results.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.ItemCollection_included? Included { get; set; }
@@ -23,7 +23,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.ItemCollection_included Included { get; set; }
 #endif
-        /// <summary>Cursor-based pagination object.</summary>
+        /// <summary>Contains pagination metadata for this collection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.CursorBasedPagination? Pagination { get; set; }
@@ -31,13 +31,13 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.CursorBasedPagination Pagination { get; set; }
 #endif
-        /// <summary>Item object.</summary>
+        /// <summary>An array of items.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::VaultDataApi.Models.Item? Results { get; set; }
+        public List<global::VaultDataApi.Models.Item>? Results { get; set; }
 #nullable restore
 #else
-        public global::VaultDataApi.Models.Item Results { get; set; }
+        public List<global::VaultDataApi.Models.Item> Results { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::VaultDataApi.Models.ItemCollection"/> and sets the default values.
@@ -66,7 +66,7 @@ namespace VaultDataApi.Models
             {
                 { "included", n => { Included = n.GetObjectValue<global::VaultDataApi.Models.ItemCollection_included>(global::VaultDataApi.Models.ItemCollection_included.CreateFromDiscriminatorValue); } },
                 { "pagination", n => { Pagination = n.GetObjectValue<global::VaultDataApi.Models.CursorBasedPagination>(global::VaultDataApi.Models.CursorBasedPagination.CreateFromDiscriminatorValue); } },
-                { "results", n => { Results = n.GetObjectValue<global::VaultDataApi.Models.Item>(global::VaultDataApi.Models.Item.CreateFromDiscriminatorValue); } },
+                { "results", n => { Results = n.GetCollectionOfObjectValues<global::VaultDataApi.Models.Item>(global::VaultDataApi.Models.Item.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
         /// <summary>
@@ -78,7 +78,7 @@ namespace VaultDataApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::VaultDataApi.Models.ItemCollection_included>("included", Included);
             writer.WriteObjectValue<global::VaultDataApi.Models.CursorBasedPagination>("pagination", Pagination);
-            writer.WriteObjectValue<global::VaultDataApi.Models.Item>("results", Results);
+            writer.WriteCollectionOfObjectValues<global::VaultDataApi.Models.Item>("results", Results);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -34,12 +34,13 @@ namespace VaultDataApi.Roles.Item
         {
         }
         /// <summary>
-        /// Get the role object with given role id
+        /// Retrieves a role by its ID.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.Role"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 401 status code</exception>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -54,12 +55,13 @@ namespace VaultDataApi.Roles.Item
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.Role>(requestInfo, global::VaultDataApi.Models.Role.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the role object with given role id
+        /// Retrieves a role by its ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

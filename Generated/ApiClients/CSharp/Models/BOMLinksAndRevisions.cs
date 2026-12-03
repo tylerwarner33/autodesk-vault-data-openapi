@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// BOM links and revisions object. Contains BOM related links between Items.
+    /// Contains BOM-related links between items together with occurrences and BOM components for the retrieved structure.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BOMLinksAndRevisions : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Array of BOM components in this BOM </summary>
+        /// <summary>An array of BOM components in this BOM.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.BOMComponent>? BOMComponents { get; set; }
@@ -23,7 +23,7 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.BOMComponent> BOMComponents { get; set; }
 #endif
-        /// <summary>The associations between the Items.</summary>
+        /// <summary>An array of BOM links describing the parent-child relationships between items.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.ItemBomLink>? ItemBomLinks { get; set; }
@@ -31,7 +31,7 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.ItemBomLink> ItemBomLinks { get; set; }
 #endif
-        /// <summary>An array of Items.</summary>
+        /// <summary>An array of item versions referenced by this BOM structure.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.ItemVersion>? ItemVersions { get; set; }
@@ -47,7 +47,7 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.ItemBomOccurrence> Occurrences { get; set; }
 #endif
-        /// <summary>If true, reference designators are available.</summary>
+        /// <summary>Indicates whether reference designators are available.``true``: Reference designators are available.``false``: Reference designators are not available.</summary>
         public bool? ReferenceDesignatorsAvailable { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::VaultDataApi.Models.BOMLinksAndRevisions"/> and sets the default values.

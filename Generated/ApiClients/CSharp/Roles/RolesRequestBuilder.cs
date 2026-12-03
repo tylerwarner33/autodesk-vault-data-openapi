@@ -47,12 +47,13 @@ namespace VaultDataApi.Roles
         {
         }
         /// <summary>
-        /// The returned list of roles depends on the permissions of the user passed in via BearerToken.If the user has AdminUserRead permission, all roles are returned.If not, only the roles that are assigned to the user are returned.
+        /// Retrieves roles. The returned list depends on the permissions of the user passed in via BearerToken.If the user has AdminUserRead permission, all roles are returned.If not, only the roles that are assigned to the user are returned.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.RoleCollection"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::VaultDataApi.Models.RoleCollection?> GetAsync(Action<RequestConfiguration<global::VaultDataApi.Roles.RolesRequestBuilder.RolesRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -66,11 +67,12 @@ namespace VaultDataApi.Roles
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "401", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.RoleCollection>(requestInfo, global::VaultDataApi.Models.RoleCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// The returned list of roles depends on the permissions of the user passed in via BearerToken.If the user has AdminUserRead permission, all roles are returned.If not, only the roles that are assigned to the user are returned.
+        /// Retrieves roles. The returned list depends on the permissions of the user passed in via BearerToken.If the user has AdminUserRead permission, all roles are returned.If not, only the roles that are assigned to the user are returned.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -98,12 +100,12 @@ namespace VaultDataApi.Roles
             return new global::VaultDataApi.Roles.RolesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// The returned list of roles depends on the permissions of the user passed in via BearerToken.If the user has AdminUserRead permission, all roles are returned.If not, only the roles that are assigned to the user are returned.
+        /// Retrieves roles. The returned list depends on the permissions of the user passed in via BearerToken.If the user has AdminUserRead permission, all roles are returned.If not, only the roles that are assigned to the user are returned.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class RolesRequestBuilderGetQueryParameters 
         {
-            /// <summary>Indicates the state of the cursor for pagination. Use this parameter to navigate through paged results</summary>
+            /// <summary>The cursor token used to fetch the next page of results. Pass the value returned in ``pagination.nextUrl`` from the previous response to continue paging.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("cursorState")]
@@ -113,7 +115,7 @@ namespace VaultDataApi.Roles
             [QueryParameter("cursorState")]
             public string CursorState { get; set; }
 #endif
-            /// <summary>Specifies the number of results to return per page. Maximum limit is controlled by &quot;Page size conifguration&quot; settingwhich could be updated using ADMS (&quot;Global Setting&quot; -&gt; &quot;Page size conifguration&quot;).</summary>
+            /// <summary>The maximum number of results to return per page. Defaults to ``100``.The hard upper bound is controlled by the **Page size configuration** setting, which an administrator can update through ADMS (**Global Setting** -&gt; **Page size configuration**).</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
         }

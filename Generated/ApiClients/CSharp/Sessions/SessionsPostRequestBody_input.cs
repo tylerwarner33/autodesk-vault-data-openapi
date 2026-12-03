@@ -14,7 +14,7 @@ namespace VaultDataApi.Sessions
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The app name to use for server-side audit logging. </summary>
+        /// <summary>The application name to use for server-side audit logging.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AppCode { get; set; }
@@ -38,7 +38,7 @@ namespace VaultDataApi.Sessions
 #else
         public string UserName { get; set; }
 #endif
-        /// <summary>The knowledge vault to sign in to.</summary>
+        /// <summary>The Knowledge Vault to sign in to.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Vault { get; set; }

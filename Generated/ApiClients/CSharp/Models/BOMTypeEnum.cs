@@ -3,17 +3,25 @@ using System.Runtime.Serialization;
 using System;
 namespace VaultDataApi.Models
 {
-    /// <summary>Enum of BOM Type.</summary>
+    /// <summary>Specifies which BOM snapshot to return. Possible values:- ``Effective`` - Use the BOM that was effective for a given date (supply ``option[date]`` to specify the date).- ``Historic`` - Use a historic BOM view (see the operation&apos;s date or history parameters when applicable).- ``Latest`` (Default) - Use the latest BOM view.- ``Tip`` - Use the tip BOM view.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum BOMTypeEnum
     {
-        [EnumMember(Value = "Latest")]
+        [EnumMember(Value = "Effective")]
         #pragma warning disable CS1591
-        Latest,
+        Effective,
         #pragma warning restore CS1591
         [EnumMember(Value = "Historic")]
         #pragma warning disable CS1591
         Historic,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "Latest")]
+        #pragma warning disable CS1591
+        Latest,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "Tip")]
+        #pragma warning disable CS1591
+        Tip,
         #pragma warning restore CS1591
     }
 }

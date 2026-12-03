@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// A dependency between two Items 
+    /// Contains a row describing how two items relate within a bill of materials.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ItemBomLink : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Id of the BOM Component (only valid when BOM row is a component - not assigned an item) </summary>
+        /// <summary>The unique identifier of the BOM component. This value is only valid when the BOM row is a component (not assigned to an item).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BomComponentId { get; set; }
@@ -23,7 +23,7 @@ namespace VaultDataApi.Models
 #else
         public string BomComponentId { get; set; }
 #endif
-        /// <summary>Item association&apos;s master Id (does not change between iterations) </summary>
+        /// <summary>The master ID of the item association. This value does not change between iterations.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BomLinkMasterId { get; set; }
@@ -39,9 +39,9 @@ namespace VaultDataApi.Models
 #else
         public string BomOrder { get; set; }
 #endif
-        /// <summary>Indicates if this BOM row is created and maintained by CAD data or is a manual BOM row </summary>
+        /// <summary>Indicates whether this BOM row is created and maintained by CAD data or is a manual BOM row.``true``: This BOM row is created and maintained by CAD data.``false``: This BOM row is a manual BOM row.</summary>
         public bool? Cad { get; set; }
-        /// <summary>If true, the child Item has children of its own. If false, the child is a leaf.</summary>
+        /// <summary>Indicates whether the child item has children of its own.``true``: The child item has children.``false``: The child item is a leaf.</summary>
         public bool? ChildHasChildren { get; set; }
         /// <summary>The ID of the child Item.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -51,7 +51,7 @@ namespace VaultDataApi.Models
 #else
         public string ChildItemId { get; set; }
 #endif
-        /// <summary>The childMasterAndRefDesMaster property</summary>
+        /// <summary>Composite key containing child master ID and reference designator master ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ChildMasterAndRefDesMaster { get; set; }
@@ -59,9 +59,9 @@ namespace VaultDataApi.Models
 #else
         public string ChildMasterAndRefDesMaster { get; set; }
 #endif
-        /// <summary>Indicates if this BOM association is a grouped row of multiple BOM rows </summary>
+        /// <summary>Indicates whether this BOM association is a grouped row of multiple BOM rows.``true``: This BOM association is a grouped row.``false``: This BOM association is a single row.</summary>
         public bool? GroupedRow { get; set; }
-        /// <summary>Id of the Multiple Row grouping </summary>
+        /// <summary>The unique identifier of the multiple-row grouping.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? GroupId { get; set; }
@@ -69,7 +69,7 @@ namespace VaultDataApi.Models
 #else
         public string GroupId { get; set; }
 #endif
-        /// <summary>The ID for the object.</summary>
+        /// <summary>The unique identifier of the BOM link.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -77,9 +77,9 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>Indicates if this BOM row is included or excluded from the BOM </summary>
+        /// <summary>Indicates whether this BOM row is included in the BOM.``true``: This BOM row is included in the BOM.``false``: This BOM row is excluded from the BOM.</summary>
         public bool? Included { get; set; }
-        /// <summary>Instance Count of this BOM association</summary>
+        /// <summary>The instance count of this BOM association.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? InstCount { get; set; }
@@ -87,7 +87,7 @@ namespace VaultDataApi.Models
 #else
         public string InstCount { get; set; }
 #endif
-        /// <summary>If true, the dependency is static. If false, the dependency is computed.</summary>
+        /// <summary>Indicates whether the dependency is static or computed.``true``: The dependency is static.``false``: The dependency is computed.</summary>
         public bool? IsStatic { get; set; }
         /// <summary>The ID of the parent Item.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -97,7 +97,7 @@ namespace VaultDataApi.Models
 #else
         public string ParentItemId { get; set; }
 #endif
-        /// <summary>The parentMasterChildMasterAndRefDesMaster property</summary>
+        /// <summary>Composite key containing parent master ID, child master ID, and reference designator master ID.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ParentMasterChildMasterAndRefDesMaster { get; set; }
@@ -105,7 +105,7 @@ namespace VaultDataApi.Models
 #else
         public string ParentMasterChildMasterAndRefDesMaster { get; set; }
 #endif
-        /// <summary>Assigned BOM row position number </summary>
+        /// <summary>The assigned position number for this BOM row.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PositionNumber { get; set; }
@@ -113,7 +113,7 @@ namespace VaultDataApi.Models
 #else
         public string PositionNumber { get; set; }
 #endif
-        /// <summary>The properties property</summary>
+        /// <summary>An array of property values for this BOM link.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.Property>? Properties { get; set; }
@@ -121,7 +121,7 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.Property> Properties { get; set; }
 #endif
-        /// <summary>BOM row quantity </summary>
+        /// <summary>The quantity for this BOM row.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Quantity { get; set; }
@@ -145,7 +145,7 @@ namespace VaultDataApi.Models
 #else
         public string Units { get; set; }
 #endif
-        /// <summary>The unit size for this BOM row </summary>
+        /// <summary>The unit size for this BOM row.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? UnitSize { get; set; }

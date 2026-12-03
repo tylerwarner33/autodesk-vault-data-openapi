@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace VaultDataApi.Models
 {
-    /// <summary>An enumerated value that specifies whether the Component is internal or external in relation to the design file.Enum of XRefType  Internal = 0,  External = 1</summary>
+    /// <summary>Specifies whether a component reference is internal or external to the host design file. Possible values:- ``Internal`` - Reference resolves inside the same design file (numeric 0 in some clients).- ``External`` - Reference points to another design file (numeric 1 in some clients).</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum XRefTypeEnum
     {

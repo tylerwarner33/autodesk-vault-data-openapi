@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace VaultDataApi.Models
 {
-    /// <summary>An enumerated value that specifies the type of version to retrieve.</summary>
+    /// <summary>Specifies which file or item iteration to resolve. Possible values:- ``None`` - No special version selection.- ``Latest`` - Use the latest iteration.- ``LatestReleased`` - Use the latest released (consumable) iteration.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum VersionTypeEnum
     {

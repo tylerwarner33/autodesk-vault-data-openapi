@@ -8,22 +8,16 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Change Order Comment object duplicate(ECOComment) to allow them to reference to each other
+    /// Contains a parent or reply node referenced from an ``ECOComment``. This schema mirrors the fields of ``ECOComment`` and exists separately to break the recursive ``replies`` and ``parent`` reference cycle in OpenAPI.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    public partial class ECOComment2 : IAdditionalDataHolder, IParsable
+    public partial class ECOCommentNode : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The createDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CreateDate { get; set; }
-#nullable restore
-#else
-        public string CreateDate { get; set; }
-#endif
-        /// <summary>The createUserName property</summary>
+        /// <summary>The date and time when the comment was created.</summary>
+        public DateTimeOffset? CreateDate { get; set; }
+        /// <summary>The user name of the comment author.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CreateUserName { get; set; }
@@ -31,7 +25,7 @@ namespace VaultDataApi.Models
 #else
         public string CreateUserName { get; set; }
 #endif
-        /// <summary>The id property</summary>
+        /// <summary>The unique identifier of the comment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -39,7 +33,7 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>The message property</summary>
+        /// <summary>The message body of the comment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Message { get; set; }
@@ -47,9 +41,9 @@ namespace VaultDataApi.Models
 #else
         public string Message { get; set; }
 #endif
-        /// <summary>The numberOfAttachments property</summary>
+        /// <summary>The number of attachments on the comment.</summary>
         public double? NumberOfAttachments { get; set; }
-        /// <summary>Change Order Comment object.</summary>
+        /// <summary>The parent comment node for this comment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.ECOComment? Parent { get; set; }
@@ -57,7 +51,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.ECOComment Parent { get; set; }
 #endif
-        /// <summary>The replies property</summary>
+        /// <summary>An array of reply comments.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.ECOComment>? Replies { get; set; }
@@ -65,7 +59,7 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.ECOComment> Replies { get; set; }
 #endif
-        /// <summary>The state property</summary>
+        /// <summary>The current state of the comment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? State { get; set; }
@@ -73,7 +67,7 @@ namespace VaultDataApi.Models
 #else
         public string State { get; set; }
 #endif
-        /// <summary>The subject property</summary>
+        /// <summary>The subject line of the comment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Subject { get; set; }
@@ -81,7 +75,7 @@ namespace VaultDataApi.Models
 #else
         public string Subject { get; set; }
 #endif
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this comment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -90,21 +84,21 @@ namespace VaultDataApi.Models
         public string Url { get; set; }
 #endif
         /// <summary>
-        /// Instantiates a new <see cref="global::VaultDataApi.Models.ECOComment2"/> and sets the default values.
+        /// Instantiates a new <see cref="global::VaultDataApi.Models.ECOCommentNode"/> and sets the default values.
         /// </summary>
-        public ECOComment2()
+        public ECOCommentNode()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::VaultDataApi.Models.ECOComment2"/></returns>
+        /// <returns>A <see cref="global::VaultDataApi.Models.ECOCommentNode"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::VaultDataApi.Models.ECOComment2 CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::VaultDataApi.Models.ECOCommentNode CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return new global::VaultDataApi.Models.ECOComment2();
+            return new global::VaultDataApi.Models.ECOCommentNode();
         }
         /// <summary>
         /// The deserialization information for the current model
@@ -114,7 +108,7 @@ namespace VaultDataApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "createDate", n => { CreateDate = n.GetStringValue(); } },
+                { "createDate", n => { CreateDate = n.GetDateTimeOffsetValue(); } },
                 { "createUserName", n => { CreateUserName = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
@@ -133,7 +127,7 @@ namespace VaultDataApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("createDate", CreateDate);
+            writer.WriteDateTimeOffsetValue("createDate", CreateDate);
             writer.WriteStringValue("createUserName", CreateUserName);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("message", Message);

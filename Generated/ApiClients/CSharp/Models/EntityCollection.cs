@@ -8,14 +8,14 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Entity collection object.
+    /// Contains pagination metadata and heterogeneous entity results, with optional inlined folders and property definitions.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EntityCollection : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The included property</summary>
+        /// <summary>Contains additional resources included with the entity results.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.EntityCollection_included? Included { get; set; }
@@ -23,7 +23,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.EntityCollection_included Included { get; set; }
 #endif
-        /// <summary>Cursor-based pagination object.</summary>
+        /// <summary>Contains pagination metadata for this collection.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::VaultDataApi.Models.CursorBasedPagination? Pagination { get; set; }
@@ -31,7 +31,7 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.CursorBasedPagination Pagination { get; set; }
 #endif
-        /// <summary>The results property</summary>
+        /// <summary>An array of entities.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.EntityCollection.EntityCollection_results>? Results { get; set; }

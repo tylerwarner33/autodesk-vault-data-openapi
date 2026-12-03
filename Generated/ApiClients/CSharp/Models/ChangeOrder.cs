@@ -8,37 +8,19 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// change order object
+    /// Contains core change order metadata and properties returned by the API.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ChangeOrder : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The date and time when the Change Order needs to be approved by.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ApproveDeadline { get; set; }
-#nullable restore
-#else
-        public string ApproveDeadline { get; set; }
-#endif
-        /// <summary>The closeDate property</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CloseDate { get; set; }
-#nullable restore
-#else
-        public string CloseDate { get; set; }
-#endif
-        /// <summary>The date and time the Change Order was created</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? CreateDate { get; set; }
-#nullable restore
-#else
-        public string CreateDate { get; set; }
-#endif
+        /// <summary>The date and time by which the Change Order must be approved.</summary>
+        public DateTimeOffset? ApproveDeadline { get; set; }
+        /// <summary>The date and time when the Change Order was closed.</summary>
+        public DateTimeOffset? CloseDate { get; set; }
+        /// <summary>The date and time when the Change Order was created.</summary>
+        public DateTimeOffset? CreateDate { get; set; }
         /// <summary>The description of the Change Order.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -47,7 +29,7 @@ namespace VaultDataApi.Models
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>The entityType property</summary>
+        /// <summary>The type of entity represented by this Change Order.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EntityType { get; set; }
@@ -55,7 +37,7 @@ namespace VaultDataApi.Models
 #else
         public string EntityType { get; set; }
 #endif
-        /// <summary>Master Id of this Change Order. The Master Id uniquely identifies this Change Order object </summary>
+        /// <summary>The unique identifier (master ID) of this Change Order.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -63,17 +45,11 @@ namespace VaultDataApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>Get if the Change Order is currently locked.</summary>
+        /// <summary>Indicates whether the Change Order is currently locked.``true``: The Change Order is locked.``false``: The Change Order is not locked.</summary>
         public bool? IsReadOnly { get; set; }
-        /// <summary>The last time that the Change Order was modified.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LastModifiedDate { get; set; }
-#nullable restore
-#else
-        public string LastModifiedDate { get; set; }
-#endif
-        /// <summary>The lastModifiedUserId property</summary>
+        /// <summary>The date and time when the Change Order was last modified.</summary>
+        public DateTimeOffset? LastModifiedDate { get; set; }
+        /// <summary>The unique identifier of the user who last modified the Change Order.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LastModifiedUserId { get; set; }
@@ -81,15 +57,9 @@ namespace VaultDataApi.Models
 #else
         public string LastModifiedUserId { get; set; }
 #endif
-        /// <summary> the last time that the Change Order was modified.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? LastTouchedDate { get; set; }
-#nullable restore
-#else
-        public string LastTouchedDate { get; set; }
-#endif
-        /// <summary>The descriptive name for this Change Order.The Change Order Number will be used here.</summary>
+        /// <summary>The date and time when the Change Order was last touched (modified or interacted with).</summary>
+        public DateTimeOffset? LastTouchedDate { get; set; }
+        /// <summary>The descriptive name of this Change Order. This value is the Change Order number.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
@@ -97,7 +67,7 @@ namespace VaultDataApi.Models
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>The Change Order number. Numbers are generated based on the Numbering Scheme.</summary>
+        /// <summary>The Change Order number. Numbers are generated based on the configured numbering scheme.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Number { get; set; }
@@ -105,9 +75,9 @@ namespace VaultDataApi.Models
 #else
         public string Number { get; set; }
 #endif
-        /// <summary>Number of File Attachments</summary>
+        /// <summary>The number of file attachments on this Change Order.</summary>
         public double? NumberOfAttachments { get; set; }
-        /// <summary>The properties property</summary>
+        /// <summary>An array of property values for this Change Order.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::VaultDataApi.Models.Property>? Properties { get; set; }
@@ -115,7 +85,7 @@ namespace VaultDataApi.Models
 #else
         public List<global::VaultDataApi.Models.Property> Properties { get; set; }
 #endif
-        /// <summary>Get the name of the Change Order State.</summary>
+        /// <summary>The name of the Change Order&apos;s lifecycle state.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? State { get; set; }
@@ -125,7 +95,7 @@ namespace VaultDataApi.Models
 #endif
         /// <summary>The color of the state.</summary>
         public double? StateColor { get; set; }
-        /// <summary>The title of the Change Order</summary>
+        /// <summary>The title of the Change Order.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Title { get; set; }
@@ -133,7 +103,7 @@ namespace VaultDataApi.Models
 #else
         public string Title { get; set; }
 #endif
-        /// <summary>The relative URL to access this object.</summary>
+        /// <summary>The relative URL to access this Change Order.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get; set; }
@@ -166,16 +136,16 @@ namespace VaultDataApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "approveDeadline", n => { ApproveDeadline = n.GetStringValue(); } },
-                { "closeDate", n => { CloseDate = n.GetStringValue(); } },
-                { "createDate", n => { CreateDate = n.GetStringValue(); } },
+                { "approveDeadline", n => { ApproveDeadline = n.GetDateTimeOffsetValue(); } },
+                { "closeDate", n => { CloseDate = n.GetDateTimeOffsetValue(); } },
+                { "createDate", n => { CreateDate = n.GetDateTimeOffsetValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "entityType", n => { EntityType = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isReadOnly", n => { IsReadOnly = n.GetBoolValue(); } },
-                { "lastModifiedDate", n => { LastModifiedDate = n.GetStringValue(); } },
+                { "lastModifiedDate", n => { LastModifiedDate = n.GetDateTimeOffsetValue(); } },
                 { "lastModifiedUserId", n => { LastModifiedUserId = n.GetStringValue(); } },
-                { "lastTouchedDate", n => { LastTouchedDate = n.GetStringValue(); } },
+                { "lastTouchedDate", n => { LastTouchedDate = n.GetDateTimeOffsetValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "number", n => { Number = n.GetStringValue(); } },
                 { "numberOfAttachments", n => { NumberOfAttachments = n.GetDoubleValue(); } },
@@ -193,16 +163,16 @@ namespace VaultDataApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("approveDeadline", ApproveDeadline);
-            writer.WriteStringValue("closeDate", CloseDate);
-            writer.WriteStringValue("createDate", CreateDate);
+            writer.WriteDateTimeOffsetValue("approveDeadline", ApproveDeadline);
+            writer.WriteDateTimeOffsetValue("closeDate", CloseDate);
+            writer.WriteDateTimeOffsetValue("createDate", CreateDate);
             writer.WriteStringValue("description", Description);
             writer.WriteStringValue("entityType", EntityType);
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isReadOnly", IsReadOnly);
-            writer.WriteStringValue("lastModifiedDate", LastModifiedDate);
+            writer.WriteDateTimeOffsetValue("lastModifiedDate", LastModifiedDate);
             writer.WriteStringValue("lastModifiedUserId", LastModifiedUserId);
-            writer.WriteStringValue("lastTouchedDate", LastTouchedDate);
+            writer.WriteDateTimeOffsetValue("lastTouchedDate", LastTouchedDate);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("number", Number);
             writer.WriteDoubleValue("numberOfAttachments", NumberOfAttachments);

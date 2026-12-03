@@ -8,7 +8,7 @@ using System;
 namespace VaultDataApi.Models
 {
     /// <summary>
-    /// Search criteria object.
+    /// Specifies a single criterion used in Advanced Search payloads.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SearchCriteria : IAdditionalDataHolder, IParsable
@@ -17,7 +17,7 @@ namespace VaultDataApi.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Represents the operator used for the search.</summary>
         public global::VaultDataApi.Models.SearchCriteria_operator? Operator { get; set; }
-        /// <summary>URL string to the property definition</summary>
+        /// <summary>The relative URL of the property definition to evaluate in this criterion.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PropertyDefinitionUrl { get; set; }
@@ -25,7 +25,7 @@ namespace VaultDataApi.Models
 #else
         public string PropertyDefinitionUrl { get; set; }
 #endif
-        /// <summary>The value to use for the search</summary>
+        /// <summary>The value to compare against using the supplied operator.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SearchString { get; set; }

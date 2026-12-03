@@ -34,7 +34,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Markups.Item
         {
         }
         /// <summary>
-        /// Get markup for specific file version
+        /// Retrieves a markup by its ID for the specified file version.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.Markup"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Markups.Item
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.Markup>(requestInfo, global::VaultDataApi.Models.Markup.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get markup for specific file version
+        /// Retrieves a markup by its ID for the specified file version.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

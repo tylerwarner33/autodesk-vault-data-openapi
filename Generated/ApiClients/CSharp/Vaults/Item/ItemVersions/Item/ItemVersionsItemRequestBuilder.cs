@@ -11,6 +11,7 @@ using System;
 using VaultDataApi.Models;
 using VaultDataApi.Vaults.Item.ItemVersions.Item.AssociatedFiles;
 using VaultDataApi.Vaults.Item.ItemVersions.Item.BillOfMaterials;
+using VaultDataApi.Vaults.Item.ItemVersions.Item.ExtSyncInfos;
 using VaultDataApi.Vaults.Item.ItemVersions.Item.Parents;
 using VaultDataApi.Vaults.Item.ItemVersions.Item.Thumbnail;
 namespace VaultDataApi.Vaults.Item.ItemVersions.Item
@@ -30,6 +31,11 @@ namespace VaultDataApi.Vaults.Item.ItemVersions.Item
         public global::VaultDataApi.Vaults.Item.ItemVersions.Item.BillOfMaterials.BillOfMaterialsRequestBuilder BillOfMaterials
         {
             get => new global::VaultDataApi.Vaults.Item.ItemVersions.Item.BillOfMaterials.BillOfMaterialsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The extSyncInfos property</summary>
+        public global::VaultDataApi.Vaults.Item.ItemVersions.Item.ExtSyncInfos.ExtSyncInfosRequestBuilder ExtSyncInfos
+        {
+            get => new global::VaultDataApi.Vaults.Item.ItemVersions.Item.ExtSyncInfos.ExtSyncInfosRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The parents property</summary>
         public global::VaultDataApi.Vaults.Item.ItemVersions.Item.Parents.ParentsRequestBuilder Parents
@@ -58,7 +64,7 @@ namespace VaultDataApi.Vaults.Item.ItemVersions.Item
         {
         }
         /// <summary>
-        /// Get item version by its id.
+        /// Retrieves an item version by its ID.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.ItemVersion"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -87,7 +93,7 @@ namespace VaultDataApi.Vaults.Item.ItemVersions.Item
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.ItemVersion>(requestInfo, global::VaultDataApi.Models.ItemVersion.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get item version by its id.
+        /// Retrieves an item version by its ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

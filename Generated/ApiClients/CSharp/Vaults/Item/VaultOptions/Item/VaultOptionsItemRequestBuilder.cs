@@ -34,7 +34,7 @@ namespace VaultDataApi.Vaults.Item.VaultOptions.Item
         {
         }
         /// <summary>
-        /// Delete a vault option (By ID)
+        /// Deletes a Knowledge Vault option by its ID.
         /// </summary>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -62,7 +62,7 @@ namespace VaultDataApi.Vaults.Item.VaultOptions.Item
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get the vault option by its id.
+        /// Retrieves a Knowledge Vault option by its ID.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.VaultOption"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -91,7 +91,7 @@ namespace VaultDataApi.Vaults.Item.VaultOptions.Item
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.VaultOption>(requestInfo, global::VaultDataApi.Models.VaultOption.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update an option (By ID) which applies to the current vault
+        /// Updates a Knowledge Vault option by its ID.
         /// </summary>
         /// <returns>A <see cref="global::VaultDataApi.Models.VaultOption"/></returns>
         /// <param name="body">The request body</param>
@@ -120,7 +120,7 @@ namespace VaultDataApi.Vaults.Item.VaultOptions.Item
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.VaultOption>(requestInfo, global::VaultDataApi.Models.VaultOption.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Delete a vault option (By ID)
+        /// Deletes a Knowledge Vault option by its ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -139,7 +139,7 @@ namespace VaultDataApi.Vaults.Item.VaultOptions.Item
             return requestInfo;
         }
         /// <summary>
-        /// Get the vault option by its id.
+        /// Retrieves a Knowledge Vault option by its ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -158,7 +158,7 @@ namespace VaultDataApi.Vaults.Item.VaultOptions.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update an option (By ID) which applies to the current vault
+        /// Updates a Knowledge Vault option by its ID.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
