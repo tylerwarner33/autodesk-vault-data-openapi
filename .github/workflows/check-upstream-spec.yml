@@ -1,0 +1,161 @@
+# Each week, reads the public Vault Data API changelog on aps.autodesk.com and compares its versions with
+# VaultDataApi.changelog-version.txt. It opens one issue for each version that is newer. It does not change the
+# repository: the changelog gives no spec file, and VaultDataApi.yml has local fixes. The owner gets the new spec from a
+# Vault server of the release that the issue names, and merges it by hand in a pull request.
+#
+# Do not compare with info.version of VaultDataApi.yml. The changelog version and the spec version are different
+# numbers (ex. the Vault 2027 server spec with the changelog 2.1.0 endpoints has info.version 2.0.17).
+name: Check Upstream Spec
+
+on:
+  schedule:
+    - cron: '0 6 * * 0'
+  workflow_dispatch:
+
+concurrency:
+  group: check-upstream-spec
+
+env:
+  CHANGELOG_URL: https://aps.autodesk.com/en/docs/vaultdataapi/v2/change_history/changelog/
+
+jobs:
+  check:
+    name: Check Vault Data API Changelog
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Get Changelog
+        run: |
+          set -o errexit
+          set -o nounset
+          set -o pipefail
+
+          # The docs server returns 406 if the request has no User-Agent. "Accept: text/markdown" gets the page as
+          # Markdown, which is easier to read than the HTML page.
+          curl --fail --silent --show-error --location --max-time 60 \
+            --header "Accept: text/markdown" \
+            --user-agent "Mozilla/5.0 (compatible; vault-spec-check)" \
+            --output "${RUNNER_TEMP}/changelog.md" \
+            "${CHANGELOG_URL}"
+
+      - name: Find Newer Versions
+        id: find
+        run: |
+          set -o errexit
+          set -o nounset
+          set -o pipefail
+
+          LOCAL_VERSION=$(tr -d '[:space:]' < VaultDataApi.changelog-version.txt)
+          if ! echo "${LOCAL_VERSION}" | grep -qE '^[0-9]+(\.[0-9]+)*$'; then
+            echo "::error::VaultDataApi.changelog-version.txt must contain one version (ex. 2.1.0)."
+            exit 1
+          fi
+
+          ENTRIES="${RUNNER_TEMP}/entries"
+          mkdir -p "${ENTRIES}"
+
+          # Write each changelog entry to its own file, named by its version. An entry starts at
+          # "## Release Date: YYYY-MM-DD" and stops at the next "---" line.
+          awk -v dir="${ENTRIES}" '
+            /^## Release Date: / { inEntry = 1; text = ""; version = "" }
+            inEntry && /^---$/ { if (version != "") printf "%s", text > (dir "/" version ".md"); inEntry = 0; next }
+            inEntry {
+              text = text $0 "\n"
+              if (match($0, /^\*Version [0-9]+(\.[0-9]+)*\*$/)) version = substr($0, 10, length($0) - 10)
+            }
+            END { if (inEntry && version != "") printf "%s", text > (dir "/" version ".md") }
+          ' "${RUNNER_TEMP}/changelog.md"
+
+          ALL_VERSIONS=$(find "${ENTRIES}" -name '*.md' -printf '%f\n' | sed 's/\.md$//' | sort -V)
+          if [ -z "${ALL_VERSIONS}" ]; then
+            echo "::error::The changelog has no '*Version X.Y.Z*' lines. The page format possibly changed."
+            exit 1
+          fi
+
+          # Keep the versions that sort after the local version.
+          NEWER_VERSIONS=""
+          for VERSION in ${ALL_VERSIONS}; do
+            NEWEST=$(printf '%s\n%s\n' "${LOCAL_VERSION}" "${VERSION}" | sort -V | tail -n 1)
+            if [ "${VERSION}" != "${LOCAL_VERSION}" ] && [ "${NEWEST}" = "${VERSION}" ]; then
+              NEWER_VERSIONS="${NEWER_VERSIONS} ${VERSION}"
+            fi
+          done
+          NEWER_VERSIONS=$(echo "${NEWER_VERSIONS}" | xargs)
+          LATEST_VERSION=$(echo "${ALL_VERSIONS}" | tail -n 1)
+
+          echo "entries=${ENTRIES}" >> "${GITHUB_OUTPUT}"
+          echo "local=${LOCAL_VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "newer=${NEWER_VERSIONS}" >> "${GITHUB_OUTPUT}"
+
+          {
+            echo "## Vault Data API spec"
+            echo ""
+            echo "| Source | Version |"
+            echo "| --- | --- |"
+            echo "| VaultDataApi.changelog-version.txt | ${LOCAL_VERSION} |"
+            echo "| [Changelog](${CHANGELOG_URL}) | ${LATEST_VERSION} |"
+            echo ""
+            if [ -n "${NEWER_VERSIONS}" ]; then
+              echo "Newer versions: ${NEWER_VERSIONS}"
+            else
+              echo "VaultDataApi.yml is up to date."
+            fi
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Create Issues
+        if: steps.find.outputs.newer != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENTRIES: ${{ steps.find.outputs.entries }}
+          LOCAL_VERSION: ${{ steps.find.outputs.local }}
+          NEWER_VERSIONS: ${{ steps.find.outputs.newer }}
+        run: |
+          set -o errexit
+          set -o nounset
+          set -o pipefail
+
+          for VERSION in ${NEWER_VERSIONS}; do
+            TITLE="Vault Data API spec ${VERSION} is available"
+
+            # Do not open a second issue for the same version, also if the owner closed the first one.
+            EXISTING=$(gh issue list --state all --search "\"${TITLE}\" in:title" --json title \
+              --jq "[.[] | select(.title == \"${TITLE}\")] | length")
+            if [ "${EXISTING}" != "0" ]; then
+              echo "An issue for version ${VERSION} exists. No new issue."
+              continue
+            fi
+
+            # The changelog gives the minimum Vault release in prose (ex. "starting from Vault 2027.2").
+            VAULT_RELEASE=$(grep -oE 'Vault (server version )?20[0-9]{2}(\.[0-9]+)?' "${ENTRIES}/${VERSION}.md" \
+              | grep -oE '20[0-9]{2}(\.[0-9]+)?' | sort -V | tail -n 1 || true)
+
+            BODY_FILE="${RUNNER_TEMP}/issue-${VERSION}.md"
+            {
+              echo "The [Vault Data API changelog](${CHANGELOG_URL}) lists version **${VERSION}**. \`VaultDataApi.yml\` agrees with changelog version **${LOCAL_VERSION}**."
+              echo ""
+              if [ -n "${VAULT_RELEASE}" ]; then
+                echo "Get the spec from a Vault server of release **${VAULT_RELEASE}** or later:"
+              else
+                echo "Get the spec from a Vault server that has this API version:"
+              fi
+              echo ""
+              echo '```'
+              echo '{VaultServerAddress}/AutodeskDM/Services/api/vault/v2/openapi-spec.yml'
+              echo '```'
+              echo ""
+              echo "The \`info.version\` of that spec is not the changelog version (ex. changelog 2.1.0 is spec 2.0.17). Compare the spec with \`VaultDataApi.yml\` and keep the local fixes. In the same pull request, set \`VaultDataApi.changelog-version.txt\` to \`${VERSION}\`."
+              echo ""
+              echo "## Changelog entry"
+              echo ""
+              cat "${ENTRIES}/${VERSION}.md"
+            } > "${BODY_FILE}"
+
+            gh issue create --title "${TITLE}" --body-file "${BODY_FILE}"
+          done

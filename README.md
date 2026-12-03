@@ -57,6 +57,12 @@ This repository includes an automated GitHub Actions workflow that generates API
 4. **Comment**: A summary comment is added to the PR with details about the generated clients.
 4. **Merge**: Once the PR is approved & merged, another workflow will run to generate the API clients & commit the changes.
 
+## Weekly Spec Check
+
+Autodesk does not publish the spec file on a public host. Each Vault server serves it at `{VaultServerAddress}/AutodeskDM/Services/api/vault/v2/openapi-spec.yml`. The Check Upstream Spec workflow reads the public [Vault Data API changelog](https://aps.autodesk.com/en/docs/vaultdataapi/v2/change_history/changelog/) each week. For each changelog version that is newer than `VaultDataApi.changelog-version.txt`, it opens an issue that names the minimum Vault release.
+
+The changelog version is not the `info.version` of the spec. Ex. a Vault 2027 server with the changelog 2.1.0 operations returns a spec with `info.version: 2.0.17`. When you update `VaultDataApi.yml`, also set `VaultDataApi.changelog-version.txt` to the changelog version that the new spec agrees with.
+
 ## Resources
 
 ### Documentation
