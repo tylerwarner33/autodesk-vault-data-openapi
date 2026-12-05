@@ -33,6 +33,14 @@ namespace VaultDataApi.Models
 #else
         public global::VaultDataApi.Models.FileVersionExtended ParentFile { get; set; }
 #endif
+        /// <summary>Per-association reference identifier for the child in the context of the parent (for example, a CAD application handle).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RefId { get; set; }
+#nullable restore
+#else
+        public string RefId { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::VaultDataApi.Models.FileAssociation"/> and sets the default values.
         /// </summary>
@@ -61,6 +69,7 @@ namespace VaultDataApi.Models
                 { "childFile", n => { ChildFile = n.GetObjectValue<global::VaultDataApi.Models.FileVersionExtended>(global::VaultDataApi.Models.FileVersionExtended.CreateFromDiscriminatorValue); } },
                 { "fileAssocType", n => { FileAssocType = n.GetEnumValue<global::VaultDataApi.Models.FileAssociationTypeEnum>(); } },
                 { "parentFile", n => { ParentFile = n.GetObjectValue<global::VaultDataApi.Models.FileVersionExtended>(global::VaultDataApi.Models.FileVersionExtended.CreateFromDiscriminatorValue); } },
+                { "refId", n => { RefId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -73,6 +82,7 @@ namespace VaultDataApi.Models
             writer.WriteObjectValue<global::VaultDataApi.Models.FileVersionExtended>("childFile", ChildFile);
             writer.WriteEnumValue<global::VaultDataApi.Models.FileAssociationTypeEnum>("fileAssocType", FileAssocType);
             writer.WriteObjectValue<global::VaultDataApi.Models.FileVersionExtended>("parentFile", ParentFile);
+            writer.WriteStringValue("refId", RefId);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

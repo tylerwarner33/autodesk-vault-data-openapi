@@ -74,6 +74,37 @@ namespace VaultDataApi.Vaults.Item.Items
             return await RequestAdapter.SendAsync<global::VaultDataApi.Models.ItemCollection>(requestInfo, global::VaultDataApi.Models.ItemCollection.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
+        /// Creates and commits a new item using either an explicit item number or an item numbering scheme. Pass exactly one of ``itemNumber`` or ``numberingSchemeUrl``. For numbering schemes that include free-text or predefined-list fields, pass the user-entered values in ``numberingSchemeFieldInputs`` in scheme field order.
+        /// </summary>
+        /// <returns>A <see cref="global::VaultDataApi.Models.Item"/></returns>
+        /// <param name="body">Contains the input required to create a new item.Pass exactly one of ``itemNumber`` or ``numberingSchemeUrl``. Do not send both or omit both; the server rejects the request when the numbering source is ambiguous or missing.</param>
+        /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 400 status code</exception>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 401 status code</exception>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 409 status code</exception>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public async Task<global::VaultDataApi.Models.Item?> PostAsync(global::VaultDataApi.Models.CreateItemRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#nullable restore
+#else
+        public async Task<global::VaultDataApi.Models.Item> PostAsync(global::VaultDataApi.Models.CreateItemRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
+            var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
+            {
+                { "400", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "401", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "409", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+            };
+            return await RequestAdapter.SendAsync<global::VaultDataApi.Models.Item>(requestInfo, global::VaultDataApi.Models.Item.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+        }
+        /// <summary>
         /// Retrieves all items in the specified Knowledge Vault.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
@@ -90,6 +121,28 @@ namespace VaultDataApi.Vaults.Item.Items
             var requestInfo = new RequestInformation(Method.GET, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            return requestInfo;
+        }
+        /// <summary>
+        /// Creates and commits a new item using either an explicit item number or an item numbering scheme. Pass exactly one of ``itemNumber`` or ``numberingSchemeUrl``. For numbering schemes that include free-text or predefined-list fields, pass the user-entered values in ``numberingSchemeFieldInputs`` in scheme field order.
+        /// </summary>
+        /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">Contains the input required to create a new item.Pass exactly one of ``itemNumber`` or ``numberingSchemeUrl``. Do not send both or omit both; the server rejects the request when the numbering source is ambiguous or missing.</param>
+        /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public RequestInformation ToPostRequestInformation(global::VaultDataApi.Models.CreateItemRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        {
+#nullable restore
+#else
+        public RequestInformation ToPostRequestInformation(global::VaultDataApi.Models.CreateItemRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        {
+#endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
+            requestInfo.Configure(requestConfiguration);
+            requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>

@@ -1,0 +1,3 @@
+Warning: KiotaBuilder OpenAPI warning: #/paths/~1vaults~1{vaultId}~1files/post/responses/201/headers/Location/schema - The format uri-reference is not supported by Kiota and the string type will be used.
+Warning: KiotaBuilder OpenAPI warning: #/paths/~1vaults~1{vaultId}~1folders/post/responses/201/headers/Location/schema - The format uri-reference is not supported by Kiota and the string type will be used.
+Warning: KiotaBuilder OpenAPI warning: #/paths/~1vaults~1{vaultId}~1items/post/responses/201/headers/Location/schema - The format uri-reference is not supported by Kiota and the string type will be used.

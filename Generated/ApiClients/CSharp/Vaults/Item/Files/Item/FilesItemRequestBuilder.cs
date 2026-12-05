@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using VaultDataApi.Models;
+using VaultDataApi.Vaults.Item.Files.Item.Attributes;
 using VaultDataApi.Vaults.Item.Files.Item.ChangeOrders;
 using VaultDataApi.Vaults.Item.Files.Item.Versions;
 namespace VaultDataApi.Vaults.Item.Files.Item
@@ -19,6 +20,11 @@ namespace VaultDataApi.Vaults.Item.Files.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class FilesItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The attributes property</summary>
+        public global::VaultDataApi.Vaults.Item.Files.Item.Attributes.AttributesRequestBuilder Attributes
+        {
+            get => new global::VaultDataApi.Vaults.Item.Files.Item.Attributes.AttributesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The changeOrders property</summary>
         public global::VaultDataApi.Vaults.Item.Files.Item.ChangeOrders.ChangeOrdersRequestBuilder ChangeOrders
         {

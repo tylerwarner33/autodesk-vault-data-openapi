@@ -43,6 +43,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Svf.BubbleJson
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 401 status code</exception>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 404 status code</exception>
+        /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 422 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public async Task<global::VaultDataApi.Vaults.Item.FileVersions.Item.Svf.BubbleJson.BubbleGetResponse?> GetAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.FileVersions.Item.Svf.BubbleJson.BubbleJsonRequestBuilder.BubbleJsonRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
@@ -59,6 +60,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Svf.BubbleJson
                 { "401", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
                 { "404", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
+                { "422", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
             return await RequestAdapter.SendAsync<global::VaultDataApi.Vaults.Item.FileVersions.Item.Svf.BubbleJson.BubbleGetResponse>(requestInfo, global::VaultDataApi.Vaults.Item.FileVersions.Item.Svf.BubbleJson.BubbleGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }

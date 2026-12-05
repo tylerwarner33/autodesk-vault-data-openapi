@@ -9,13 +9,16 @@ using System.Threading.Tasks;
 using System.Threading;
 using System;
 using VaultDataApi.Models;
+using VaultDataApi.Vaults.Item.Categories;
 using VaultDataApi.Vaults.Item.ChangeOrderComments;
 using VaultDataApi.Vaults.Item.ChangeOrders;
 using VaultDataApi.Vaults.Item.ExtSyncTasks;
 using VaultDataApi.Vaults.Item.ExtSyncTasksBatchCreate;
 using VaultDataApi.Vaults.Item.ExtSyncTasksFindByEntityIds;
+using VaultDataApi.Vaults.Item.FileUploads;
 using VaultDataApi.Vaults.Item.FileVersions;
 using VaultDataApi.Vaults.Item.Files;
+using VaultDataApi.Vaults.Item.FilesUpdateCategories;
 using VaultDataApi.Vaults.Item.FilesUpdateLifecycleDefinitions;
 using VaultDataApi.Vaults.Item.FilesUpdateStates;
 using VaultDataApi.Vaults.Item.Folders;
@@ -29,8 +32,10 @@ using VaultDataApi.Vaults.Item.Jobs;
 using VaultDataApi.Vaults.Item.LifecycleDefinitions;
 using VaultDataApi.Vaults.Item.LifecycleStates;
 using VaultDataApi.Vaults.Item.Links;
+using VaultDataApi.Vaults.Item.NumberingSchemes;
 using VaultDataApi.Vaults.Item.PropertyDefinitions;
 using VaultDataApi.Vaults.Item.SearchResults;
+using VaultDataApi.Vaults.Item.UnitsOfMeasure;
 using VaultDataApi.Vaults.Item.VaultOptions;
 namespace VaultDataApi.Vaults.Item
 {
@@ -40,6 +45,11 @@ namespace VaultDataApi.Vaults.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The categories property</summary>
+        public global::VaultDataApi.Vaults.Item.Categories.CategoriesRequestBuilder Categories
+        {
+            get => new global::VaultDataApi.Vaults.Item.Categories.CategoriesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The changeOrderComments property</summary>
         public global::VaultDataApi.Vaults.Item.ChangeOrderComments.ChangeOrderCommentsRequestBuilder ChangeOrderComments
         {
@@ -70,6 +80,11 @@ namespace VaultDataApi.Vaults.Item
         {
             get => new global::VaultDataApi.Vaults.Item.Files.FilesRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The filesUpdateCategories property</summary>
+        public global::VaultDataApi.Vaults.Item.FilesUpdateCategories.FilesUpdateCategoriesRequestBuilder FilesUpdateCategories
+        {
+            get => new global::VaultDataApi.Vaults.Item.FilesUpdateCategories.FilesUpdateCategoriesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The filesUpdateLifecycleDefinitions property</summary>
         public global::VaultDataApi.Vaults.Item.FilesUpdateLifecycleDefinitions.FilesUpdateLifecycleDefinitionsRequestBuilder FilesUpdateLifecycleDefinitions
         {
@@ -79,6 +94,11 @@ namespace VaultDataApi.Vaults.Item
         public global::VaultDataApi.Vaults.Item.FilesUpdateStates.FilesUpdateStatesRequestBuilder FilesUpdateStates
         {
             get => new global::VaultDataApi.Vaults.Item.FilesUpdateStates.FilesUpdateStatesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The fileUploads property</summary>
+        public global::VaultDataApi.Vaults.Item.FileUploads.FileUploadsRequestBuilder FileUploads
+        {
+            get => new global::VaultDataApi.Vaults.Item.FileUploads.FileUploadsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The fileVersions property</summary>
         public global::VaultDataApi.Vaults.Item.FileVersions.FileVersionsRequestBuilder FileVersions
@@ -140,6 +160,11 @@ namespace VaultDataApi.Vaults.Item
         {
             get => new global::VaultDataApi.Vaults.Item.Links.LinksRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The numberingSchemes property</summary>
+        public global::VaultDataApi.Vaults.Item.NumberingSchemes.NumberingSchemesRequestBuilder NumberingSchemes
+        {
+            get => new global::VaultDataApi.Vaults.Item.NumberingSchemes.NumberingSchemesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The propertyDefinitions property</summary>
         public global::VaultDataApi.Vaults.Item.PropertyDefinitions.PropertyDefinitionsRequestBuilder PropertyDefinitions
         {
@@ -149,6 +174,11 @@ namespace VaultDataApi.Vaults.Item
         public global::VaultDataApi.Vaults.Item.SearchResults.SearchResultsRequestBuilder SearchResults
         {
             get => new global::VaultDataApi.Vaults.Item.SearchResults.SearchResultsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The unitsOfMeasure property</summary>
+        public global::VaultDataApi.Vaults.Item.UnitsOfMeasure.UnitsOfMeasureRequestBuilder UnitsOfMeasure
+        {
+            get => new global::VaultDataApi.Vaults.Item.UnitsOfMeasure.UnitsOfMeasureRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The vaultOptions property</summary>
         public global::VaultDataApi.Vaults.Item.VaultOptions.VaultOptionsRequestBuilder VaultOptions
