@@ -5,7 +5,7 @@ info:
   contact:
     name: Vault Data API Feedback
   x-forge-service-name: vault
-  version: 2.0.17
+  version: 2.2.0
 x-external: true
 servers:
   - url: /AutodeskDM/Services/api/vault/v2
@@ -15,6 +15,9 @@ tags:
   - name: Accounts
   - name: Options
   - name: Property
+  - name: Category
+  - name: Unit of Measure
+  - name: Numbering
   - name: Lifecycle
   - name: Files and Folders
   - name: Items
@@ -1657,7 +1660,7 @@ paths:
           description: |-
             Bubble.json and other LMV files are not generated yet for this DWF/x file. ``202`` indicates the server has accepted the request and has scheduled a low priority background job to create the files required for viewing.
 
-            Note: User could invoke this operation every x seconds in loop to check this translation job status and wait for completion till StatusCode = 200
+            Note: User could invoke this operation every x seconds in loop to check this translation job status and wait for completion till StatusCode = 200, or until a ``422`` response reports that the file cannot be translated.
         '400':
           $ref: '#/components/responses/400'
         '401':
@@ -1666,6 +1669,12 @@ paths:
           $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
+        '422':
+          description: The translation of the DWF/x file failed because the file may be corrupt or in an unsupported format. The error code is ``8022``. The failure is remembered for this file version, so retrying without ``overwrite=true`` does not start a new translation. Passing ``overwrite=true`` forces a new translation; a new version of the file is translated again.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
     parameters:
       - schema:
           type: string
@@ -2079,6 +2088,204 @@ paths:
           $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
+  /vaults/{vaultId}/files/{id}/attributes:
+    get:
+      tags:
+        - Files and Folders
+      summary: Get File Attributes
+      description: Retrieves all custom attributes in the specified namespace for a file.
+      operationId: getFileAttributes
+      x-private: false
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a vault.
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: id
+          description: The unique identifier of a file (file master ID).
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: namespc
+          description: The namespace containing the file attributes.
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: attribute
+          description: The name of the file attribute. If omitted, all attributes in the namespace are returned.
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The file attributes were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EntityAttribute'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+    put:
+      tags:
+        - Files and Folders
+      summary: Set File Attribute
+      description: Sets a custom attribute on a file. An empty value clears the attribute.
+      operationId: setFileAttribute
+      x-private: false
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a vault.
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: id
+          description: The unique identifier of a file (file master ID).
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: namespc
+          description: The namespace containing the file attribute.
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: attribute
+          description: The name of the file attribute.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: string
+              description: The attribute value. An empty value clears the attribute.
+      responses:
+        '204':
+          description: The file attribute was successfully saved, or cleared if the value was empty.
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+  /vaults/{vaultId}/files:
+    post:
+      tags:
+        - Files and Folders
+      summary: Add File
+      description: Adds a file and its initial committed version to Vault from a completed upload ticket. This operation does not update an existing file.
+      operationId: addFile
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddFileRequest'
+      responses:
+        '201':
+          description: The file was successfully added.
+          headers:
+            Location:
+              description: The URL of the added file.
+              schema:
+                type: string
+                format: uri-reference
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileObject'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+  /vaults/{vaultId}/files/latest:
+    post:
+      tags:
+        - Files and Folders
+      summary: Get Latest Files by Master IDs
+      description: Retrieves the latest file version for each supplied file master ID. By default, the latest tip is returned. When ``option[checkedInOnly]`` is ``true``, the highest checked-in version is returned instead of a checked-out tip.
+      operationId: getLatestFilesByMasterIds
+      x-private: false
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/propDefIds'
+        - in: query
+          name: option[checkedInOnly]
+          description: '``true``: Return the highest checked-in version for each file master ID. ``false``: (Default) Return the latest tip, which may be a checked-out version.'
+          required: false
+          schema:
+            type: boolean
+            default: false
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              minItems: 1
+              description: An array of file master IDs.
+              items:
+                type: integer
+                format: int64
+      responses:
+        '200':
+          description: The latest file versions were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileVersionResults'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
   /vaults/{vaultId}/files/{id}:
     get:
       tags:
@@ -2126,6 +2333,132 @@ paths:
           $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
+  /vaults/{vaultId}/files/{id}:checkout:
+    post:
+      tags:
+        - Files and Folders
+      summary: Check Out File
+      description: Checks out the current version of a file for the authenticated user and returns the checked-out version.
+      operationId: checkoutFile
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: id
+          description: The unique identifier of the file.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The file was successfully checked out.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileVersion'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+  /vaults/{vaultId}/files/{id}:undo-checkout:
+    post:
+      tags:
+        - Files and Folders
+      summary: Undo File Checkout
+      description: Releases a file checked out by the authenticated user and returns the current committed version.
+      operationId: undoCheckoutFile
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: id
+          description: The unique identifier of the file.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The file checkout was successfully undone.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileVersion'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+  /vaults/{vaultId}/files/{id}:update-properties:
+    post:
+      tags:
+        - Files and Folders
+      summary: Update File Properties
+      description: Updates user-defined properties on the current checked-out version of a file.
+      operationId: updateFileProperties
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: id
+          description: The unique identifier of the file.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePropertiesRequest'
+      responses:
+        '200':
+          description: The file properties were successfully updated on the checked-out version.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileVersion'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
   /vaults/{vaultId}/files/{id}/change-orders:
     get:
       tags:
@@ -2277,6 +2610,57 @@ paths:
           $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
+  /vaults/{vaultId}/files/{id}:checkin:
+    post:
+      tags:
+        - Files and Folders
+      summary: Check In File
+      description: Checks in the current checkout of a file. A ``201 Created`` response indicates that Vault created a new version. A ``200 OK`` response with ``isCheckedOut=true`` indicates that no changes were detected and the checkout was retained; ``isCheckedOut=false`` indicates that Vault released an unchanged checkout.
+      operationId: checkinFile
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: id
+          description: The unique identifier (master ID) of the checked-out file.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckinFileRequest'
+      responses:
+        '200':
+          description: The file check-in was successfully processed without creating a new version.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileVersion'
+        '201':
+          description: The new file version was successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileVersion'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
   /vaults/{vaultId}/files:update-states:
     post:
       tags:
@@ -2303,6 +2687,44 @@ paths:
       responses:
         '200':
           description: The file lifecycle states were successfully updated.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileVersionResults'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+  /vaults/{vaultId}/files:update-categories:
+    post:
+      tags:
+        - Files and Folders
+      summary: Update File Categories
+      description: Updates categories for files.
+      operationId: updateFileCategories
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCategoriesRequest'
+      responses:
+        '200':
+          description: The file categories were successfully updated.
           content:
             application/json:
               schema:
@@ -2356,6 +2778,56 @@ paths:
           $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
+  /vaults/{vaultId}/folders:
+    post:
+      tags:
+        - Files and Folders
+      summary: Create Folder
+      description: Creates a single folder as an immediate child of an existing parent folder, identified by ``parentFolderId`` and ``name`` in the request body. Only one folder is created per request; multi-segment path creation is not supported. ``Idempotency-Key`` is not supported in v1.
+      operationId: createFolder
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFolderRequest'
+      responses:
+        '201':
+          description: The folder was successfully created.
+          headers:
+            Location:
+              description: The URL of the created folder.
+              schema:
+                type: string
+                format: uri-reference
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Folder'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          description: A folder with the same name already exists under the specified parent folder.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
   /vaults/{vaultId}/folders/{id}:
     get:
       tags:
@@ -3090,6 +3562,49 @@ paths:
           $ref: '#/components/responses/401'
         '403':
           $ref: '#/components/responses/403'
+    post:
+      tags:
+        - Items
+      summary: Create Item
+      description: Creates and commits a new item using either an explicit item number or an item numbering scheme. Pass exactly one of ``itemNumber`` or ``numberingSchemeUrl``. For numbering schemes that include free-text or predefined-list fields, pass the user-entered values in ``numberingSchemeFieldInputs`` in scheme field order.
+      operationId: createItem
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateItemRequest'
+      responses:
+        '201':
+          description: The item was successfully created.
+          headers:
+            Location:
+              description: The URL of the created item.
+              schema:
+                type: string
+                format: uri-reference
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '409':
+          $ref: '#/components/responses/409'
   /vaults/{vaultId}/items/{id}:
     get:
       tags:
@@ -3272,6 +3787,108 @@ paths:
           $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
+  /vaults/{vaultId}/items/{id}/attributes:
+    get:
+      tags:
+        - Items
+      summary: Get Item Attributes
+      description: Retrieves all custom attributes in the specified namespace for an item.
+      operationId: getItemAttributes
+      x-private: false
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a vault.
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: id
+          description: The unique identifier of an item used to group all versions of an item.
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: namespc
+          description: The namespace containing the item attributes.
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: attribute
+          description: The name of the item attribute. If omitted, all attributes in the namespace are returned.
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The item attributes were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EntityAttribute'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+    put:
+      tags:
+        - Items
+      summary: Set Item Attribute
+      description: Sets a custom attribute on an item. An empty value clears the attribute.
+      operationId: setItemAttribute
+      x-private: false
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a vault.
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: id
+          description: The unique identifier of an item used to group all versions of an item.
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: namespc
+          description: The namespace containing the item attribute.
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: attribute
+          description: The name of the item attribute.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: string
+              description: The attribute value. An empty value clears the attribute.
+      responses:
+        '204':
+          description: The item attribute was successfully saved, or cleared if the value was empty.
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
   /vaults/{vaultId}/items/{id}/versions:
     get:
       tags:
@@ -3980,6 +4597,169 @@ paths:
                 statusCode: 404
                 errorCode: '1430'
                 detail: PropertyDefinitionDoesNotExist [1430] (999)
+  /vaults/{vaultId}/categories:
+    get:
+      tags:
+        - Category
+      summary: Get All Categories
+      description: Retrieves categories in the specified Knowledge Vault. When no entity-class filter is supplied, categories of all entity classes that support category behavior are returned.
+      operationId: getCategories
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: filter[entityClassId]
+          description: A filter that returns only categories of the given entity class. The value should be a Vault entity-class id, e.g., ``FILE``, ``ITEM``, ``CO``.
+          schema:
+            type: string
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursorState'
+      responses:
+        '200':
+          description: The categories were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CategoryCollection'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+  /vaults/{vaultId}/categories/{id}:
+    get:
+      tags:
+        - Category
+      summary: Get Category
+      description: Retrieves category details for the given ID.
+      operationId: getCategoryById
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: id
+          description: The unique identifier of a category.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The category was successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          description: The requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                title: Vault error
+                statusCode: 404
+                errorCode: '3700'
+                detail: UnknownCategoryId [3700] (999)
+  /vaults/{vaultId}/units-of-measure:
+    get:
+      tags:
+        - Unit of Measure
+      summary: Get All Units of Measure
+      description: Retrieves all units of measure defined in the specified Knowledge Vault.
+      operationId: getUnitsOfMeasure
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursorState'
+      responses:
+        '200':
+          description: The units of measure were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnitOfMeasureCollection'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+  /vaults/{vaultId}/units-of-measure/{id}:
+    get:
+      tags:
+        - Unit of Measure
+      summary: Get Unit of Measure
+      description: Retrieves unit of measure details for the given ID.
+      operationId: getUnitOfMeasureById
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: id
+          description: The unique identifier of a unit of measure.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The unit of measure was successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnitOfMeasure'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          description: The requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                title: Vault error
+                statusCode: 404
+                errorCode: '1358'
+                detail: BadUnitOfMeasure [1358]
   /vaults/{vaultId}/lifecycle-definitions:
     get:
       tags:
@@ -4065,6 +4845,90 @@ paths:
                 statusCode: 404
                 errorCode: '3100'
                 detail: BadLifecycleDefinitionId [3100] (999)
+  /vaults/{vaultId}/numbering-schemes:
+    get:
+      tags:
+        - Numbering
+      summary: Get All Numbering Schemes
+      description: Retrieves the numbering schemes in the specified Knowledge Vault. Each result carries ``isActive``, ``isDefault``, and ``isSystem`` attributes so callers can filter by status client-side.
+      operationId: getNumberingSchemes
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: filter[entityClassId]
+          description: A filter that includes only numbering schemes for the specified entity class. The value should be from EntityClass, e.g., ``FILE``, ``ITEM``, ``CO``. When omitted, schemes for all externally visible numbering-enabled entity classes are returned.
+          schema:
+            type: string
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursorState'
+      responses:
+        '200':
+          description: The numbering schemes were successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NumberingSchemeCollection'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+  /vaults/{vaultId}/numbering-schemes/{id}:
+    get:
+      tags:
+        - Numbering
+      summary: Get Numbering Scheme
+      description: Retrieves numbering scheme details for the given ID.
+      operationId: getNumberingSchemeById
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: id
+          description: The unique identifier of a numbering scheme.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The numbering scheme was successfully retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NumberingScheme'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          description: The requested resource was not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                title: Vault error
+                statusCode: 404
+                errorCode: '263'
+                detail: BadNumberingSchemeId [263] (999)
   /vaults/{vaultId}/lifecycle-states:
     get:
       tags:
@@ -4580,6 +5444,152 @@ paths:
           $ref: '#/components/responses/401'
         '403':
           $ref: '#/components/responses/403'
+  /vaults/{vaultId}/file-uploads:
+    post:
+      tags:
+        - Files and Folders
+      summary: Create File Upload
+      description: Creates a temporary upload session for file content. The response provides a stable uploadId and an opaque, vault- and user-bound uploadSessionToken.
+      operationId: createFileUpload
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - fileName
+              properties:
+                fileName:
+                  type: string
+                  description: The file name used to determine the uploaded content extension.
+      responses:
+        '201':
+          description: The upload session was successfully created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileUploadSession'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+  /vaults/{vaultId}/file-uploads/{uploadId}/parts/{partIndex}:
+    put:
+      tags:
+        - Files and Folders
+      summary: Upload File Content Part
+      description: Appends one raw file-content part. Clients may use the file MIME type as ``Content-Type``; Vault does not use this header to determine the file type. Multipart form bodies are rejected with ``415`` because their boundaries are not file content. Start with ``partIndex`` ``0`` and send the ``uploadSessionToken`` returned by each successful response in the ``X-Vault-Upload-Session`` header. The underlying Filestore upload is append-only, so clients must restart the upload after an unknown network outcome instead of replaying a part.
+      operationId: uploadFileContentPart
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: uploadId
+          description: The stable identifier of the upload session.
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: path
+          name: partIndex
+          description: Zero-based sequential part index.
+          required: true
+          schema:
+            type: integer
+            minimum: 0
+        - in: header
+          name: X-Vault-Upload-Session
+          description: The opaque continuation token returned by the previous upload response.
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          '*/*':
+            schema:
+              type: string
+              format: binary
+      responses:
+        '200':
+          description: The file content part was successfully appended.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileUploadSession'
+        '400':
+          $ref: '#/components/responses/400'
+        '411':
+          description: The ``Content-Length`` header is required.
+        '415':
+          description: Multipart form bodies are not supported. Send the raw file bytes as the request body.
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+  /vaults/{vaultId}/file-uploads/{uploadId}:complete:
+    post:
+      tags:
+        - Files and Folders
+      summary: Complete File Upload
+      description: Completes a temporary upload and returns the server-calculated content size, checksum, and opaque UploadTicket required by subsequent file creation or check-in requests.
+      operationId: completeFileUpload
+      security:
+        - BearerTokenAuth: []
+        - 3-legged: []
+      parameters:
+        - in: path
+          name: vaultId
+          description: The unique identifier of a Knowledge Vault.
+          required: true
+          schema:
+            type: string
+        - in: path
+          name: uploadId
+          description: The stable identifier of the upload session.
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - in: header
+          name: X-Vault-Upload-Session
+          description: The opaque continuation token returned by the previous upload response.
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: The file upload was successfully completed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FileUploadCompletion'
+        '400':
+          $ref: '#/components/responses/400'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
 components:
   responses:
     '400':
@@ -4600,6 +5610,12 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
+    '409':
+      description: The request conflicts with the current Vault state, such as an item number that is already in use.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
     '404':
       description: The requested resource was not found.
       content:
@@ -4607,6 +5623,68 @@ components:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
   schemas:
+    CheckinFileRequest:
+      title: Check In File Request
+      type: object
+      properties:
+        uploadTicket:
+          type: string
+          description: Opaque completed-upload ticket containing replacement file content. Omit this value to check in without new content.
+        comment:
+          type: string
+          description: Optional check-in comment.
+        keepCheckedOut:
+          type: boolean
+          default: false
+          description: Keeps the file checked out after a successful check-in. When no changes are detected, this leaves the current checkout unchanged.
+    FileUploadSession:
+      title: File Upload Session
+      type: object
+      description: Contains identifiers required to continue a temporary file upload.
+      properties:
+        uploadId:
+          type: string
+          format: uuid
+          description: Stable identifier of the upload session.
+        uploadSessionToken:
+          type: string
+          description: Opaque continuation token. Send this value in the X-Vault-Upload-Session header for the next part upload or completion request.
+        state:
+          type: string
+          enum:
+            - open
+            - uploading
+        maxPartSize:
+          type: integer
+          format: int64
+          description: Maximum accepted size of one content part in bytes.
+        totalBytes:
+          type: integer
+          format: int64
+          description: Total content bytes successfully appended to this upload session.
+    FileUploadCompletion:
+      title: File Upload Completion
+      type: object
+      description: Contains the result of a completed temporary file upload.
+      properties:
+        uploadId:
+          type: string
+          format: uuid
+          description: Stable identifier of the upload session.
+        state:
+          type: string
+          enum:
+            - completed
+        size:
+          type: integer
+          format: int64
+          description: Content size in bytes calculated by Vault.
+        checksum:
+          type: integer
+          description: Content checksum calculated by Vault.
+        uploadTicket:
+          type: string
+          description: Opaque UploadTicket required by a subsequent file creation or check-in request.
     Account:
       title: Account
       type: object
@@ -5284,6 +6362,31 @@ components:
           description: An array of external sync info entries.
           items:
             $ref: '#/components/schemas/ExtSyncInfo'
+    EntityAttribute:
+      title: Entity Attribute
+      type: object
+      description: A custom attribute stored on a Vault entity.
+      properties:
+        entityId:
+          type: string
+          description: The unique identifier of the entity the attribute is stored on.
+        namespace:
+          type: string
+          description: The namespace containing the attribute.
+        attribute:
+          type: string
+          description: The attribute name.
+        value:
+          type: string
+          nullable: true
+          description: The attribute value. This value is null when the attribute is cloaked or cleared.
+        isCloaked:
+          type: boolean
+          readOnly: true
+          description: Indicates whether the attribute value is hidden because the caller does not have access to the owning entity.
+      required:
+        - attribute
+        - isCloaked
     ExtSyncTask:
       title: External Sync Task
       type: object
@@ -5369,7 +6472,6 @@ components:
             type: string
           description: A dictionary of parameters that provides metadata about the external sync task. It mainly carries extra key-value data used to pass business-related additional information along the task execution chain.
         executeImmediately:
-          x-private: true
           type: boolean
           description: |-
             Indicates whether to notify the agent immediately when the task is created.
@@ -5478,6 +6580,10 @@ components:
           description: The association type between the parent and child file versions.
           allOf:
             - $ref: '#/components/schemas/FileAssociationTypeEnum'
+        refId:
+          type: string
+          nullable: true
+          description: Per-association reference identifier for the child in the context of the parent (for example, a CAD application handle).
     FileAssociationTypeEnum:
       title: File Association Type Enum
       type: string
@@ -5822,6 +6928,33 @@ components:
               type: object
               additionalProperties:
                 $ref: '#/components/schemas/PropertyDefinition'
+    CreateFolderRequest:
+      title: Create Folder Request
+      type: object
+      description: Contains the input required to create a new folder.
+      properties:
+        parentFolderId:
+          type: string
+          minLength: 1
+          description: The Vault folder id of the parent folder. Also accepts the reserved alias ``root`` (case-insensitive) for the vault root folder.
+        name:
+          type: string
+          minLength: 1
+          description: The name of the folder to create.
+        isLibrary:
+          type: boolean
+          description: |-
+            Indicates whether the new folder is a library folder. Defaults to ``false`` when omitted. This value must match the parent folder's library status or the request fails, except for a folder created directly under the vault root, which may opt into ``isLibrary: true`` regardless of the root's own library status.
+
+            ``true``: The new folder is a library folder.
+
+            ``false``: The new folder is not a library folder.
+        categoryId:
+          type: string
+          description: The id of the category to assign to the new folder. Defaults to the server's default folder category when omitted.
+      required:
+        - parentFolderId
+        - name
     Folder:
       title: Folder
       type: object
@@ -6056,6 +7189,90 @@ components:
       required:
         - id
         - url
+    CreateItemRequest:
+      title: Create Item Request
+      type: object
+      description: |-
+        Contains the input required to create a new item.
+
+        Pass exactly one of ``itemNumber`` or ``numberingSchemeUrl``. Do not send both or omit both; the server rejects the request when the numbering source is ambiguous or missing.
+      properties:
+        categoryUrl:
+          type: string
+          minLength: 1
+          description: The relative URL of the item category to assign to the new item.
+        itemNumber:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: The explicit item number to assign to the new item. Pass this instead of ``numberingSchemeUrl`` when the number is supplied by the caller.
+        numberingSchemeUrl:
+          type: string
+          minLength: 1
+          description: The relative URL of the item numbering scheme to use when creating the new item number. Pass this instead of ``itemNumber`` when the number should be generated from a numbering scheme.
+        numberingSchemeFieldInputs:
+          type: array
+          description: User-entered values for numbering scheme fields that require input, such as free-text and predefined-list fields. Values must be supplied in the same order as those input fields appear in the numbering scheme. Omit or pass an empty array for fully automatic numbering schemes.
+          items:
+            type: string
+        unitUrl:
+          type: string
+          minLength: 1
+          description: The relative URL of the unit of measure for the new item. If omitted, the item category default is used.
+        title:
+          type: string
+          description: The item title.
+        description:
+          type: string
+          description: The item description/detail text.
+        comment:
+          type: string
+          description: The item commit comment.
+        properties:
+          type: array
+          description: Initial item property values to set during create. These values are written in the same atomic create transaction as the item commit.
+          items:
+            $ref: '#/components/schemas/CreateItemProperty'
+      required:
+        - categoryUrl
+    CreateItemProperty:
+      title: Create Item Property
+      type: object
+      description: Contains a property value to set when creating an item.
+      properties:
+        propertyDefinitionUrl:
+          type: string
+          minLength: 1
+          description: The relative URL of the property definition that this value belongs to.
+        value:
+          type: string
+          description: The property value to set.
+      required:
+        - propertyDefinitionUrl
+    AddFileRequest:
+      title: Add File Request
+      type: object
+      description: Contains the input required to add a file from a completed upload.
+      properties:
+        folderId:
+          type: string
+          minLength: 1
+          description: The Vault folder id that will contain the added file (same value as ``Folder.id`` returned by folder operations).
+        uploadTicket:
+          type: string
+          minLength: 1
+          description: The opaque upload ticket returned by a Vault upload channel.
+        name:
+          type: string
+          minLength: 1
+          description: The name of the file to add.
+        comment:
+          type: string
+          description: The initial check-in comment.
+      required:
+        - folderId
+        - uploadTicket
+        - name
     ItemAssociatedFileVersion:
       title: Item Associated File Version
       type: object
@@ -6625,6 +7842,18 @@ components:
         value:
           type: string
           description: The property value associated with the entity for the referenced property definition.
+    UpdatePropertiesRequest:
+      title: Update Properties Request
+      type: object
+      required:
+        - properties
+      properties:
+        properties:
+          type: array
+          description: The user-defined properties to update.
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/Property'
     PropertyDefinition:
       title: Property Definition
       type: object
@@ -6703,6 +7932,109 @@ components:
           description: An array of property definitions.
           items:
             $ref: '#/components/schemas/PropertyDefinition'
+    Category:
+      title: Category
+      type: object
+      description: Contains a category.
+      properties:
+        id:
+          type: string
+          description: The unique identifier of a category.
+        url:
+          description: The relative URL to access this category.
+          allOf:
+            - $ref: '#/components/schemas/Url'
+        name:
+          type: string
+          description: The display name of this category.
+        displayName:
+          type: string
+          description: The display name of this category.
+        systemName:
+          type: string
+          description: The system name of this category.
+        entityClassId:
+          type: integer
+          format: int64
+          description: The numeric entity class ID this category belongs to.
+        entityClassBaseId:
+          type: string
+          description: The base entity class ID this category belongs to, e.g., FILE, ITEM, CO.
+        assignmentType:
+          type: string
+          description: The category assignment type for this entity class.
+          enum:
+            - Assignable
+            - Default
+            - Disabled
+        description:
+          type: string
+          description: The description of this category.
+        color:
+          type: integer
+          description: The color code of this category.
+      required:
+        - id
+    CategoryCollection:
+      title: Category Collection
+      type: object
+      description: Contains a collection of categories.
+      properties:
+        pagination:
+          description: Contains pagination metadata for this collection.
+          allOf:
+            - $ref: '#/components/schemas/CursorBasedPagination'
+        results:
+          type: array
+          description: An array of categories.
+          items:
+            $ref: '#/components/schemas/Category'
+    UnitOfMeasure:
+      title: Unit of Measure
+      type: object
+      description: Contains a unit of measure.
+      properties:
+        id:
+          type: string
+          description: The unique identifier of a unit of measure.
+        url:
+          description: The relative URL to access this unit of measure.
+          allOf:
+            - $ref: '#/components/schemas/Url'
+        name:
+          type: string
+          description: The name of this unit of measure.
+        abbreviation:
+          type: string
+          description: The abbreviation of this unit of measure.
+        systemName:
+          type: string
+          description: The system name of this unit of measure.
+        conversion:
+          type: number
+          description: The conversion factor relative to the base unit of measure.
+        baseUnitOfMeasureId:
+          type: string
+          description: The unique identifier of the base unit of measure.
+        isSystem:
+          type: boolean
+          description: Indicates whether this is a system-defined unit of measure.
+      required:
+        - id
+    UnitOfMeasureCollection:
+      title: Unit of Measure Collection
+      type: object
+      description: Contains a collection of units of measure.
+      properties:
+        pagination:
+          description: Contains pagination metadata for this collection.
+          allOf:
+            - $ref: '#/components/schemas/CursorBasedPagination'
+        results:
+          type: array
+          description: An array of units of measure.
+          items:
+            $ref: '#/components/schemas/UnitOfMeasure'
     LifecycleDefinition:
       title: Lifecycle Definition
       type: object
@@ -6760,6 +8092,144 @@ components:
             oneOf:
               - $ref: '#/components/schemas/LifecycleDefinition'
               - $ref: '#/components/schemas/LifecycleDefinitionExtended'
+    NumberingScheme:
+      title: Numbering Scheme
+      type: object
+      description: Contains a numbering scheme with field details.
+      properties:
+        id:
+          type: string
+          description: The unique identifier of a numbering scheme.
+        url:
+          description: The relative URL to access this numbering scheme.
+          allOf:
+            - $ref: '#/components/schemas/Url'
+        name:
+          type: string
+          description: The name of this numbering scheme.
+        systemName:
+          type: string
+          description: The system name of this numbering scheme, if it is a system scheme.
+        entityClassId:
+          type: string
+          description: The entity class this numbering scheme belongs to, e.g., FILE, ITEM, CO.
+        isActive:
+          type: boolean
+          description: Whether this numbering scheme is activated.
+        isInUse:
+          type: boolean
+          description: Whether this numbering scheme has been used to generate numbers and is therefore no longer editable.
+        isDefault:
+          type: boolean
+          description: Whether this numbering scheme is the default for its entity class.
+        isSystem:
+          type: boolean
+          description: Whether this numbering scheme is a built-in system scheme.
+        provider:
+          type: string
+          description: The system name of the number provider backing this scheme.
+        reuseNumbers:
+          type: boolean
+          description: Whether this numbering scheme reuses released numbers.
+        toUpperCase:
+          type: boolean
+          description: Whether generated numbers are forced to upper case.
+        fields:
+          type: array
+          description: The ordered field definitions that compose generated numbers for this scheme.
+          items:
+            $ref: '#/components/schemas/NumberingSchemeField'
+      required:
+        - id
+    NumberingSchemeField:
+      title: Numbering Scheme Field
+      type: object
+      description: Contains a numbering scheme field definition.
+      properties:
+        index:
+          type: integer
+          description: The zero-based position of this field in the numbering scheme.
+        type:
+          description: The type of numbering scheme field.
+          allOf:
+            - $ref: '#/components/schemas/NumberingSchemeFieldTypeEnum'
+        name:
+          type: string
+          description: The display name of this field, when applicable.
+        value:
+          type: string
+          description: The fixed value for delimiter or fixed-text fields, when applicable.
+        length:
+          type: integer
+          description: The field length for autogenerated or complex fields, when applicable.
+        minLength:
+          type: integer
+          description: The minimum input length for free-text fields.
+        maxLength:
+          type: integer
+          description: The maximum input length for free-text fields.
+        defaultValue:
+          type: string
+          description: The default value for free-text or predefined-list fields.
+        rangeFrom:
+          type: integer
+          description: The first generated value for autogenerated fields.
+        rangeTo:
+          type: integer
+          description: The last generated value for autogenerated fields.
+        stepSize:
+          type: integer
+          description: The increment between generated values for autogenerated fields.
+        zeroPadding:
+          type: boolean
+          description: Whether autogenerated values are padded with leading zeroes.
+        codeList:
+          type: array
+          description: The allowed code words for predefined-list fields.
+          items:
+            $ref: '#/components/schemas/NumberingSchemeCodeWord'
+      required:
+        - index
+        - type
+    NumberingSchemeCodeWord:
+      title: Numbering Scheme Code Word
+      type: object
+      description: Contains a predefined list code word.
+      properties:
+        code:
+          type: string
+          description: The code value.
+        description:
+          type: string
+          description: The code description.
+    NumberingSchemeFieldTypeEnum:
+      title: Numbering Scheme Field Type Enum
+      type: string
+      enum:
+        - FixedText
+        - FreeText
+        - Delimiter
+        - PredefinedList
+        - Autogenerated
+        - Complex
+        - WorkgroupLabel
+    NumberingSchemeCollection:
+      title: Numbering Scheme Collection
+      type: object
+      description: Contains a collection of numbering schemes.
+      properties:
+        pagination:
+          description: Contains pagination metadata for this collection.
+          allOf:
+            - $ref: '#/components/schemas/CursorBasedPagination'
+        results:
+          type: array
+          description: An array of numbering schemes.
+          items:
+            $ref: '#/components/schemas/NumberingScheme'
+      required:
+        - pagination
+        - results
     LifecycleState:
       title: Lifecycle State
       type: object
@@ -6985,6 +8455,38 @@ components:
       required:
         - entityUrl
         - lifecycleStateUrl
+    UpdateCategoriesRequest:
+      title: Update Categories Request
+      type: object
+      description: Batch request for assigning categories to files.
+      properties:
+        updateFileCategoryRequests:
+          type: array
+          minItems: 1
+          description: One or more file category assignments.
+          items:
+            $ref: '#/components/schemas/UpdateCategoryRequest'
+        comment:
+          type: string
+          description: A comment to record with the category change.
+      required:
+        - updateFileCategoryRequests
+    UpdateCategoryRequest:
+      title: Update Category Request
+      type: object
+      description: Specifies the category to assign to a single file.
+      properties:
+        entityUrl:
+          type: string
+          minLength: 1
+          description: The URL of the File entity to update.
+        categoryUrl:
+          type: string
+          minLength: 1
+          description: The URL of the category to assign.
+      required:
+        - entityUrl
+        - categoryUrl
     UpdateLifecycleDefinitionsRequest:
       title: Update Lifecycle Definitions Request
       type: object

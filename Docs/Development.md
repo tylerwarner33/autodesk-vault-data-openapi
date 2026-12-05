@@ -36,7 +36,7 @@ Do not edit `VaultDataApi.yml` by hand. Check Spec Overlay fails if it is not th
 Build `VaultDataApi.yml` from the newest server spec:
 
 ```powershell
-npx openapi-format@1.34.0 Upstream/VaultDataApi.2027.1.yml --overlayFile VaultDataApi.overlay.yml --output VaultDataApi.yml --no-sort
+npx openapi-format@1.34.0 Upstream/VaultDataApi.2027.2.yml --overlayFile VaultDataApi.overlay.yml --output VaultDataApi.yml --no-sort
 ```
 
 ## Workflows

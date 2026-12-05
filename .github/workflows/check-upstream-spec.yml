@@ -3,8 +3,8 @@
 # version is later Released). It does not change the repository: the changelog gives no spec file. The owner gets the
 # new spec from a Vault server of the release that the issue names, adds it to Upstream/, and builds VaultDataApi.yml.
 #
-# Do not compare with info.version of VaultDataApi.yml. The changelog version and the spec version are different
-# numbers (ex. the Vault 2027 server spec with the changelog 2.1.0 endpoints has info.version 2.0.17).
+# Do not compare with info.version of VaultDataApi.yml. The changelog version and the spec version can be different
+# numbers (ex. the Vault 2027.1 server spec with the changelog 2.1.0 endpoints has info.version 2.0.17).
 name: Check Upstream Spec
 
 on:
@@ -181,7 +181,7 @@ jobs:
               echo ""
               echo "1. Save the raw response as \`Upstream/VaultDataApi.<year>.<update>.yml\` without edits, and add a row to the server spec table in Docs/Server-Specs.md."
               echo "2. Build \`VaultDataApi.yml\` from it with the overlay. Do not edit \`VaultDataApi.yml\` by hand. If Check Spec Overlay reports a missing target, review that fix in \`VaultDataApi.overlay.yml\`."
-              echo "3. Set \`VaultDataApi.changelog-version.txt\` to \`${VERSION}\`. The \`info.version\` of the spec is a different number (ex. changelog 2.1.0 is spec 2.0.17)."
+              echo "3. Set \`VaultDataApi.changelog-version.txt\` to \`${VERSION}\`. The \`info.version\` of the spec can be a different number (ex. changelog 2.1.0 is spec 2.0.17)."
               echo ""
               echo "## Changelog entry"
               echo ""
