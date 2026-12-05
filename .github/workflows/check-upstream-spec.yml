@@ -1,5 +1,5 @@
 # Each week, reads the public Vault Data API changelog on aps.autodesk.com and compares its versions with
-# VaultDataApi.changelog-version.txt. It opens one issue for each version that is newer (and one more if a Beta
+# VaultDataApi.upstream-changelog-version.txt. It opens one issue for each version that is newer (and one more if a Beta
 # version is later Released). It does not change the repository: the changelog gives no spec file. The owner gets the
 # new spec from a Vault server of the release that the issue names, adds it to Upstream/, and builds VaultDataApi.yml.
 #
@@ -52,9 +52,9 @@ jobs:
           set -o nounset
           set -o pipefail
 
-          LOCAL_VERSION=$(tr -d '[:space:]' < VaultDataApi.changelog-version.txt)
+          LOCAL_VERSION=$(tr -d '[:space:]' < VaultDataApi.upstream-changelog-version.txt)
           if ! echo "${LOCAL_VERSION}" | grep -qE '^[0-9]+(\.[0-9]+)*$'; then
-            echo "::error::VaultDataApi.changelog-version.txt must contain one version (ex. 2.1.0)."
+            echo "::error::VaultDataApi.upstream-changelog-version.txt must contain one version (ex. 2.1.0)."
             exit 1
           fi
 
@@ -115,7 +115,7 @@ jobs:
             echo ""
             echo "| Source | Version |"
             echo "| --- | --- |"
-            echo "| VaultDataApi.changelog-version.txt | ${LOCAL_VERSION} |"
+            echo "| VaultDataApi.upstream-changelog-version.txt | ${LOCAL_VERSION} |"
             echo "| [Changelog](${CHANGELOG_URL}) | ${LATEST_VERSION} |"
             echo ""
             if [ -n "${NEWER_VERSIONS}" ]; then
@@ -181,7 +181,7 @@ jobs:
               echo ""
               echo "1. Save the raw response as \`Upstream/VaultDataApi.<year>.<update>.yml\` without edits, and add a row to the server spec table in Docs/Server-Specs.md."
               echo "2. Build \`VaultDataApi.yml\` from it with the overlay. Do not edit \`VaultDataApi.yml\` by hand. If Check Spec Overlay reports a missing target, review that fix in \`VaultDataApi.overlay.yml\`."
-              echo "3. Set \`VaultDataApi.changelog-version.txt\` to \`${VERSION}\`. The \`info.version\` of the spec can be a different number (ex. changelog 2.1.0 is spec 2.0.17)."
+              echo "3. Set \`VaultDataApi.upstream-changelog-version.txt\` to \`${VERSION}\`. The \`info.version\` of the spec can be a different number (ex. changelog 2.1.0 is spec 2.0.17)."
               echo ""
               echo "## Changelog entry"
               echo ""

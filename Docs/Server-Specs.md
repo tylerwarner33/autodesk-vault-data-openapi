@@ -10,7 +10,7 @@ server spec or change a fix, read [Development](Development.md).
 | `Upstream/VaultDataApi.<year>.<update>.yml` | One spec for each Vault release, exactly as the Vault server returned it. Keep the older files for reference. | No. Add a new file for a new release. |
 | `VaultDataApi.overlay.yml` | The local fixes, as [OpenAPI Overlay](https://spec.openapis.org/overlay/v1.1.0.html) actions. Each action has a target and a description that tells why. | Yes |
 | `VaultDataApi.yml` | The newest server spec with the overlay applied. Kiota generates the API clients from this file. | No. Build it. |
-| `VaultDataApi.changelog-version.txt` | The changelog version that `VaultDataApi.yml` agrees with. The weekly spec check reads it. | Yes, when you add a server spec. |
+| `VaultDataApi.upstream-changelog-version.txt` | The changelog version that `VaultDataApi.yml` agrees with. The weekly spec check reads it. | Yes, when you add a server spec. |
 
 Git stores the files in `Upstream/` byte-for-byte (see `.gitattributes`), so you can compare a new download with
 `cmp`.
