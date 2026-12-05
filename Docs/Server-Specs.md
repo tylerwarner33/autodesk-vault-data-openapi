@@ -21,6 +21,7 @@ Git stores the files in `Upstream/` byte-for-byte (see `.gitattributes`), so you
 | --- | --- | --- | --- |
 | `Upstream/VaultDataApi.2025.2.yml` | 2025.2 | 2.0.16 | 2.0.16 |
 | `Upstream/VaultDataApi.2027.1.yml` | 2027.1 | 2.0.17 | 2.1.0 |
+| `Upstream/VaultDataApi.2027.2.yml` | 2027.2 | 2.2.0 | 2.2.0 |
 
 Add a row for each new server spec.
 
@@ -33,9 +34,10 @@ name. The Check Spec Overlay workflow fails on a file in `Upstream/` with a diff
 ## Version Numbers
 
 The [changelog](https://aps.autodesk.com/en/docs/vaultdataapi/v2/change_history/changelog/) version and the
-`info.version` of the spec are different numbers. Ex. a Vault 2027.1 server with the changelog 2.1.0 operations
-returns a spec with `info.version: 2.0.17`. Only the tags and paths in a spec show which changelog version it agrees
-with.
+`info.version` of the spec can be different numbers. Ex. a Vault 2027.1 server with the changelog 2.1.0 operations
+returns a spec with `info.version: 2.0.17`. The Vault 2027.2 spec has `info.version: 2.2.0`, the same as its changelog
+version. Do not think that the two numbers always agree. Only the tags and paths in a spec show which changelog
+version it agrees with.
 
 ## Where the Spec Comes From
 

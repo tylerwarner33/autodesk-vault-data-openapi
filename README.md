@@ -13,7 +13,7 @@ Autodesk does not include this spec in [aps-sdk-openapi](https://github.com/auto
 | `VaultDataApi.yml` | The newest server spec with the fixes applied |
 | `Generated/ApiClients/CSharp/` | The C# API client, generated from `VaultDataApi.yml` |
 
-The newest spec is from Vault 2027.1 (changelog version 2.1.0). A weekly check of the
+The newest spec is from Vault 2027.2 (changelog version 2.2.0). A weekly check of the
 [Vault Data API changelog](https://aps.autodesk.com/en/docs/vaultdataapi/v2/change_history/changelog/) opens an issue
 for each new version.
 
