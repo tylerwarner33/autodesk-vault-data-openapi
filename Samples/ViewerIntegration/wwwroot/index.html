@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vault Data API - Viewer Integration</title>
+  <link rel="stylesheet" href="https://developer.api.autodesk.com/modelderivative/v2/viewers/7.*/style.min.css">
+  <script src="https://developer.api.autodesk.com/modelderivative/v2/viewers/7.*/viewer3D.min.js"></script>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h1>Vault PDF Viewer</h1>
+
+    <label for="vault-select">Knowledge Vault</label>
+    <select id="vault-select" disabled>
+      <option>Loading...</option>
+    </select>
+
+    <form id="search-form">
+      <label for="search-text">Search PDF files</label>
+      <div class="row">
+        <input id="search-text" type="search" placeholder="Name or property value">
+        <button type="submit">Search</button>
+      </div>
+    </form>
+
+    <ul id="search-results" class="results"></ul>
+
+    <form id="open-form">
+      <label for="file-version-id">Or open a file version ID</label>
+      <div class="row">
+        <input id="file-version-id" type="text" inputmode="numeric" placeholder="ex. 12345">
+        <button type="submit">Open</button>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+  </aside>
+
+  <main id="viewer" class="viewer"></main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

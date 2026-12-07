@@ -1,0 +1,111 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  color: #1f2328;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 320px;
+  padding: 16px;
+  overflow-y: auto;
+  border-right: 1px solid #d0d7de;
+  background: #f6f8fa;
+}
+
+.sidebar h1 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+select,
+input,
+button {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+}
+
+select {
+  width: 100%;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+.row input {
+  flex: 1;
+  min-width: 0;
+}
+
+button {
+  cursor: pointer;
+  background: #ffffff;
+}
+
+button:hover {
+  background: #eaeef2;
+}
+
+.results {
+  flex: 1;
+  min-height: 80px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.results button {
+  width: 100%;
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+.results button[aria-current="true"] {
+  border-color: #0969da;
+  background: #ddf4ff;
+}
+
+.results small {
+  display: block;
+  color: #59636e;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0;
+  color: #59636e;
+}
+
+.status.error {
+  color: #d1242f;
+}
+
+/* The viewer fills its parent, so the parent must have a size and a position. */
+.viewer {
+  position: relative;
+  flex: 1;
+}

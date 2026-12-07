@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!--
+		Compiles the Kiota-generated C# client in Generated/ApiClients/CSharp.
+		The samples use this project, so each sample always builds against the newest generated client.
+	-->
+	<PropertyGroup>
+		<RootNamespace>VaultDataApi</RootNamespace>
+		<!-- The generated code has no XML comments on some members, and uses its own nullable directives. -->
+		<NoWarn>$(NoWarn);CS1591;CS8618;CS8625</NoWarn>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Include="..\..\Generated\ApiClients\CSharp\**\*.cs" LinkBase="Generated" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Kiota.Bundle" Version="2.2.0" />
+		<PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.0" />
+	</ItemGroup>
+
+</Project>
