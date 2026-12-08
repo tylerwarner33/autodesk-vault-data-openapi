@@ -135,6 +135,7 @@ public static class VaultEndpoints
 	/// 	The Kiota client returns the response stream of the Vault server.
 	/// 	The endpoint copies that stream to the browser without a buffer of the full file.
 	/// 	It streams PDF files only, so the proxy does not give other files to the browser.
+	/// 	That check is an optional enhancement, not a requirement of the viewer.
 	/// </remarks>
 	private static Task<IResult> GetPdfContentAsync(
 		string vaultId,
@@ -143,6 +144,10 @@ public static class VaultEndpoints
 		CancellationToken cancellationToken) =>
 		CallVaultAsync(cancellationToken, async () =>
 		{
+			// Optional enhancement: the viewer does not need this check to show a PDF.
+			// Without it, this endpoint streams any file that the Vault user can read, because a caller can skip the page
+			// and its check. The check costs one more small Vault call for each PDF.
+			// To show only the content call, remove the code from here to the next comment.
 			FileVersionExtended? fileVersion = await vaultApiClient
 				.Vaults[vaultId]
 				.FileVersions[fileVersionId]
@@ -158,6 +163,7 @@ public static class VaultEndpoints
 				return NotAPdfProblem(fileVersion);
 			}
 
+			// End of the optional check.
 			Stream? content = await vaultApiClient
 				.Vaults[vaultId]
 				.FileVersions[fileVersionId]

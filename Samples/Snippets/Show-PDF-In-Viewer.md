@@ -62,7 +62,10 @@ app.MapGet("/api/vault/vaults/{vaultId}/file-versions/{fileVersionId}/content.pd
 
 `GetAsync` returns the response stream of the Vault server, so the endpoint does not keep the full file in memory.
 
-The sample also gets the file version first and returns `422` if it is not a PDF file. Without that check, the proxy streams any file that the Vault user can read.
+**Optional enhancement:** the sample also gets the file version first and returns `422` if it is not a PDF file. The
+viewer does not need this check to show a PDF, so the code above leaves it out. Without it, the proxy streams any file
+that the Vault user can read to any caller of the endpoint, because a caller can skip the page and its checks. The
+check costs one more small Vault call for each PDF.
 
 ## 2. Start the Viewer
 
