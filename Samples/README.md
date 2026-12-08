@@ -10,10 +10,7 @@ server spec with the overlay applied).
 
 ```text
 Samples/
-  README.md                     This file
   Snippets/                     Short code to copy, one file for each task
-  VaultDataApi.Samples.slnx     All of the sample projects
-  Directory.Build.props         Settings for all projects (net10.0, nullable)
   VaultDataApi.Client/          The generated client, with Vault sign-in and DI registration
   ViewerIntegration/            Sample: show a Vault PDF in the Autodesk Viewer
 ```
