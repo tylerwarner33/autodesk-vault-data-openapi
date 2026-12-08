@@ -107,16 +107,15 @@ you call `loadModel`.
 
 ### Not Necessary
 
-These settings are in the tutorial or in other snippets. Tests showed that the PDF loads with and without each one
-(see the [tests](ViewerIntegration/README.md#tests)):
+The tutorial and other snippets use these settings. The PDF loads with and without each one (see the
+[tests](ViewerIntegration/README.md#tests)).
 
-| Setting | Why it is not necessary |
+| Settings | Why they are not necessary |
 | --- | --- |
+| Browser credentials: `useCredentials`, `getAccessToken`, `accessToken` | The browser calls the proxy on the same origin. The proxy adds the Vault token on the server. |
 | `extensions: ['Autodesk.PDF']` | `loadModel` loads `Autodesk.PDF` itself for a `.pdf` URL. |
-| `useCredentials: false` | It controls cookies on cross-origin requests. The proxy has the same origin. |
 | `{ fileExt: 'pdf' }` | It is not a `loadModel` option. A URL without `.pdf` still fails. |
-| `contentDisposition=inline` on the Vault request | It sets the `Content-Disposition` header of the Vault response. The proxy does not copy Vault headers to the browser: it sends only `Content-Type: application/pdf`. Also, the viewer downloads the PDF with a script request, which ignores `Content-Disposition` (`attachment` loaded too). The header matters only when the browser itself opens the URL (ex. a link or a new tab). |
-| `getAccessToken` and `accessToken` | The browser calls the proxy, which needs no token. |
+| Response headers: `Content-Type`, `Content-Disposition` (and `contentDisposition=inline` on the Vault request) | The viewer ignores both headers. The proxy does not copy the Vault headers. Send `Content-Type: application/pdf` anyway, so that a browser that opens the URL itself (ex. a link) shows the PDF. |
 
 ## Read the Folder of a Search Result
 
