@@ -65,17 +65,16 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Content
         /// <summary>
         /// Retrieves metadata for a file version&apos;s content without fetching the full content body.
         /// </summary>
-        /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::VaultDataApi.Models.ErrorResponse">When receiving a 403 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<Stream?> HeadAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.FileVersions.Item.Content.ContentRequestBuilder.ContentRequestBuilderHeadQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task HeadAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.FileVersions.Item.Content.ContentRequestBuilder.ContentRequestBuilderHeadQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<Stream> HeadAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.FileVersions.Item.Content.ContentRequestBuilder.ContentRequestBuilderHeadQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task HeadAsync(Action<RequestConfiguration<global::VaultDataApi.Vaults.Item.FileVersions.Item.Content.ContentRequestBuilder.ContentRequestBuilderHeadQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToHeadRequestInformation(requestConfiguration);
@@ -83,7 +82,7 @@ namespace VaultDataApi.Vaults.Item.FileVersions.Item.Content
             {
                 { "403", global::VaultDataApi.Models.ErrorResponse.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
+            await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Retrieves the content of a specific file version. Supports both full file download as well as partial content via range requests.
