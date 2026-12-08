@@ -2,7 +2,7 @@
   "descriptionHash": "7331B32E9D5AAB4CD27F260DB914F99FC3D67EE752F83999B76591E1AD954FC86783A484CE9CE6F9C49F7667F6B795A0390A168CEAB9F9C5C62474A11BF1137F",
   "descriptionLocation": "../../../VaultDataApi.yml",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.32.5",
+  "kiotaVersion": "1.39.0",
   "clientClassName": "VaultApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "VaultDataApi",
