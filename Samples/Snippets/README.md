@@ -5,7 +5,7 @@ Short code to copy for the Vault Data API with the Kiota-generated C# client. Ea
 | Snippet | Minimum Vault | Full sample |
 | --- | --- | --- |
 | [Show a PDF in the Autodesk Viewer](Show-PDF-In-Viewer.md) | 2025.2 | [ViewerIntegration](../ViewerIntegration/README.md) |
-| [Read the Folder of a Search Result](Read-Search-Result-Folders.md) | 2025.2 | [ViewerIntegration](../ViewerIntegration/README.md) |
+| [Read Included Folders](Read-Included-Folders.md) | 2025.2 | [ViewerIntegration](../ViewerIntegration/README.md) |
 
 ## Snippets and Samples
 

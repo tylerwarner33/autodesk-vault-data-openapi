@@ -1,4 +1,4 @@
-# Read the Folder of a Search Result
+# Read Included Folders
 
 Minimum Vault: 2025.2. Full sample: [ViewerIntegration](../ViewerIntegration/README.md).
 
