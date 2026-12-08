@@ -3,7 +3,7 @@
 // The viewer does not call the Vault server. It loads the PDF from the proxy endpoint of this
 // application, which uses the Kiota-generated client to stream the file version content.
 //
-// Two things are necessary (see SNIPPETS.md for the tests):
+// Two things are necessary (see Snippets/Show-PDF-In-Viewer.md for the reasons):
 // 1. The URL ends with '.pdf'.
 // 2. The page calls viewer.loadModel, not Autodesk.Viewing.Document.load.
 

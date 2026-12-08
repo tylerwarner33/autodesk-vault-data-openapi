@@ -7,7 +7,7 @@ This sample is a working version of the Autodesk tutorial
 ## What Makes the PDF Load
 
 Two things are necessary. For the reason behind each one, see
-[SNIPPETS.md](../SNIPPETS.md#show-a-pdf-in-the-autodesk-viewer).
+[Show a PDF in the Autodesk Viewer](../Snippets/Show-PDF-In-Viewer.md).
 
 1. **The URL ends with `.pdf`.**
 2. **The page calls `viewer.loadModel`, not `Autodesk.Viewing.Document.load`.**

@@ -3,7 +3,7 @@
 Samples that use the C# API client that Kiota generates from this repository's spec (`VaultDataApi.yml`, the newest
 server spec with the overlay applied).
 
-- [SNIPPETS.md](SNIPPETS.md): short code to copy, one section for each task.
+- [Snippets](Snippets/README.md): short code to copy, one file for each task.
 - The sample folders: full applications that run each snippet against a Vault server.
 
 ## Folder Layout
@@ -11,7 +11,7 @@ server spec with the overlay applied).
 ```text
 Samples/
   README.md                     This file
-  SNIPPETS.md                   Short code to copy
+  Snippets/                     Short code to copy, one file for each task
   VaultDataApi.Samples.slnx     All of the sample projects
   Directory.Build.props         Settings for all projects (net10.0, nullable)
   VaultDataApi.Client/          The generated client, with Vault sign-in and DI registration
