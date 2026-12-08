@@ -44,8 +44,9 @@ export function loadPdf(viewer, vaultId, fileVersionId, page = 1) {
   const url = `api/vault/vaults/${encodeURIComponent(vaultId)}/file-versions/${encodeURIComponent(fileVersionId)}/content.pdf`;
 
   return new Promise((resolve, reject) => {
-    if (viewer.model) {
-      viewer.unloadModel(viewer.model);
+    // Remove each loaded PDF. viewer.model is set only after a load finishes, so it can miss one.
+    for (const model of viewer.getAllModels()) {
+      viewer.unloadModel(model);
     }
 
     // loadModel, not Document.load: Document.load reads a viewable manifest (bubble.json), not the bytes of a PDF.

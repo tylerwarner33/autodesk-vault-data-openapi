@@ -62,6 +62,9 @@ after a merge adds the generated clients through another pull request:
 
 The workflow can merge its own pull request because the ruleset requires no approvals and no status checks. If you add
 required approvals or checks to the ruleset, the merge step fails and the pull request stays open. Merge it manually.
+The merge step tries 5 times, 10 seconds apart, because GitHub can need a few seconds to find out if a new pull request
+can merge. If a later run generates the clients that `main` already has, it closes an open pull request from an earlier
+run, so that nobody merges older clients.
 
 The generate step is the `.github/actions/generate-api-clients` composite action, so each workflow generates the same
 clients.

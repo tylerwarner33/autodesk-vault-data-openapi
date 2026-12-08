@@ -29,7 +29,7 @@ public static class ServiceCollectionExtensions
 			.Bind(configuration)
 			.Validate(
 				vaultOptions => vaultOptions.IsValid,
-				$"Set {VaultOptions.SectionName}:ServerUrl, and set {VaultOptions.SectionName}:AccessToken or {VaultOptions.SectionName}:VaultName and {VaultOptions.SectionName}:UserName.")
+				$"Set {VaultOptions.SectionName}:ServerUrl to an HTTP or HTTPS address, and set {VaultOptions.SectionName}:AccessToken or {VaultOptions.SectionName}:VaultName and {VaultOptions.SectionName}:UserName.")
 			.ValidateOnStart();
 
 		services.AddSingleton<VaultAccessTokenProvider>();
@@ -37,11 +37,17 @@ public static class ServiceCollectionExtensions
 		services.AddSingleton(serviceProvider =>
 		{
 			VaultOptions vaultOptions = serviceProvider.GetRequiredService<IOptions<VaultOptions>>().Value;
-			VaultAuthenticationProvider authenticationProvider = new(serviceProvider.GetRequiredService<VaultAccessTokenProvider>());
+			VaultAccessTokenProvider accessTokenProvider = serviceProvider.GetRequiredService<VaultAccessTokenProvider>();
+			VaultAuthenticationProvider authenticationProvider = new(accessTokenProvider);
+
+			// The Kiota default handlers (retry, redirect, and others), then the handler that signs in again after a 401.
+			IList<DelegatingHandler> handlers = KiotaClientFactory.CreateDefaultHandlers();
+			handlers.Add(new VaultSessionRefreshHandler(accessTokenProvider));
+			HttpClient httpClient = KiotaClientFactory.Create(handlers);
 
 			// Set the absolute base URL before the client is created.
 			// If BaseUrl is empty, the client sets it to the relative server URL in the spec ("/AutodeskDM/Services/api/vault/v2").
-			HttpClientRequestAdapter requestAdapter = new(authenticationProvider)
+			HttpClientRequestAdapter requestAdapter = new(authenticationProvider, httpClient: httpClient)
 			{
 				BaseUrl = vaultOptions.BaseUrl,
 			};

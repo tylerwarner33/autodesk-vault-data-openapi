@@ -60,6 +60,17 @@ jobs:
 
           if git diff --cached --quiet; then
             echo "The generated API clients did not change. No pull request."
+
+            # An open pull request from an earlier run (ex. its merge failed) has older clients than main now. Close it,
+            # so that nobody merges it later.
+            OLD_PULL_REQUEST_URL=$(gh pr list --head "${PULL_REQUEST_BRANCH}" --state open --json url --jq '.[0].url')
+
+            if [ -n "${OLD_PULL_REQUEST_URL}" ]; then
+              gh pr close "${OLD_PULL_REQUEST_URL}" --delete-branch \
+                --comment "Closed by the Generate API Clients Pull Request workflow: main already has the clients that ${GITHUB_SHA} generates."
+              echo "Closed ${OLD_PULL_REQUEST_URL}."
+            fi
+
             exit 0
           fi
 
@@ -105,7 +116,20 @@ jobs:
           set -o nounset
           set -o pipefail
 
-          if ! gh pr merge "${PULL_REQUEST_URL}" --squash; then
+          # GitHub can need a few seconds after the push to find out if the pull request can merge, so try more than once.
+          MERGED=false
+
+          for ATTEMPT in 1 2 3 4 5; do
+            if gh pr merge "${PULL_REQUEST_URL}" --squash; then
+              MERGED=true
+              break
+            fi
+
+            echo "Merge attempt ${ATTEMPT} failed. Trying again in 10 seconds."
+            sleep 10
+          done
+
+          if [ "${MERGED}" != true ]; then
             echo "::error::Could not merge ${PULL_REQUEST_URL}. Merge it manually. Check the ruleset on main for required approvals or status checks."
             exit 1
           fi

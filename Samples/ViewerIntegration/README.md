@@ -101,7 +101,7 @@ Autodesk.Viewing.Initializer({ env: 'AutodeskProduction' }, () => {
 | `GET /api/vault/vaults` | `Vaults.GetAsync` | The Knowledge Vaults |
 | `GET /api/vault/vaults/{vaultId}/pdf-files?query=` | `Vaults[id].FileVersions.GetAsync` | The first page of latest file versions with a `.pdf` name |
 | `GET /api/vault/vaults/{vaultId}/pdf-files/{fileVersionId}` | `Vaults[id].FileVersions[id].GetAsync` | One PDF file version. `422` if it is not a PDF file. |
-| `GET /api/vault/vaults/{vaultId}/file-versions/{fileVersionId}/content.pdf` | `Vaults[id].FileVersions[id].Content.GetAsync` | The PDF content, streamed |
+| `GET /api/vault/vaults/{vaultId}/file-versions/{fileVersionId}/content.pdf` | `Vaults[id].FileVersions[id].GetAsync`, then `Content.GetAsync` | The PDF content, streamed. `422` if it is not a PDF file. |
 
 The search response has no folder on each result, only `parentFolderId`. The Vault server sends the folders in a
 separate `included.folder` map that uses the folder ID as the key. The search endpoint reads the map with
@@ -132,5 +132,6 @@ fail with no message.
 - PDF files only. For DWF and DWFx files, Vault makes SVF viewables (`GET /file-versions/{id}/svf/bubble.json`). The
   viewer then loads the other SVF files relative to `bubble.json`, and these paths are not in the spec.
 - The search shows the first page of results only (50).
-- The sample signs in one time and keeps the session token. If the Vault session ends, restart the application.
-- The proxy endpoints have no authentication. Do not expose this sample on a public network.
+- The sample keeps the session token. When the Vault server rejects it (ex. the session ended), the sample signs in again one time. A configured `AccessToken` cannot be renewed: when it expires, set a new one and restart.
+- The proxy endpoints have no authentication, and they read Vault with the configured identity. Do not expose this sample on a network.
+- `AllowedHosts` in `appsettings.json` accepts only `localhost`, `127.0.0.1`, and `[::1]`. This stops a DNS rebinding attack from a web page. Change it only if you add authentication.

@@ -11,7 +11,7 @@ namespace VaultDataApi.Client;
 /// </summary>
 /// <remarks>
 /// 	Uses <see cref="VaultOptions.AccessToken"/> when it is set.
-/// 	Otherwise, signs in one time with the Vault credentials and keeps the session token.
+/// 	Otherwise, signs in with the Vault credentials and keeps the session token until the Vault server rejects it.
 /// </remarks>
 public sealed class VaultAccessTokenProvider(IOptions<VaultOptions> options)
 {
@@ -19,6 +19,15 @@ public sealed class VaultAccessTokenProvider(IOptions<VaultOptions> options)
 
 	private readonly SemaphoreSlim _signInLock = new(1, 1);
 	private string? _accessToken;
+
+	/// <summary>
+	/// 	Tells if the provider can get a new token after the Vault server rejects one.
+	/// </summary>
+	/// <remarks>
+	/// 	Only a session from the Vault credentials can be made again.
+	/// 	A configured <see cref="VaultOptions.AccessToken"/> cannot.
+	/// </remarks>
+	public bool CanSignInAgain => string.IsNullOrWhiteSpace(options.Value.AccessToken);
 
 	/// <summary>
 	/// 	Gets the access token, without the <c>Bearer</c> scheme.
@@ -50,6 +59,36 @@ public sealed class VaultAccessTokenProvider(IOptions<VaultOptions> options)
 		{
 			_accessToken ??= await SignInAsync(vaultOptions, cancellationToken);
 			return _accessToken;
+		}
+		finally
+		{
+			_signInLock.Release();
+		}
+	}
+
+	/// <summary>
+	/// 	Forgets a token that the Vault server rejected, so that the next call to <see cref="GetAccessTokenAsync"/> signs in again.
+	/// </summary>
+	/// <remarks>
+	/// 	Forgets the token only if it is still the current one.
+	/// 	So when many requests fail at the same time, the provider signs in one time only.
+	/// </remarks>
+	/// <param name="rejectedAccessToken">
+	/// 	The token that the Vault server rejected, without the <c>Bearer</c> scheme.
+	/// </param>
+	/// <param name="cancellationToken">
+	/// 	The token to cancel the wait for the lock.
+	/// </param>
+	public async Task ForgetAccessTokenAsync(string rejectedAccessToken, CancellationToken cancellationToken = default)
+	{
+		await _signInLock.WaitAsync(cancellationToken);
+
+		try
+		{
+			if (_accessToken == rejectedAccessToken)
+			{
+				_accessToken = null;
+			}
 		}
 		finally
 		{

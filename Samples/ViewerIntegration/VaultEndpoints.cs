@@ -46,7 +46,7 @@ public static class VaultEndpoints
 	/// 	Gets the Knowledge Vaults on the Vault server.
 	/// </summary>
 	private static Task<IResult> GetVaultsAsync(VaultApiClient vaultApiClient, CancellationToken cancellationToken) =>
-		CallVaultAsync(async () =>
+		CallVaultAsync(cancellationToken, async () =>
 		{
 			VaultCollection? vaults = await vaultApiClient.Vaults.GetAsync(cancellationToken: cancellationToken);
 
@@ -69,7 +69,7 @@ public static class VaultEndpoints
 		string? query,
 		VaultApiClient vaultApiClient,
 		CancellationToken cancellationToken) =>
-		CallVaultAsync(async () =>
+		CallVaultAsync(cancellationToken, async () =>
 		{
 			string searchText = string.IsNullOrWhiteSpace(query) ? PdfExtension : query.Trim();
 
@@ -111,7 +111,7 @@ public static class VaultEndpoints
 		string fileVersionId,
 		VaultApiClient vaultApiClient,
 		CancellationToken cancellationToken) =>
-		CallVaultAsync(async () =>
+		CallVaultAsync(cancellationToken, async () =>
 		{
 			FileVersionExtended? fileVersion = await vaultApiClient
 				.Vaults[vaultId]
@@ -125,10 +125,7 @@ public static class VaultEndpoints
 
 			return IsPdf(fileVersion)
 				? Results.Ok(ToPdfFileSummary(fileVersion))
-				: Results.Problem(
-					title: "Not a PDF file",
-					detail: $"{fileVersion.Name} is not a PDF file. This sample shows PDF files only.",
-					statusCode: StatusCodes.Status422UnprocessableEntity);
+				: NotAPdfProblem(fileVersion);
 		});
 
 	/// <summary>
@@ -137,14 +134,30 @@ public static class VaultEndpoints
 	/// <remarks>
 	/// 	The Kiota client returns the response stream of the Vault server.
 	/// 	The endpoint copies that stream to the browser without a buffer of the full file.
+	/// 	It streams PDF files only, so the proxy does not give other files to the browser.
 	/// </remarks>
 	private static Task<IResult> GetPdfContentAsync(
 		string vaultId,
 		string fileVersionId,
 		VaultApiClient vaultApiClient,
 		CancellationToken cancellationToken) =>
-		CallVaultAsync(async () =>
+		CallVaultAsync(cancellationToken, async () =>
 		{
+			FileVersionExtended? fileVersion = await vaultApiClient
+				.Vaults[vaultId]
+				.FileVersions[fileVersionId]
+				.GetAsync(cancellationToken: cancellationToken);
+
+			if (fileVersion is null)
+			{
+				return Results.NotFound();
+			}
+
+			if (IsPdf(fileVersion) is false)
+			{
+				return NotAPdfProblem(fileVersion);
+			}
+
 			Stream? content = await vaultApiClient
 				.Vaults[vaultId]
 				.FileVersions[fileVersionId]
@@ -156,6 +169,12 @@ public static class VaultEndpoints
 				? Results.NotFound()
 				: Results.Stream(content, "application/pdf");
 		});
+
+	private static IResult NotAPdfProblem(FileVersion fileVersion) =>
+		Results.Problem(
+			title: "Not a PDF file",
+			detail: $"{fileVersion.Name} is not a PDF file. This sample shows PDF files only.",
+			statusCode: StatusCodes.Status422UnprocessableEntity);
 
 	private static bool IsPdf(FileVersion fileVersion) =>
 		fileVersion.Id is not null
@@ -185,12 +204,26 @@ public static class VaultEndpoints
 	/// </summary>
 	/// <remarks>
 	/// 	Kiota throws <see cref="ErrorResponse"/> for the error responses in the spec, and <see cref="ApiException"/> for other errors.
+	/// 	<see cref="HttpClient"/> throws <see cref="OperationCanceledException"/> for a timeout and for a canceled request.
+	/// 	The token of the request tells which one it is.
 	/// </remarks>
-	private static async Task<IResult> CallVaultAsync(Func<Task<IResult>> call)
+	private static async Task<IResult> CallVaultAsync(CancellationToken cancellationToken, Func<Task<IResult>> call)
 	{
 		try
 		{
 			return await call();
+		}
+		catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+		{
+			// The browser closed the request. Nothing reads the response.
+			return Results.Empty;
+		}
+		catch (OperationCanceledException)
+		{
+			return Results.Problem(
+				title: "The Vault server did not respond in time",
+				detail: "The request to the Vault server timed out.",
+				statusCode: StatusCodes.Status504GatewayTimeout);
 		}
 		catch (ErrorResponse errorResponse)
 		{

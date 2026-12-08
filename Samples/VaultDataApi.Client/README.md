@@ -7,8 +7,9 @@ Compiles the Kiota-generated client in `Generated/ApiClients/CSharp/`, and adds 
 | `VaultDataApi.Client.csproj` | Compiles `Generated/ApiClients/CSharp/**/*.cs`, with the Kiota packages |
 | `ServiceCollectionExtensions.cs` | `AddVaultApiClient`: registers a singleton `VaultApiClient` |
 | `VaultOptions.cs` | The `Vault` configuration section |
-| `VaultAccessTokenProvider.cs` | Signs in one time with `POST /sessions`, or uses a configured access token |
+| `VaultAccessTokenProvider.cs` | Signs in with `POST /sessions` and keeps the session token, or uses a configured access token |
 | `VaultAuthenticationProvider.cs` | Adds `Authorization: Bearer {token}` to each request |
+| `VaultSessionRefreshHandler.cs` | After a `401` (ex. the Vault session ended), signs in again and sends the request one more time |
 | `IncludedResourceExtensions.cs` | `GetIncludedAsync`: reads the `included` maps of a response as typed models |
 
 ## Use the Client

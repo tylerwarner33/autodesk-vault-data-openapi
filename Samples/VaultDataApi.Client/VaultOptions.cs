@@ -62,8 +62,13 @@ public sealed class VaultOptions
 	/// <summary>
 	/// 	Tells if the settings are sufficient to connect.
 	/// </summary>
+	/// <remarks>
+	/// 	<see cref="ServerUrl"/> must be an absolute HTTP or HTTPS address.
+	/// 	A value without a scheme (ex. <c>vault.example.com:8080</c>) is not valid.
+	/// </remarks>
 	public bool IsValid =>
-		Uri.TryCreate(ServerUrl, UriKind.Absolute, out _)
+		Uri.TryCreate(ServerUrl, UriKind.Absolute, out Uri? serverUri)
+		&& (serverUri.Scheme == Uri.UriSchemeHttp || serverUri.Scheme == Uri.UriSchemeHttps)
 		&& (string.IsNullOrWhiteSpace(AccessToken) is false
 			|| (string.IsNullOrWhiteSpace(VaultName) is false && string.IsNullOrWhiteSpace(UserName) is false));
 }
