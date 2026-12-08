@@ -26,31 +26,10 @@ jobs:
         with:
           dotnet-version: ${{ vars.DOTNET_VERSION }}
 
-      - name: Install Microsoft Kiota
-        run: dotnet tool install --global Microsoft.OpenApi.Kiota --version ${{ vars.KIOTA_VERSION }}
-
       - name: Generate API Clients
-        run: |
-          set -o errexit
-          set -o nounset
-          set -o pipefail
-
-          LANGUAGES=("CSharp")
-
-          for LANGUAGE in "${LANGUAGES[@]}"; do
-            echo "Generating client for ${LANGUAGE}"
-
-            OUTPUT="./Generated/ApiClients/${LANGUAGE}"
-
-            kiota generate \
-              --language "${LANGUAGE}" \
-              --openapi "./VaultDataApi.yml" \
-              --class-name VaultApiClient \
-              --namespace-name VaultDataApi \
-              --output "${OUTPUT}" \
-              --exclude-backward-compatible \
-              --clean-output
-          done
+        uses: ./.github/actions/generate-api-clients
+        with:
+          kiota-version: ${{ vars.KIOTA_VERSION }}
 
       - name: Create Generated API Clients Summary
         run: |
@@ -136,7 +115,7 @@ jobs:
             3. Review the generated client code to understand API changes
 
             ---
-            *Clients were generated automatically by the [Generate API Clients workflow](${{ github.server_url }}/${{ github.repository }}/actions/workflows/validate-openapi-spec.yml)*`;
+            *Clients were generated automatically by the [Generate API Clients workflow](${{ github.server_url }}/${{ github.repository }}/actions/workflows/generate-api-clients.yml)*`;
 
             github.rest.issues.createComment({
               issue_number: context.issue.number,

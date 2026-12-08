@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<RootNamespace>ViewerIntegration</RootNamespace>
+		<UserSecretsId>vault-data-api-samples-viewer-integration</UserSecretsId>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\VaultDataApi.Client\VaultDataApi.Client.csproj" />
+	</ItemGroup>
+
+</Project>

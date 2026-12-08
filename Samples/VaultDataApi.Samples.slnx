@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="VaultDataApi.Client/VaultDataApi.Client.csproj" />
+  <Project Path="ViewerIntegration/ViewerIntegration.csproj" />
+</Solution>

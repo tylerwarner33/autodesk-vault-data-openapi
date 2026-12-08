@@ -12,6 +12,7 @@ Autodesk does not include this spec in [aps-sdk-openapi](https://github.com/auto
 | `VaultDataApi.overlay.yml` | The local fixes, as OpenAPI Overlay actions |
 | `VaultDataApi.yml` | The newest server spec with the fixes applied |
 | `Generated/ApiClients/CSharp/` | The C# API client, generated from `VaultDataApi.yml` |
+| `Samples/` | Samples that use the generated C# API client (ex. show a PDF from Vault in the Autodesk Viewer) |
 
 The newest spec is from Vault 2027.2 (changelog version 2.2.0). A weekly check of the
 [Vault Data API changelog](https://aps.autodesk.com/en/docs/vaultdataapi/v2/change_history/changelog/) opens an issue
@@ -21,6 +22,7 @@ for each new version.
 
 - [Server Specs](https://github.com/tylerwarner33/autodesk-vault-data-openapi/blob/main/Docs/Server-Specs.md): the files, the server specs, and their version numbers.
 - [Development](https://github.com/tylerwarner33/autodesk-vault-data-openapi/blob/main/Docs/Development.md): add a server spec, change a fix, build the spec, and the workflows.
+- [Samples](https://github.com/tylerwarner33/autodesk-vault-data-openapi/blob/main/Samples/README.md): samples that use the generated C# API client.
 
 ## Resources
 

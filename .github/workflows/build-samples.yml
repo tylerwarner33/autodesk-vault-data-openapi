@@ -1,0 +1,41 @@
+name: Build Samples
+
+# Builds the samples against the API clients that VaultDataApi.yml generates.
+# The job generates the clients first, so a pull request that changes the spec is checked against the clients that
+# Generate API Clients Pull Request makes from it after the merge.
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'Samples/**'
+      - 'Generated/ApiClients/**'
+      - 'VaultDataApi.yml'
+      - '.github/actions/generate-api-clients/**'
+      - '.github/workflows/build-samples.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-samples:
+    name: Build Samples
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: ${{ vars.DOTNET_VERSION }}
+
+      - name: Generate API Clients
+        uses: ./.github/actions/generate-api-clients
+        with:
+          kiota-version: ${{ vars.KIOTA_VERSION }}
+
+      - name: Build Samples
+        run: dotnet build Samples/VaultDataApi.Samples.slnx --configuration Release

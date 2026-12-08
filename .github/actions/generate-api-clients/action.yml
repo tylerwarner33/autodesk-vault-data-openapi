@@ -1,0 +1,39 @@
+name: Generate API Clients
+description: >-
+  Install Microsoft Kiota and generate the API clients from VaultDataApi.yml into Generated/ApiClients.
+  Each workflow that generates the clients uses this action, so that each one generates the same clients.
+  Set up .NET before this action.
+
+inputs:
+  kiota-version:
+    description: The version of Microsoft.OpenApi.Kiota to install (ex. 1.32.*).
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Install Microsoft Kiota
+      shell: bash
+      run: dotnet tool install --global Microsoft.OpenApi.Kiota --version "${{ inputs.kiota-version }}"
+
+    - name: Generate API Clients
+      shell: bash
+      run: |
+        set -o errexit
+        set -o nounset
+        set -o pipefail
+
+        LANGUAGES=("CSharp")
+
+        for LANGUAGE in "${LANGUAGES[@]}"; do
+          echo "Generating API client for ${LANGUAGE}"
+
+          "${HOME}/.dotnet/tools/kiota" generate \
+            --language "${LANGUAGE}" \
+            --openapi "./VaultDataApi.yml" \
+            --class-name VaultApiClient \
+            --namespace-name VaultDataApi \
+            --output "./Generated/ApiClients/${LANGUAGE}" \
+            --exclude-backward-compatible \
+            --clean-output
+        done
