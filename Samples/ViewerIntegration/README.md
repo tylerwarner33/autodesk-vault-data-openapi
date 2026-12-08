@@ -4,18 +4,38 @@ Show a PDF file from Vault in the [Autodesk Viewer](https://aps.autodesk.com/en/
 This sample is a working version of the Autodesk tutorial
 [Integrate Autodesk Viewer with Vault](https://aps.autodesk.com/en/docs/vaultdataapi/v2/tutorials/viewer-integration/).
 
-## Why the Tutorial Does Not Work for PDF Files
+## What Makes the PDF Load
 
-The tutorial gives the URL `/file-versions/{id}/content` to `Autodesk.Viewing.Document.load`, with the Vault token in
-the options. This does not show the PDF:
+Two things are necessary. For the reason behind each one, see
+[SNIPPETS.md](../SNIPPETS.md#show-a-pdf-in-the-autodesk-viewer).
 
-- `Document.load` expects a viewable manifest (ex. `bubble.json`), not the bytes of a PDF file.
-- The viewer selects its PDF loader from the extension of the URL. The URL `.../content` has no `.pdf` extension.
-- The browser calls the Vault server directly. Vault Gateway enforces strict CORS, so the browser blocks the request.
-  The Autodesk Vault team recommends a proxy API.
+1. **The URL ends with `.pdf`.**
+2. **The page calls `viewer.loadModel`, not `Autodesk.Viewing.Document.load`.**
 
-Christian Gessner tells about this problem in his Autodesk University 2025 class
+The Vault endpoint `.../file-versions/{id}/content` has no `.pdf` extension, so a proxy endpoint on your server must
+give the viewer that URL. The proxy also keeps the token on the server, and the browser has no CORS problem.
+
+The tutorial gives `/file-versions/{id}/content` to `Document.load`, with the Vault token in the options. It fails on
+both points. Christian Gessner tells about this problem in his Autodesk University 2025 class
 [Unlocking the Potential of the Autodesk Vault Data API](https://github.com/christiangessner/AU2025_1343).
+
+### Tests
+
+Each case changed one thing from the working setup, against a Vault server, in the Autodesk Viewer v7. Cases D and
+"useCredentials" ran in a new page, in which no viewer had loaded `Autodesk.PDF` before.
+
+| Case | Change from the working setup | Result |
+| --- | --- | --- |
+| A | None: a `.pdf` URL, `loadModel` | Loaded |
+| B | The URL has no `.pdf` (`.../content`) | Error 13, "File extension not supported" |
+| C | No `.pdf` in the URL, with the option `{ fileExt: 'pdf' }` | Error 13. `fileExt` is not a `loadModel` option. |
+| D | No `extensions: ['Autodesk.PDF']` in the viewer configuration | Loaded. The viewer loaded `Autodesk.PDF` itself. |
+| E | The Vault response headers (`application/octet-stream`, `Content-Disposition: attachment`) | Loaded |
+| F | `useCredentials: true` in the initializer options | Loaded |
+| G | `Document.load` on the `.pdf` URL | Script error. No callback, and no PDF. |
+| H | `Document.load` on `.../content` | Script error. No callback, and no PDF. |
+
+Not tested: a direct call from the browser to the Vault server. That needs the token in the browser.
 
 ## How This Sample Works
 
@@ -33,11 +53,10 @@ loadModel(".../content.pdf")      --->   GET .../content.pdf
 2. **The content route ends with `.pdf`.** `GET /api/vault/vaults/{vaultId}/file-versions/{fileVersionId}/content.pdf`
    gives the viewer a URL with the extension that selects its PDF loader.
 3. **The proxy streams the content.** The generated `ContentRequestBuilder.GetAsync` returns the response stream of the
-   Vault server. The endpoint copies it to the browser as `application/pdf` with no `Content-Disposition: attachment`
-   header, so the full file is never in memory.
-4. **The viewer starts with no credentials and the `Autodesk.PDF` extension.** `useCredentials: false` in the
-   initializer options, and `extensions: ['Autodesk.PDF']` in the viewer configuration.
-5. **The page loads the PDF with `viewer.loadModel`**, not `Document.load`.
+   Vault server. The endpoint copies it to the browser as `application/pdf`, so the full file is never in memory. The
+   viewer does not use the content type (test E), but it is correct for other clients.
+4. **The page loads the PDF with `viewer.loadModel`**, not `Document.load`. The viewer configuration has no extensions,
+   and the initializer options have no token.
 
 ### The Proxy Endpoint
 
@@ -62,8 +81,8 @@ return content is null
 [wwwroot/js/viewer.js](wwwroot/js/viewer.js):
 
 ```javascript
-Autodesk.Viewing.Initializer({ env: 'AutodeskProduction', useCredentials: false }, () => {
-  const viewer = new Autodesk.Viewing.GuiViewer3D(element, { extensions: ['Autodesk.PDF'] });
+Autodesk.Viewing.Initializer({ env: 'AutodeskProduction' }, () => {
+  const viewer = new Autodesk.Viewing.GuiViewer3D(element);
   viewer.start();
 
   viewer.loadModel(
