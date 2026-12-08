@@ -87,7 +87,7 @@ Autodesk.Viewing.Initializer({ env: 'AutodeskProduction', useCredentials: false 
 The search response has no folder on each result, only `parentFolderId`. The Vault server sends the folders in a
 separate `included.folder` map that uses the folder ID as the key. The search endpoint reads the map with
 `GetIncludedAsync` from `VaultDataApi.Client` (see
-[Read Included Folders](../README.md#read-included-folders-and-property-definitions)).
+[Read Included Folders](../VaultDataApi.Client/README.md#read-included-folders-and-property-definitions)).
 
 A Vault error becomes a [problem details](https://www.rfc-editor.org/rfc/rfc9457) response with the status code and
 the `detail` text from Vault. The generated client throws `ErrorResponse` for these errors.

@@ -45,8 +45,23 @@ npx openapi-format@1.34.0 Upstream/VaultDataApi.2027.2.yml --overlayFile VaultDa
 | --- | --- | --- |
 | Check Spec Overlay | A pull request that changes `Upstream/`, the overlay, or `VaultDataApi.yml` | Fails if an overlay target is not in the newest server spec, or if `VaultDataApi.yml` is not the newest server spec with the overlay applied. The compare ignores formatting and key order. |
 | Generate API Clients | A pull request to `main` that changes `VaultDataApi.yml` | Generates the API clients with [Microsoft Kiota](https://learn.microsoft.com/en-us/openapi/kiota/overview) (currently C#), uploads them as a workflow artifact, and adds a summary comment to the pull request. |
-| Generate & Commit API Clients | A push to `main` that changes `VaultDataApi.yml` | Generates the API clients again and commits them to `Generated/ApiClients/`. |
+| Build Samples | A pull request to `main` that changes `Samples/`, `Generated/ApiClients/`, `VaultDataApi.yml`, or the generate action, or a manual start | Generates the API clients from `VaultDataApi.yml`, then builds `Samples/VaultDataApi.Samples.slnx` against them. A spec change that breaks a sample fails on its pull request. |
+| Generate API Clients Pull Request | A push to `main` that changes `VaultDataApi.yml`, or a manual start | Generates the API clients again and opens (or updates) a pull request from `bot/regenerate-api-clients` that adds them to `Generated/ApiClients/`. |
 | Check Upstream Spec | Each Sunday at 06:00 UTC, or a manual start | Reads the public [Vault Data API changelog](https://aps.autodesk.com/en/docs/vaultdataapi/v2/change_history/changelog/). For each version that is newer than `VaultDataApi.upstream-changelog-version.txt`, it opens an issue that names the minimum Vault release. |
+
+### Pull Requests Only
+
+A ruleset on `main` requires a pull request for each change, and blocks a force push and a deletion. Nobody can push
+to `main` directly, also the workflows. So all validation runs on the pull request, and the only workflow that runs
+after a merge opens another pull request:
+
+1. A pull request changes `VaultDataApi.yml`. Check Spec Overlay, Generate API Clients, and Build Samples run on it.
+2. After the merge, Generate API Clients Pull Request generates the same clients and opens a pull request with them.
+3. Merge that pull request. It starts no other workflows, because the workflow opened it with `GITHUB_TOKEN`, and the
+   spec pull request already built the same clients.
+
+The generate step is the `.github/actions/generate-api-clients` composite action, so each workflow generates the same
+clients.
 
 ### Check Upstream Spec
 
