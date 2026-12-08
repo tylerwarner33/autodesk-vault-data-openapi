@@ -1,0 +1,14 @@
+# One pull request each week for each ecosystem, so the updates are few and easy to review.
+# Dependabot cannot see the Kiota generator version, because it is in the repository variable KIOTA_VERSION.
+version: 2
+
+updates:
+  # Keeps the commit of each action in the workflows up to date. The actions are pinned to a commit, not to a tag,
+  # because a tag can move to other code.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
