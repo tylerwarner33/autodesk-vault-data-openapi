@@ -37,7 +37,8 @@ public sealed class VaultSessionRefreshHandler(VaultAccessTokenProvider accessTo
 		await accessTokenProvider.ForgetAccessTokenAsync(rejectedAccessToken, cancellationToken);
 		string accessToken = await accessTokenProvider.GetAccessTokenAsync(cancellationToken);
 
-		using HttpRequestMessage retryRequest = await CopyRequestAsync(request, cancellationToken);
+		// Do not dispose this request. The response refers to it, and the Kiota retry handler copies its body after a 503.
+		HttpRequestMessage retryRequest = await CopyRequestAsync(request, cancellationToken);
 		retryRequest.Headers.Authorization = new AuthenticationHeaderValue(BearerScheme, accessToken);
 
 		response.Dispose();

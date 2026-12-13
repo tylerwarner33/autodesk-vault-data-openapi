@@ -26,6 +26,9 @@ try {
 // Each call of openPdf gets a number. Only the newest call shows its PDF.
 let latestLoadNumber = 0;
 
+// Each search gets a number also. Only the newest search shows its results or its error.
+let latestSearchNumber = 0;
+
 function getVaultId() {
   if (!vaultSelect.value) {
     throw new Error('Select a Knowledge Vault.');
@@ -57,7 +60,22 @@ async function loadVaults() {
 async function searchPdfFiles() {
   const vaultId = getVaultId();
   const query = encodeURIComponent(searchText.value);
-  const pdfFiles = await getJson(`api/vault/vaults/${encodeURIComponent(vaultId)}/pdf-files?query=${query}`);
+  const searchNumber = ++latestSearchNumber;
+  let pdfFiles;
+
+  try {
+    pdfFiles = await getJson(`api/vault/vaults/${encodeURIComponent(vaultId)}/pdf-files?query=${query}`);
+  } catch (error) {
+    if (searchNumber !== latestSearchNumber) {
+      return;
+    }
+
+    throw error;
+  }
+
+  if (searchNumber !== latestSearchNumber) {
+    return;
+  }
 
   searchResults.replaceChildren(...pdfFiles.map((pdfFile) => {
     const button = document.createElement('button');
@@ -70,7 +88,7 @@ async function searchPdfFiles() {
       .join(' - ');
     button.append(details);
 
-    button.addEventListener('click', runWithStatus(() => openPdf(pdfFile.fileVersionId, button)));
+    button.addEventListener('click', runWithStatus(() => openPdf(vaultId, pdfFile.fileVersionId, button)));
 
     const item = document.createElement('li');
     item.append(button);
@@ -80,7 +98,7 @@ async function searchPdfFiles() {
   showStatus(`${pdfFiles.length} PDF file(s) found.`);
 }
 
-async function openPdf(fileVersionId, button = null) {
+async function openPdf(vaultId, fileVersionId, button = null) {
   for (const current of searchResults.querySelectorAll('[aria-current]')) {
     current.removeAttribute('aria-current');
   }
@@ -94,10 +112,20 @@ async function openPdf(fileVersionId, button = null) {
     throw new Error('Enter a file version ID.');
   }
 
-  const vaultId = getVaultId();
   const loadNumber = ++latestLoadNumber;
   showStatus('Loading...');
 
+  try {
+    await showPdf(vaultId, fileVersionId, loadNumber);
+  } catch (error) {
+    // A newer call owns the status now, so do not show the error of this one.
+    if (loadNumber === latestLoadNumber) {
+      throw error;
+    }
+  }
+}
+
+async function showPdf(vaultId, fileVersionId, loadNumber) {
   // Check the file version first. The PDF loader of the viewer does not report an HTTP error
   // (ex. 404) to the loadModel error callback, so a missing file would otherwise fail silently.
   const pdfFile = await getJson(`api/vault/vaults/${encodeURIComponent(vaultId)}/pdf-files/${encodeURIComponent(fileVersionId)}`);
@@ -126,7 +154,14 @@ function runWithStatus(action) {
 }
 
 searchForm.addEventListener('submit', runWithStatus(searchPdfFiles));
-openForm.addEventListener('submit', runWithStatus(() => openPdf(fileVersionIdInput.value.trim())));
+openForm.addEventListener('submit', runWithStatus(async () => openPdf(getVaultId(), fileVersionIdInput.value.trim())));
+
+// The results are from the vault that was selected before. Remove them, and ignore a search that still runs.
+vaultSelect.addEventListener('change', () => {
+  latestSearchNumber++;
+  searchResults.replaceChildren();
+  showStatus('Search for a PDF file.');
+});
 
 // Show the viewer error after the vaults load, so that the vault status does not hide it.
 loadVaults()
