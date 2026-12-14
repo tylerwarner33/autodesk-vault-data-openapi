@@ -40,9 +40,12 @@ public sealed class VaultAccessTokenProvider(IOptions<VaultOptions> options)
 	/// </returns>
 	public async Task<string> GetAccessTokenAsync(CancellationToken cancellationToken = default)
 	{
-		if (_accessToken is not null)
+		// Read the field one time, because ForgetAccessTokenAsync can clear it between the check and the return.
+		string? currentAccessToken = _accessToken;
+
+		if (currentAccessToken is not null)
 		{
-			return _accessToken;
+			return currentAccessToken;
 		}
 
 		VaultOptions vaultOptions = options.Value;

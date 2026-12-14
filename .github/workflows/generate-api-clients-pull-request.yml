@@ -30,6 +30,8 @@ env:
 jobs:
   generate-api-clients-pull-request:
     name: Generate API Clients Pull Request
+    # A manual start can select another branch. The job merges its pull request, so it would merge that branch to main.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
