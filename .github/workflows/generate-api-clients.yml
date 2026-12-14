@@ -62,7 +62,10 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+      # GitHub gives a pull request from a fork a read-only token, so the comment would fail and the check would be red.
+      # The job summary and the artifact are still available.
       - name: Comment On Pull Request
+        if: github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
